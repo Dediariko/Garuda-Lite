@@ -5,8 +5,8 @@
  * Dioptimalkan untuk Core Web Vitals (CSS kritis + CSS non-kritis async,
  * JS vanilla defer, preload gambar utama, font self-host lokal,
  * sizes gambar isi selebar kolom artikel dan sizes gambar utama
- * selebar gabungan kolom kiri + kolom artikel tengah (v1.3.16), kandidat srcset 650w + 700w untuk HP retina,
- * saringan srcset anti-resize-bengkak) dan SEO.
+ * selebar gabungan kolom kiri + kolom artikel tengah, kandidat srcset 650w + 700w untuk HP retina,
+ * saringan srcset anti-resize-bengkak).
  *
  * @package Garuda Lite
  */
@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'GARUDA_LITE_VERSION', '1.0.0' );
 
 require get_template_directory() . '/inc/customizer.php';
-require get_template_directory() . '/inc/schema.php';
 require get_template_directory() . '/inc/widgets.php';
 
 function garuda_lite_setup() {
@@ -35,17 +34,16 @@ function garuda_lite_setup() {
 	add_image_size( 'garuda-lite-popular', 112, 112, true ); // sidebar populer 56px (2x)
 	add_image_size( 'garuda-lite-popular-big', 600, 338, true ); // sidebar populer #01 besar 16:9 ~300px (2x)
 	add_image_size( 'garuda-lite-related', 152, 152, true ); // terkait 76px di kanan (2x)
-	add_image_size( 'garuda-lite-content', 820, 9999, false ); // v1.3.10: isi artikel selebar kolom 820px
-	add_image_size( 'garuda-lite-content-650', 650, 9999, false ); // v1.3.11: kandidat dekat kebutuhan HP retina (slot 324 CSS px x DSF 2 = 648px); untuk unggahan lama buat berkasnya sekali lewat regenerasi aman — lihat readme.txt
-	add_image_size( 'garuda-lite-content-700', 700, 9999, false ); // v1.3.12: kandidat tepat di atas kebutuhan perangkat ~658px (PageSpeed segar sesudah 1.3.11) — 650w sedikit terlalu kecil sehingga browser lompat ke 900w/714w; regenerasi sama seperti 650w — lihat readme.txt
-	// v1.3.10: lebar isi baku WordPress = lebar kolom artikel
+	add_image_size( 'garuda-lite-content', 820, 9999, false ); // isi artikel selebar kolom 820px
+	add_image_size( 'garuda-lite-content-650', 650, 9999, false ); // kandidat dekat kebutuhan HP retina (slot 324 CSS px x DSF 2 = 648px); untuk unggahan lama buat berkasnya sekali lewat regenerasi aman — lihat readme.txt
+	add_image_size( 'garuda-lite-content-700', 700, 9999, false ); // kandidat tepat di atas kebutuhan perangkat ~658px (PageSpeed segar sesudah 1.3.11) — 650w sedikit terlalu kecil sehingga browser lompat ke 900w/714w; regenerasi sama seperti 650w — lihat readme.txt
+	// lebar isi baku WordPress = lebar kolom artikel
 	// (860 - padding 40). Dipakai WP untuk sizes bawaan gambar isi
 	// dan sematan, supaya tidak ada gambar isi yang ditawarkan
 	// lebih lebar dari kolom tampilannya.
 	$GLOBALS['content_width'] = 820;
 	register_nav_menus( array(
 		'primary' => __( 'Main Menu (drawer — via hamburger & left icon rail)', 'garuda-lite' ),
-		'footer'  => __( 'Footer Menu', 'garuda-lite' ),
 		'legal'   => __( 'Legal Menu (Privacy / Terms — drawer & footer base)', 'garuda-lite' ),
 	) );
 }
@@ -81,10 +79,10 @@ function garuda_lite_assets() {
 		'openSubMenu'  => __( 'Open sub-menu', 'garuda-lite' ),
 		'closeSubMenu' => __( 'Close sub-menu', 'garuda-lite' ),
 	) );
-	// v1.3.9: strategi defer resmi WP (>= 6.3); filter script_loader_tag
+	// strategi defer resmi WP (>= 6.3); filter script_loader_tag
 	// di bawah tetap menjadi cadangan untuk WP lama.
 	if ( function_exists( 'wp_script_add_data' ) ) { wp_script_add_data( 'garuda-lite-main', 'strategy', 'defer' ); }
-	// v1.3.10: Plus Jakarta Sans SELF-HOST — @font-face lokal
+	// Plus Jakarta Sans SELF-HOST — @font-face lokal
 	// dicetak inline menempel pada stylesheet utama (tanpa
 	// permintaan jaringan tambahan, tanpa Google Fonts sama
 	// sekali). Berkasnya font variabel subset latin yang sama
@@ -99,7 +97,7 @@ function garuda_lite_assets() {
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
-	// v1.3.9: CSS non-kritis (panel daftar isi, tag, navigasi pos,
+	// CSS non-kritis (panel daftar isi, tag, navigasi pos,
 	// artikel terkait, komentar — semua di bawah lipatan / sesuai
 	// permintaan) dimuat ASYNC khusus halaman singular; lihat
 	// garuda_lite_async_style_tag(). Halaman lain tidak memuatnya sama
@@ -117,7 +115,7 @@ function garuda_lite_local_font_url() {
 }
 
 /**
- * v1.3.10 — @font-face Plus Jakarta Sans SELF-HOST.
+ * — @font-face Plus Jakarta Sans SELF-HOST.
  * Berkas assets/fonts/plus-jakarta-sans-latin.woff2 adalah font
  * variabel (sumbu wght 200-800) subset latin — berkas yang sama
  * persis dengan yang disajikan fonts.gstatic.com untuk subset
@@ -141,7 +139,7 @@ function garuda_lite_add_local_font_faces() {
 	wp_add_inline_style( 'garuda-lite-style', $css );
 }
 
-/** v1.3.10 — Preload berkas font lokal (dipakai render pertama:
+/** — Preload berkas font lokal (dipakai render pertama:
  *  teks isi 400 + judul 800 berasal dari berkas variabel yang
  *  sama, jadi cukup SATU preload). Tanpa crossorigin anonymous
  *  preload font tidak dipakai ulang browser, jadi wajib ada. */
@@ -151,18 +149,24 @@ function garuda_lite_preload_local_font() {
 }
 add_action( 'wp_head', 'garuda_lite_preload_local_font', 1 );
 
+/** Apply the saved dark-mode preference before first paint (no FOUC). */
+function garuda_lite_dark_mode_early_script() {
+	echo "<script>try{var t=localStorage.getItem('garuda-lite-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static theme script, no user data.
+}
+add_action( 'wp_head', 'garuda_lite_dark_mode_early_script', 0 );
+
 /** Lebar tampil gambar ISI artikel: HP kolom penuh dikurangi
  *  gutter simetris 18px + 18px, desktop selebar kolom artikel
  *  (820px). Gambar utama memakai garuda_lite_hero_sizes() sendiri:
- *  sejak v1.3.13 gambar utama tampil selebar KOLOM TENGAH
+ *  gambar utama tampil selebar KOLOM TENGAH
  *  tata letak tiga kolom (bukan lagi lebar penuh seperti
- *  v1.3.11/1.3.12), dan di HP/tablet selebar kolom tunggal. */
+ *  /1.3.12), dan di HP/tablet selebar kolom tunggal. */
 function garuda_lite_content_sizes() {
 	return '(max-width: 760px) calc(100vw - 36px), 820px';
 }
 
 /**
- * v1.3.10 — Gambar isi tidak lagi ditawarkan lebih besar dari
+ * — Gambar isi tidak lagi ditawarkan lebih besar dari
  * kolom tampilannya (PageSpeed "sajikan gambar dalam ukuran
  * yang pas", hemat ~55 KiB di artikel contoh: tangkapan layar
  * dan infografik yang lebar aslinya 1000px+ menerima sizes
@@ -196,7 +200,7 @@ function garuda_lite_cap_content_image_sizes( $sizes, $size, $image_src, $image_
 add_filter( 'wp_calculate_image_sizes', 'garuda_lite_cap_content_image_sizes', 20, 5 );
 
 /**
- * v1.3.11 — Saring kandidat srcset yang KONTRAproduktif: berkas
+ * — Saring kandidat srcset yang KONTRAproduktif: berkas
  * hasil resize yang ukuran berkasnya lebih besar dari (atau sama
  * dengan) berkas aslinya tidak pernah disajikan. Kasus nyata dari
  * penyelidikan PageSpeed: infografik asli 900px — kandidat 768w-nya
@@ -243,19 +247,6 @@ function garuda_lite_filter_srcset_bloated( $sources, $size_array, $image_src, $
 }
 add_filter( 'wp_calculate_image_srcset', 'garuda_lite_filter_srcset_bloated', 20, 5 );
 
-/** Performa: matikan emoji, XML-RPC pingback header, dan script bawaan yang tidak dipakai. */
-function garuda_lite_performance_cleanup() {
-	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
-	remove_action( 'wp_print_styles', 'print_emoji_styles' );
-	remove_action( 'admin_print_styles', 'print_emoji_styles' );
-	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
-	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
-	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
-	remove_action( 'wp_head', 'wlwmanifest_link' );
-}
-add_action( 'init', 'garuda_lite_performance_cleanup' );
-
 /**
  * Setiap formulir pencarian di halaman memakai id unik.
  *
@@ -282,19 +273,19 @@ function garuda_lite_defer_main_script( $tag, $handle ) {
 add_filter( 'script_loader_tag', 'garuda_lite_defer_main_script', 10, 2 );
 
 /** Ukuran tampil gambar utama — dipakai atribut sizes <img> DAN
- *  imagesizes preload supaya selalu sinkron (v1.3.9).
- *  v1.3.13: gambar utama artikel selebar KOLOM ARTIKEL
- *  (kolom tengah); v1.3.14: hanya Popular Posts rata atas
+ *  imagesizes preload supaya selalu sinkron ().
+ *  gambar utama artikel selebar KOLOM ARTIKEL
+ *  (kolom tengah); hanya Popular Posts rata atas
  *  dengan gambar, Daftar Isi di bawah gambar.
- *  v1.3.16: perintah pemilik — gambar unggulan RATA KIRI
+ *  perintah pemilik — gambar unggulan RATA KIRI
  *  dengan Daftar Isi: gambar membentang kolom kiri + kolom
  *  tengah (tepi kiri gambar = tepi kiri sidebar Daftar Isi,
  *  tepi kanan gambar = tepi kanan kolom artikel), Popular
  *  Posts tetap rata atas dengan gambar. Lebar tampil dihitung
  *  dari CSS tema sendiri (dan diverifikasi render Chromium):
- *  HP/tablet (<=1024px) tidak berubah dari v1.3.11 — kolom
+ *  HP/tablet (<=1024px) tidak berubah dari — kolom
  *  tunggal: 100vw - 38px di HP, 100vw - 57px sampai 1024px.
- *  (Desktop: lihat garuda_lite_hero_sizes() — sejak v1.3.16 gambar
+ *  (Desktop: lihat garuda_lite_hero_sizes() — gambar
  *  utama membentang kolom kiri + kolom tengah.)
  *  Desktop 1025-1279px: rentang gambar = kolom kiri 219px +
  *  gap 28px + kolom tengah; lebar img = 100vw - scrollbar
@@ -317,7 +308,7 @@ function garuda_lite_hero_sizes( $context = 'single' ) {
 }
 
 /** Gambar utama = LCP: fetchpriority=high + eager + sizes yang pas
- *  untuk gambar garuda-lite-hero di beranda DAN halaman singular (v1.3.9;
+ *  untuk gambar garuda-lite-hero di beranda DAN halaman singular (;
  *  sebelumnya hanya beranda, dan halaman artikel bisa kena
  *  loading="lazy" bawaan WP pada gambar LCP-nya). */
 function garuda_lite_hero_fetchpriority( $attr, $attachment, $size ) {
@@ -333,7 +324,7 @@ function garuda_lite_hero_fetchpriority( $attr, $attachment, $size ) {
 add_filter( 'wp_get_attachment_image_attributes', 'garuda_lite_hero_fetchpriority', 10, 3 );
 
 /**
- * v1.3.9 — Preload gambar utama (LCP) di <head>.
+ * — Preload gambar utama (LCP) di <head>.
  * Featured image halaman singular (artikel / halaman statis) dan
  * gambar pilar pertama beranda di-preload dengan fetchpriority
  * tinggi, imagesrcset + imagesizes yang sama dengan <img>-nya,
@@ -370,7 +361,7 @@ function garuda_lite_preload_hero_image() {
 add_action( 'wp_head', 'garuda_lite_preload_hero_image', 2 );
 
 /**
- * v1.3.9 — CSS non-render-blocking: CSS non-kritis tema
+ * — CSS non-render-blocking: CSS non-kritis tema
  * (garuda-lite-deferred) dimuat async dengan pola
  * media="print" yang beralih ke "all" saat selesai dimuat, plus
  * salinan <noscript> supaya tanpa JS tampilannya tetap lengkap.
@@ -563,22 +554,9 @@ function garuda_lite_wp_menu_item_icon_svg( $item ) {
 	return garuda_lite_menu_icon_svg( garuda_lite_menu_default_icon_key( $type, $item->title, $item->url, $slug ) );
 }
 
-/**
- * Apakah font lokal tema dipakai. Setting baru garuda_lite_local_fonts;
- * bila belum pernah disimpan, pakai nilai lama garuda_lite_google_fonts
- * bila ada, lalu nilai lama tema pendahulu (theme_mods_pezmp3),
- * lalu bawaan true.
- */
+/** Whether the theme's self-hosted font is used (Customizer toggle, default on). */
 function garuda_lite_local_fonts_enabled() {
-	$new = get_theme_mod( 'garuda_lite_local_fonts', null );
-	if ( null !== $new ) { return (bool) $new; }
-	$old = get_theme_mod( 'garuda_lite_google_fonts', null );
-	if ( null !== $old ) { return (bool) $old; }
-	$old_mods = get_option( 'theme_mods_pezmp3' );
-	if ( is_array( $old_mods ) && array_key_exists( 'pezmp3_google_fonts', $old_mods ) ) {
-		return (bool) $old_mods['pezmp3_google_fonts'];
-	}
-	return true;
+	return (bool) get_theme_mod( 'garuda_lite_local_fonts', true );
 }
 
 /**
@@ -757,45 +735,41 @@ function garuda_lite_page_url_by_slugs( $slugs ) {
 	return '';
 }
 
-/**
- * Tautan legal — SELALU tampil (dasar drawer + baris terbawah footer).
- * Privacy Policy dan Terms of Use tidak boleh hilang hanya karena halaman
- * privasi WP belum ditetapkan atau slug halamannya berbeda: dicari dari
- * beberapa slug umum, terakhir jatuh ke alamat slug baku situs.
- */
+/** Legal links: assigned Legal menu if present; otherwise Privacy
+ *  (WordPress privacy policy URL or an existing privacy page), Terms
+ *  and Sitemap only when those pages actually exist. */
 function garuda_lite_legal_links_html() {
 	if ( has_nav_menu( 'legal' ) ) {
 		wp_nav_menu( array( 'theme_location' => 'legal', 'container' => false, 'depth' => 1 ) );
 		return;
 	}
-	echo '<ul>';
+	$links = array();
 	$privacy = get_privacy_policy_url();
 	if ( ! $privacy ) {
 		$privacy = garuda_lite_page_url_by_slugs( array( 'privacy-policy', 'privacy', 'kebijakan-privasi' ) );
 	}
-	if ( ! $privacy ) { $privacy = home_url( '/privacy-policy/' ); }
-	printf( '<li><a href="%s">%s</a></li>', esc_url( $privacy ), esc_html__( 'Privacy Policy', 'garuda-lite' ) );
+	if ( $privacy ) {
+		$links[] = array( $privacy, __( 'Privacy Policy', 'garuda-lite' ) );
+	}
 	$terms = garuda_lite_page_url_by_slugs( array( 'terms-of-use', 'terms-and-conditions', 'terms', 'syarat-dan-ketentuan' ) );
-	if ( ! $terms ) { $terms = home_url( '/terms-of-use/' ); }
-	printf( '<li><a href="%s">%s</a></li>', esc_url( $terms ), esc_html__( 'Terms of Use', 'garuda-lite' ) );
+	if ( $terms ) {
+		$links[] = array( $terms, __( 'Terms of Use', 'garuda-lite' ) );
+	}
 	$sitemap = get_page_by_path( 'sitemap' );
 	if ( $sitemap ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $sitemap ) ), esc_html__( 'Sitemap', 'garuda-lite' ) );
+		$links[] = array( get_permalink( $sitemap ), __( 'Sitemap', 'garuda-lite' ) );
+	}
+	if ( empty( $links ) ) { return; }
+	echo '<ul>';
+	foreach ( $links as $link ) {
+		printf( '<li><a href="%s">%s</a></li>', esc_url( $link[0] ), esc_html( $link[1] ) );
 	}
 	echo '</ul>';
 }
 
-/**
- * Ikon sosial (SVG inline, tanpa font ikon) dari Customizer.
- * DESAIN35-lipatan (27 Nov 2026, perintah pemilik ~19:04, "Untuk
- * memunculkannya, Link nya buat #"): kelima platform SELALU dirender
- * — yang URL Customizer-nya kosong memakai href="#" dengan class
- * is-empty (gaya redup .social-row .social-icon.is-empty di
- * style.css), yang URL-nya diisi memakai URL itu (target _blank,
- * rel noopener) seperti sebelumnya. JANGAN mengarang URL akun apa
- * pun — yang kosong tetap #. Dipakai bersama footer desktop DAN
- * drawer, jadi ikon # muncul di keduanya.
- */
+/** Social profile icons (inline SVG, no icon font) from the
+ *  Customizer. Only profiles with a URL filled in are rendered;
+ *  when none are filled in, nothing is printed. */
 function garuda_lite_social_links_html() {
 	$defs = array(
 		'facebook'  => array( 'Facebook', 'M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.2v3h2.5v7h2.8z' ),
@@ -812,12 +786,10 @@ function garuda_lite_social_links_html() {
 		} else {
 			$svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' . esc_attr( $def[1] ) . '"/></svg>';
 		}
-		if ( ! $url ) {
-			$out .= sprintf( '<a href="#" class="social-icon is-empty" aria-label="%s">%s</a>', esc_attr( $def[0] ), $svg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statis dari tema.
-		} else {
-			$out .= sprintf( '<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>', esc_url( $url ), esc_attr( $def[0] ), $svg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statis dari tema.
-		}
+		if ( ! $url ) { continue; }
+		$out .= sprintf( '<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>', esc_url( $url ), esc_attr( $def[0] ), $svg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statis dari tema.
 	}
+	if ( '' === $out ) { return; }
 	echo '<div class="social-row">' . $out . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statis dari tema.
 }
 
@@ -825,7 +797,7 @@ function garuda_lite_social_links_html() {
 /** DESAIN34 (27 Nov 2026, band Popular Posts disetujui pemilik ~16:10):
  *  query "populer" — N pos terbanyak komentarnya, jatuh ke N pos terbaru
  *  bila belum ada komentar sama sekali. Satu-satunya sumber pilihan pos
- *  populer, dipakai kartu sidebar (v1.3.8, tetap bergambar di pos 01)
+ *  populer, dipakai kartu sidebar (, tetap bergambar di pos 01)
  *  DAN grid teks-saja band bawah beranda — supaya keduanya tidak pernah
  *  berbeda isinya. DESAIN39: jumlah pos diparameterisasi ($count, baku 4)
  *  untuk widget Garuda Lite Popular Posts; pemanggil lama tanpa argumen
@@ -872,7 +844,7 @@ function garuda_lite_popular_posts_list( $count = 4 ) {
 	$pn = 1;
 	while ( $pop->have_posts() ) {
 		$pop->the_post();
-		/* v1.3.8: pos 01 bergambar besar bila punya featured image. */
+		/* pos 01 bergambar besar bila punya featured image. */
 		$pop_hero = ( 1 === $pn && has_post_thumbnail() );
 		?>
 		<a class="pop<?php if ( $pop_hero ) { echo ' pop-first'; } ?>" href="<?php the_permalink(); ?>">
@@ -890,10 +862,10 @@ function garuda_lite_popular_posts_list( $count = 4 ) {
 	wp_reset_postdata();
 }
 
-/** Kartu "Popular Posts" (v1.3.8): pos 01 bergambar
+/** Kartu "Popular Posts" (): pos 01 bergambar
  *  featured besar bila punya thumbnail; 02-04 teks saja. Satu-satunya
  *  sumber markup kartu ini — dipakai sidebar.php (beranda/arsip) dan
- *  single.php (sidebar kanan artikel, v1.3.12) supaya keduanya selalu
+ *  single.php (sidebar kanan artikel, ) supaya keduanya selalu
  *  identik. DESAIN34: di beranda kartu ini TIDAK lagi dirender dari
  *  sidebar.php (pindah ke grid band bawah, teks-saja) — single post dan
  *  arsip tidak berubah. */
@@ -906,7 +878,7 @@ function garuda_lite_popular_posts_card() {
 	<?php
 }
 
-/** Breadcrumb semantik (juga dipakai schema BreadcrumbList). */
+/** Semantic breadcrumb navigation. */
 function garuda_lite_breadcrumbs() {
 	if ( is_front_page() ) { return; }
 	echo '<nav class="crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'garuda-lite' ) . '"><ol>';
@@ -938,35 +910,7 @@ function garuda_lite_register_patterns() {
 add_action( 'init', 'garuda_lite_register_patterns' );
 
 /**
- * v1.2.0 — Header/footer SATU untuk semua halaman.
- * Tema ini memakai templat PHP klasik di semua halaman (beranda, artikel,
- * arsip, halaman, pencarian, 404) yang semuanya memanggil header.php dan
- * footer.php yang sama, dengan Menu Utama (lokasi 'primary') yang sama.
- * Templat blok (templates/*.html + parts/*.html) SENGAJA tidak lagi disertakan:
- * blok Navigasi di dalamnya tidak memakai Menu Utama klasik dan jatuh ke
- * daftar halaman bawaan WordPress, sehingga header artikel/arsip berbeda
- * dari beranda. Saat tema diaktifkan, sisa kustomisasi templat blok milik
- * tema ini di Site Editor dibersihkan supaya tidak menimpa templat PHP.
- */
-function garuda_lite_purge_block_template_customizations() {
-	foreach ( array( 'wp_template', 'wp_template_part' ) as $type ) {
-		$items = get_posts( array(
-			'post_type' => $type, 'post_status' => 'any',
-			'posts_per_page' => -1, 'fields' => 'ids',
-			'tax_query' => array( array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				'taxonomy' => 'wp_theme', 'field' => 'slug',
-				'terms' => get_stylesheet(),
-			) ),
-		) );
-		foreach ( (array) $items as $item_id ) {
-			wp_delete_post( $item_id, true );
-		}
-	}
-}
-add_action( 'after_switch_theme', 'garuda_lite_purge_block_template_customizations' );
-
-/**
- * v1.2.0 — Arsip kategori/tag HANYA menampilkan posting miliknya.
+ * Arsip kategori/tag HANYA menampilkan posting miliknya.
  * Kueri utama ditegaskan kembali ke term yang sedang dibuka, supaya arsip
  * tidak pernah jatuh menampilkan seluruh posting dari semua kategori.
  */
@@ -989,172 +933,7 @@ function garuda_lite_enforce_archive_filter( $query ) {
 add_action( 'pre_get_posts', 'garuda_lite_enforce_archive_filter' );
 
 /**
- * v1.3.1 — Daftar isi TIDAK PERNAH tampil inline di dalam artikel.
- *
- * Akar masalah yang tersisa di live v1.2.0: kotak "Table of Contents"
- * (12 tautan, dari heading pertama sampai "References", muncul sesudah
- * paragraf pembuka / sebelum heading pertama) BUKAN blok Gutenberg dan
- * BUKAN isi pos — kotak itu disuntikkan plugin TOC (Easy Table of
- * Contents / Table of Contents Plus dan sejenisnya) lewat filter
- * `the_content`, jadi filter render_block v1.2.0 tidak pernah melihatnya,
- * dan penyembunyian CSS + penghapusan JS saja tidak cukup (CSS bisa
- * kalah urutan muat / cache, JS berjalan sesudah render).
- *
- * Perbaikan berlapis di sisi server (kotak tidak pernah sampai ke HTML):
- * 1. render_block: semua blok TOC dari plugin mana pun tidak dirender.
- * 2. the_content prioritas 9999 (SESUDAH plugin menyuntikkan kotaknya):
- *    kotak TOC dibuang dari HTML isi dengan DOMDocument.
- * 3. Shortcode TOC ([toc] / [ez-toc]) dinetralkan jadi string kosong.
- * 4. Aset CSS/JS plugin TOC tidak dimuat di halaman artikel.
- * CSS (style.css) dan JS (main.js) tetap membuang sisa apa pun sebagai
- * lapis terakhir. Daftar isi artikel HANYA lewat tombol sticky kanan +
- * panel "Contents" (lihat single.php).
- */
-function garuda_lite_strip_inline_toc_block( $block_content, $block ) {
-	if ( ! is_singular() ) { return $block_content; }
-	$name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
-	if ( '' === $name ) { return $block_content; }
-	if ( false !== strpos( $name, 'table-of-contents' )
-		|| false !== strpos( $name, 'table_of_contents' )
-		|| preg_match( '#/toc($|[-/])#', $name ) ) {
-		return '';
-	}
-	return $block_content;
-}
-add_filter( 'render_block', 'garuda_lite_strip_inline_toc_block', 10, 2 );
-
-/** Judul-judul yang menandai sebuah kotak daftar isi inline. */
-function garuda_lite_toc_titles() {
-	return array( 'table of contents', 'contents', 'daftar isi' );
-}
-
-/** Apakah id/class sebuah elemen menandai wadah TOC plugin? */
-function garuda_lite_is_toc_marker( $value ) {
-	$value = strtolower( (string) $value );
-	if ( '' === $value ) { return false; }
-	$tokens = preg_split( '/[^a-z0-9]+/', $value );
-	if ( $tokens && in_array( 'toc', $tokens, true ) ) { return true; } // token persis "toc"
-	$patterns = array(
-		'ez-toc', 'ez_toc', 'eztoc', 'toc-container', 'toc_container',
-		'table-of-contents', 'table_of_contents', 'lwptoc', 'simpletoc',
-		'garuda-lite-inline-toc', 'rank-math-toc', 'rank_math_toc',
-		'ub-table-of-contents', 'ht-toc', 'aioseo-toc', 'toc-title',
-		'toc_title', 'toc-list', 'toc_list', 'toc-wrap', 'toc_wrap',
-	);
-	foreach ( $patterns as $pat ) {
-		if ( false !== strpos( $value, $pat ) ) { return true; }
-	}
-	return false;
-}
-
-/**
- * Buang kotak TOC dari HTML isi pos (filter the_content, prioritas 9999).
- * Jalan pintas: bila tidak ada penanda TOC sama sekali, isi dikembalikan
- * apa adanya tanpa parsing DOM.
- */
-function garuda_lite_strip_inline_toc_from_content( $content ) {
-	if ( is_admin() || ! is_singular( array( 'post', 'page' ) ) ) { return $content; }
-	if ( ! in_the_loop() || ! is_main_query() ) { return $content; }
-	$markers = array( 'ez-toc', 'ez_toc', 'toc_container', 'toc-container',
-		'table-of-contents', 'table_of_contents', 'lwptoc', 'simpletoc',
-		'toc_title', 'toc_list', 'Table of Contents', 'Daftar Isi' );
-	$found = false;
-	foreach ( $markers as $m ) {
-		if ( false !== stripos( $content, $m ) ) { $found = true; break; }
-	}
-	// Pola judul "Contents" + daftar tautan jangkar juga ditangani DOM di bawah;
-	// tanpa penanda di atas dan tanpa kata Contents, tidak ada yang dibuang.
-	if ( ! $found && false === stripos( $content, 'Contents' ) ) { return $content; }
-	if ( ! class_exists( 'DOMDocument' ) ) { return $content; }
-
-	$prev = libxml_use_internal_errors( true );
-	$doc = new DOMDocument();
-	$loaded = $doc->loadHTML( '<?xml encoding="utf-8" ?><div id="garuda-lite-toc-strip-root">' . $content . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
-	if ( ! $loaded ) { libxml_clear_errors(); libxml_use_internal_errors( $prev ); return $content; }
-	$root = $doc->getElementById( 'garuda-lite-toc-strip-root' );
-	if ( ! $root ) {
-		$xpath = new DOMXPath( $doc );
-		$found_nodes = $xpath->query( '//*[@id="garuda-lite-toc-strip-root"]' );
-		if ( $found_nodes && $found_nodes->length > 0 ) { $root = $found_nodes->item( 0 ); }
-	}
-	if ( ! $root ) { libxml_clear_errors(); libxml_use_internal_errors( $prev ); return $content; }
-
-	// Lapis 1: buang semua elemen berpenanda TOC (id/class plugin).
-	$remove = array();
-	foreach ( $doc->getElementsByTagName( '*' ) as $el ) {
-		if ( $el === $root ) { continue; }
-		if ( garuda_lite_is_toc_marker( $el->getAttribute( 'id' ) )
-			|| garuda_lite_is_toc_marker( $el->getAttribute( 'class' ) ) ) {
-			$remove[] = $el;
-		}
-	}
-	foreach ( $remove as $el ) {
-		if ( $el->parentNode ) { $el->parentNode->removeChild( $el ); }
-	}
-
-	// Lapis 2: judul TOC (h2-h4 / p.toc_title) + daftar tautan jangkar
-	// sesudahnya dibuang bersama; bila judul ada di dalam sebuah wadah,
-	// wadahnya yang dibuang.
-	$titles = garuda_lite_toc_titles();
-	$heads = array();
-	foreach ( array( 'h2', 'h3', 'h4', 'p' ) as $tag ) {
-		foreach ( $doc->getElementsByTagName( $tag ) as $h ) { $heads[] = $h; }
-	}
-	foreach ( $heads as $h ) {
-		if ( ! $h->parentNode ) { continue; }
-		$text = strtolower( trim( preg_replace( '/\s+/', ' ', $h->textContent ) ) );
-		$text = rtrim( $text, ':.' );
-		// Judul TOC+ berbentuk "Contents [show]" / "Table of Contents [hide]".
-		$text = trim( preg_replace( '/\[(show|hide|tampilkan|sembunyikan)\]$/', '', $text ) );
-		if ( ! in_array( $text, $titles, true ) ) { continue; }
-		$next = $h->nextSibling;
-		while ( $next && ! ( $next instanceof DOMElement ) ) { $next = $next->nextSibling; }
-		$is_list = $next && in_array( strtolower( $next->tagName ), array( 'ul', 'ol' ), true );
-		if ( $is_list ) {
-			$links = $next->getElementsByTagName( 'a' );
-			$anchors = 0;
-			foreach ( $links as $a ) {
-				if ( 0 === strpos( (string) $a->getAttribute( 'href' ), '#' ) ) { $anchors++; }
-			}
-			if ( $links->length > 0 && $anchors * 2 >= $links->length ) {
-				if ( $next->parentNode ) { $next->parentNode->removeChild( $next ); }
-				if ( $h->parentNode ) { $h->parentNode->removeChild( $h ); }
-				continue;
-			}
-		}
-		// Judul TOC tanpa daftar (wadahnya sudah dibuang di lapis 1, atau
-		// judul berdiri sendiri dari TOC+ mode ringkas): buang judulnya.
-		if ( 'p' === strtolower( $h->tagName ) || false !== stripos( $h->getAttribute( 'class' ), 'toc' ) ) {
-			$h->parentNode->removeChild( $h );
-		}
-	}
-
-	$out = '';
-	foreach ( $root->childNodes as $child ) { $out .= $doc->saveHTML( $child ); }
-	libxml_clear_errors();
-	libxml_use_internal_errors( $prev );
-	// Pengaman: jangan pernah mengosongkan isi artikel karena parsing.
-	if ( '' === trim( wp_strip_all_tags( $out ) ) && '' !== trim( wp_strip_all_tags( $content ) ) ) {
-		return $content;
-	}
-	return $out;
-}
-add_filter( 'the_content', 'garuda_lite_strip_inline_toc_from_content', 9999 );
-
-/** Aset plugin TOC tidak dimuat di halaman artikel/halaman statis. */
-function garuda_lite_dequeue_toc_plugin_assets() {
-	if ( ! is_singular( array( 'post', 'page' ) ) ) { return; }
-	$handles = array( 'ez-toc', 'ez_toc', 'eztoc', 'toc-plus', 'tocplus',
-		'toc', 'lwptoc', 'lwptoc-styles', 'simpletoc', 'ub-toc' );
-	foreach ( $handles as $h ) {
-		wp_dequeue_style( $h );
-		wp_dequeue_script( $h );
-	}
-}
-add_action( 'wp_enqueue_scripts', 'garuda_lite_dequeue_toc_plugin_assets', 999 );
-
-/**
- * v1.3.3 — Label kolom (data-label) untuk tabel bertumpuk di HP.
+ * — Label kolom (data-label) untuk tabel bertumpuk di HP.
  *
  * Di HP, style.css menampilkan setiap baris tabel artikel sebagai kartu
  * bertumpuk dan setiap sel menampilkan label kolomnya lewat
