@@ -2,7 +2,7 @@
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
-<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta charset="<?php echo esc_attr( get_bloginfo( 'charset' ) ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <?php wp_head(); ?>
 </head>
@@ -14,7 +14,7 @@
 <aside class="drawer" id="garudaLiteDrawer" aria-hidden="true" aria-label="<?php esc_attr_e( 'Menu', 'garuda-lite' ); ?>">
 	<div class="drawer-head">
 		<?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
-			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
+			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a></p>
 		<?php } ?>
 		<button type="button" class="icon-btn drawer-close" id="garudaLiteCloseMenu" aria-label="<?php esc_attr_e( 'Close menu', 'garuda-lite' ); ?>">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -100,9 +100,6 @@ $garuda_lite_author_url = $garuda_lite_author_id ? get_author_posts_url( $garuda
 	<button type="button" class="side-rail-item" id="garudaLiteRailDarkToggle" title="<?php esc_attr_e( 'Dark', 'garuda-lite' ); ?>" aria-label="<?php esc_attr_e( 'Dark mode', 'garuda-lite' ); ?>" aria-pressed="false">
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2z"/></svg>
 	</button>
-	<button type="button" class="side-rail-item" id="garudaLiteRailShareBtn" title="<?php esc_attr_e( 'Share', 'garuda-lite' ); ?>" aria-label="<?php esc_attr_e( 'Share', 'garuda-lite' ); ?>">
-		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 5.5 12 2l4 3.5"/><path d="M5 11v8.2A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8V11"/></svg>
-	</button>
 	<button type="button" class="side-rail-item" id="garudaLiteRailTopBtn" title="<?php esc_attr_e( 'Back to top', 'garuda-lite' ); ?>" aria-label="<?php esc_attr_e( 'Back to top', 'garuda-lite' ); ?>">
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M6 10.5 12 4l6 6.5"/></svg>
 	</button>
@@ -114,7 +111,7 @@ $garuda_lite_author_url = $garuda_lite_author_id ? get_author_posts_url( $garuda
 	</button>
 	<div class="site-branding">
 		<?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
-			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
+			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a></p>
 		<?php } ?>
 	</div>
 	<div class="head-search">

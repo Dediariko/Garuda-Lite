@@ -8,6 +8,14 @@
     var saved = localStorage.getItem('garuda-lite-theme');
     if (saved) root.setAttribute('data-theme', saved);
   } catch (e) {}
+  (function () {
+    var isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    ['garudaLiteDarkToggle', 'garudaLiteBarDarkToggle', 'garudaLiteRailDarkToggle'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+  })();
   function toggleDark() {
     var isDark = root.getAttribute('data-theme') === 'dark' ||
       (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -75,7 +83,7 @@
   function toggleSearch(scrollTop) {
     if (!searchbar) return;
     var open = searchbar.classList.toggle('open');
-    ['garudaLiteSearchBtn'].forEach(function (id) {
+    ['garudaLiteSearchBtn', 'garudaLiteBarSearchBtn'].forEach(function (id) {
       var b = document.getElementById(id);
       if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
@@ -93,7 +101,7 @@
 
   /* Rel ikon kiri DESKTOP: Menu membuka drawer yang sama; Search fokus ke
      kolom pencarian inline di header (di layar sempit: buka bilah pencarian);
-     Share memakai Web Share API (cadangan salin tautan); panah = ke atas. */
+     panah = ke atas. */
   var railMenuBtn = document.getElementById('garudaLiteRailMenuBtn');
   if (railMenuBtn) railMenuBtn.addEventListener('click', openMenu);
   var railSearchBtn = document.getElementById('garudaLiteRailSearchBtn');
@@ -104,30 +112,16 @@
       headInp.focus();
     } else { toggleSearch(true); }
   });
-  function sharePage() {
-    var data = { title: document.title, url: window.location.href };
-    if (navigator.share) { navigator.share(data).catch(function () {}); }
-    else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).catch(function () {}); }
-  }
-  var railShareBtn = document.getElementById('garudaLiteRailShareBtn');
-  if (railShareBtn) railShareBtn.addEventListener('click', sharePage);
   var railTopBtn = document.getElementById('garudaLiteRailTopBtn');
   if (railTopBtn) railTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  /* Sticky bar HP: tombol Share (kini di posisi ke-2, menggantikan
-     Search) — Web Share API, cadangan salin tautan */
-  var barShareBtn = document.getElementById('garudaLiteBarShareBtn');
-  if (barShareBtn) barShareBtn.addEventListener('click', sharePage);
+  /* Sticky bar HP: tombol Search membuka bilah pencarian */
+  var barSearchBtn = document.getElementById('garudaLiteBarSearchBtn');
+  if (barSearchBtn && searchbar) barSearchBtn.addEventListener('click', function () { toggleSearch(true); });
 
-  /* Sticky bar HP: tombol Go Top (posisi ke-5, menggantikan posisi
-     Share lama) — gulir halus kembali ke atas halaman */
+  /* Sticky bar HP: tombol Go Top — gulir halus kembali ke atas halaman */
   var barTopBtn = document.getElementById('garudaLiteBarTopBtn');
   if (barTopBtn) barTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  /* Byline artikel: ikon share kecil di ujung kanan baris byline —
-     fungsi sharePage yang sama (Web Share API, cadangan salin tautan) */
-  var bylineShareBtn = document.getElementById('garudaLiteBylineShareBtn');
-  if (bylineShareBtn) bylineShareBtn.addEventListener('click', sharePage);
 
   /* Penanda seksi akhir artikel: "In Short" dibungkus
      jadi kotak ringkasan; FAQ / Methodology / References diberi kelas gaya. */
@@ -155,46 +149,7 @@
     while (el && el.tagName !== 'H2') { if (el.tagName === 'H3') el.classList.add('faq-q'); el = el.nextElementSibling; }
   }
 
-  /* Daftar isi INLINE dibuang dari isi artikel (lapis terakhir — kotak
-     suntikan plugin sudah dibuang di server oleh functions.php): daftar
-     isi hanya boleh muncul lewat tombol sticky kanan + panel "Contents".
-     Cakupannya kini SELURUH artikel, bukan hanya .entry-content, karena
-     plugin bisa menyisipkan kotaknya sebagai saudara isi artikel. */
-  var entryEl = document.querySelector('.entry-content');
-  var articleEl = document.querySelector('article.post') || entryEl;
-  if (articleEl) {
-    articleEl.querySelectorAll('.wp-block-table-of-contents, .ez-toc-container, #ez-toc-container, #toc_container, .toc_container, .lwptoc, .toc-container, .table-of-contents, .garuda-lite-inline-toc, .toc, .simpletoc, .ub_table-of-contents, .wp-block-rank-math-toc-block').forEach(function (el) { el.remove(); });
-    /* Kotak TOC tanpa penanda khas: wadah (div/section/nav) yang judulnya
-       persis "Table of Contents" / "Contents" / "Daftar Isi" dan isinya
-       daftar tautan jangkar — buang wadah terluarnya. */
-    articleEl.querySelectorAll('div, section, nav, aside').forEach(function (box) {
-      if (box.closest('.toc-panel, .toc-sidebar, .in-short')) return;
-      var titleEl = box.querySelector(':scope > .toc_title, :scope > p, :scope > h2, :scope > h3, :scope > h4, :scope > span, :scope > strong');
-      if (!titleEl) return;
-      var tt = titleEl.textContent.trim().toLowerCase().replace(/[:.]$/, '').replace(/\[(show|hide)\]$/, '').trim();
-      if (tt !== 'table of contents' && tt !== 'contents' && tt !== 'daftar isi') return;
-      var bl = box.querySelectorAll('a');
-      if (bl.length < 3) return;
-      var ba = 0;
-      bl.forEach(function (a) { if ((a.getAttribute('href') || '').charAt(0) === '#') ba++; });
-      if (ba * 2 >= bl.length) box.remove();
-    });
-  }
   if (entryEl) {
-    entryEl.querySelectorAll('h2, h3, h4, p').forEach(function (h) {
-      var t = h.textContent.trim().toLowerCase().replace(/[:.]$/, '').replace(/\[(show|hide)\]$/, '').trim();
-      if (t !== 'contents' && t !== 'daftar isi' && t !== 'table of contents') return;
-      var list = h.nextElementSibling;
-      if (list && (list.tagName === 'UL' || list.tagName === 'OL')) {
-        var links = list.querySelectorAll('a');
-        if (!links.length) return;
-        var anchors = 0;
-        links.forEach(function (a) { if ((a.getAttribute('href') || '').charAt(0) === '#') anchors++; });
-        if (anchors * 2 >= links.length) { list.remove(); h.remove(); }
-      } else if (h.tagName === 'P' && h.className.indexOf('toc') !== -1) {
-        h.remove();
-      }
-    });
     /* Tabel artikel: setiap sel diberi label kolomnya (data-label dari
        thead / baris th pertama — biasanya sudah diisi server oleh
        functions.php; ini cadangan untuk isi yang lolos dari filter itu),
@@ -274,9 +229,10 @@
     if (heads.length < 2) {
       tocBtn.hidden = true;
       tocBtn.style.display = 'none';
-      if (tocSide) tocSide.style.display = 'none';
+      if (tocSide) { tocSide.hidden = true; tocSide.style.display = 'none'; }
     } else {
       tocBtn.hidden = false;
+      if (tocSide) tocSide.hidden = false;
       var main = 0, sub = 0;
       heads.forEach(function (h, i) {
         if (!h.id) h.id = 'garuda-lite-sec-' + (i + 1);

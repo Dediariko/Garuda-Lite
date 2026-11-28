@@ -1,17 +1,16 @@
 /*
 Theme Name: Garuda Lite
-Theme URI: https://www.garuda.website/
 Author: Garuda Website
 Author URI: https://www.garuda.website/
 Description: A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage (one large card plus three companions), numbered article rows per category, a desktop icon rail and full-height drawer menu, dark mode, a sticky table of contents, and a three-column single post layout. Self-hosted Plus Jakarta Sans, hero image preloading, and deferred non-critical CSS keep it quick on phones and desktops.
 Version: 1.0.2
-Requires at least: 6.0
-Tested up to: 6.9
+Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: garuda-lite
-Tags: blog, news, one-column, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks
+Tags: blog, news, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks, block-patterns, block-styles, footer-widgets, sticky-post, theme-options
 */
 
 /* ============ Tokens: warna, font, dan bayangan tema ============ */
@@ -317,8 +316,8 @@ a.page-numbers:hover{color:var(--garuda-lite-accent)}
 .post-meta .wp-block-post-author-name,.post-meta .wp-block-post-date{white-space:nowrap}
 
 /* ============ Sticky bottom bar HP (v1.0.1) ============ */
-/* 5 tombol: Home, Share, Menu, Dark, Go Top — HANYA tampil di HP
-   (Search dihilangkan, diganti Share; posisi Share lama
+/* 5 tombol: Home, Search, Menu, Dark, Go Top — HANYA tampil di HP
+   (posisi lama
    diganti Go Top). */
 .mobile-bar{display:none}
 .mobile-bar-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;background:transparent;border:0;cursor:pointer;font:inherit;font-size:11px;font-weight:600;color:var(--garuda-lite-icon);text-decoration:none;border-radius:12px;padding:4px 2px}
@@ -402,13 +401,6 @@ article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100
    dalam isi artikel disembunyikan; main.js juga membuangnya dari DOM dan
    blok core/table-of-contents tidak dirender sama sekali (functions.php). */
 .entry-content .wp-block-table-of-contents,
-.entry-content .ez-toc-container,
-.entry-content #ez-toc-container,
-.entry-content .lwptoc,
-.entry-content .toc-container,
-.entry-content .table-of-contents,
-.entry-content .garuda-lite-inline-toc,
-.entry-content .toc{display:none!important}
 
 /* ============ v1.2.0: anti-meluber — tabel & gambar di HP (360px) ============ */
 /* Tabel: wadah bisa di-scroll horizontal, halaman tidak ikut bergeser.
@@ -458,7 +450,7 @@ article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100
 /* Rel ikon vertikal DESKTOP: sederet ikon
    menempel di tepi KIRI layar, di bawah header, dari atas sampai dasar:
    Home, Menu, Search, profil penulis, Guide, Statistics, News, lalu
-   Dark, Share, dan kembali ke atas menempel di dasar rel.
+   Dark, dan kembali ke atas menempel di dasar rel.
    HANYA tampil di desktop (>=1025px); di HP/tablet rel ini tidak ada —
    navigasi HP tetap sticky bottom bar + drawer. */
 .side-rail{display:none}
@@ -481,10 +473,6 @@ article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100
    (the_content) sudah dibuang di server oleh functions.php; aturan ini
    menyembunyikan sisa wadah TOC dari plugin/blok mana pun, di mana pun
    di dalam artikel — bukan hanya di dalam .entry-content. */
-#ez-toc-container,.ez-toc-container,#toc_container,.toc_container,
-.lwptoc,.simpletoc,.wp-block-table-of-contents,.wp-block-rank-math-toc-block,
-.ub_table-of-contents,.toc-container,.table-of-contents,.garuda-lite-inline-toc,
-article.post .toc,main .toc{display:none!important}
 
 /* (2) Tombol sticky daftar isi TIDAK PERNAH menutupi teks.
    Tombol diperkecil (34px, ikon 18px) dan halaman artikel mencadangkan
@@ -835,6 +823,7 @@ article.post .toc,main .toc{display:none!important}
    Contents (nomor hierarkis dari main.js, daftar yang sama). */
 .single-columns{display:block}
 .toc-sidebar{display:none}
+.toc-sidebar[hidden]{display:none!important}
 .single-pop{margin-top:26px;min-width:0}
 @media(max-width:1024px){
   /* Tanpa sidebar kiri: daftar isi hanya lewat tombol tepi kanan. */
@@ -987,11 +976,11 @@ article.post .toc,main .toc{display:none!important}
 .site-footer .footer-inner>.widget{order:2}
 .site-footer .footer-copy{flex-basis:100%;order:3;border-top:1px solid var(--garuda-lite-line);padding-top:14px;margin-top:4px}
 
-/* ============ Bilah bawah HP — Share ganti Search, Go Top ganti posisi Share ============ */
+/* ============ Bilah bawah HP ============ */
 /* Perintah pemilik: tombol Search di bilah bawah HP DIHILANGKAN,
-   di posisinya diganti tombol Share; posisi tombol Share lama
+   posisi lama
    diganti tombol Go Top (kembali ke atas). Susunan bilah bawah
-   HP kini: Home, Share, Menu, Dark, Go Top. Perubahan murni
+   HP kini: Home, Search, Menu, Dark, Go Top. Perubahan murni
    susunan DOM di footer.php + listener di main.js — gaya
    .mobile-bar / .mobile-bar-item TIDAK berubah (tetap 5 slot
    flex yang sama). Rail ikon kiri desktop TIDAK diubah dan

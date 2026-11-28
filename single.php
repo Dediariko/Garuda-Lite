@@ -4,7 +4,7 @@
  *    bila ada), byline penulis
  *  SATU baris kecil (avatar bulat 28px + nama 13px +
  *  "Updated: ... · ... min read" 12px abu-abu + ikon share tipis di kanan),
- *  judul/dek/byline SELEBAR PENUH di atas, lalu (v1.3.16,
+ *  judul/dek/byline SELEBAR PENUH di atas, lalu (,
  *  desktop >=1025px) TIGA KOLOM dalam DUA baris: baris atas
  *  berisi gambar utama yang RATA KIRI dengan Daftar Isi
  *  (membentang kolom KIRI + TENGAH — tepi kiri gambar sejajar
@@ -13,8 +13,8 @@
  *  bagian atasnya RATA dengan bagian atas gambar; baris bawah
  *  berisi daftar isi sebagai sidebar KIRI sticky yang atasnya
  *  sejajar AWAL BADAN artikel (di BAWAH gambar — klarifikasi
- *  pemilik v1.3.14: hanya Popular Posts yang rata atas dengan
- *  gambar, Daftar Isi tetap di bawah gambar seperti v1.3.12)
+ *  pemilik hanya Popular Posts yang rata atas dengan
+ *  gambar, Daftar Isi tetap di bawah gambar seperti )
  *  dan badan artikel di TENGAH. Di HP/tablet (<=1024px) tidak
  *  ada sidebar kiri — daftar isi tetap lewat tombol tepi kanan +
  *  panel "Contents" seperti sebelumnya, dan Popular Posts tampil
@@ -22,7 +22,7 @@
  *  "In Short", H2/H3, infografik, FAQ, Methodology, References
  *  (semua dari isi pos), tag, terkait (SELALU 4 pos: kategori
  *  sama dulu, dilengkapi pos terbaru kategori lain bila kurang
- *  — v1.3.7), komentar. */
+ *  — ), komentar. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 get_header(); ?>
 <main id="garuda-lite-main" class="wrap wrap-single">
@@ -47,16 +47,13 @@ get_header(); ?>
 						);
 					?></span>
 				</div>
-				<button type="button" class="byline-share" id="garudaLiteBylineShareBtn" title="<?php esc_attr_e( 'Share', 'garuda-lite' ); ?>" aria-label="<?php esc_attr_e( 'Share', 'garuda-lite' ); ?>">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 5.5 12 2l4 3.5"/><path d="M5 11v8.2A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8V11"/></svg>
-				</button>
 			</div>
 			</div>
 			<div class="single-columns">
-			<?php /* v1.3.14: gambar utama + caption di pembungkus
+			<?php /* gambar utama + caption di pembungkus
 			       .single-hero sendiri (anak langsung .single-columns,
-			       BUKAN lagi di dalam .single-body seperti v1.3.13).
-			       v1.3.16: di desktop CSS menaruhnya membentang
+			       BUKAN lagi di dalam .single-body seperti ).
+			       di desktop CSS menaruhnya membentang
 			       kolom KIRI + TENGAH di BARIS 1 (rata kiri dengan
 			       Daftar Isi); Daftar Isi + badan artikel mulai di
 			       BARIS 2 (di bawah gambar), Popular Posts
@@ -69,8 +66,8 @@ get_header(); ?>
 					<?php $cap = get_the_post_thumbnail_caption(); if ( $cap ) { printf( '<p class="caption">%s</p>', esc_html( $cap ) ); } ?>
 				</div>
 			<?php } ?>
-				<aside class="toc-sidebar" id="garudaLiteTocSidebar" aria-label="<?php esc_attr_e( 'Table of contents', 'garuda-lite' ); ?>">
-					<h4 class="toc-side-title"><?php esc_html_e( 'Contents', 'garuda-lite' ); ?></h4>
+				<aside class="toc-sidebar" id="garudaLiteTocSidebar" hidden aria-label="<?php esc_attr_e( 'Table of contents', 'garuda-lite' ); ?>">
+					<h2 class="toc-side-title"><?php esc_html_e( 'Contents', 'garuda-lite' ); ?></h4>
 					<ol id="garudaLiteTocListSide"></ol>
 				</aside>
 				<div class="single-body">
@@ -86,7 +83,7 @@ get_header(); ?>
 		</nav>
 
 		<?php
-		/* Terkait SELALU 4 pos (v1.3.7): ambil dari kategori artikel
+		/* Terkait SELALU 4 pos (): ambil dari kategori artikel
 		   dulu; bila kurang dari 4, lengkapi dengan pos terbaru dari
 		   kategori lain (tanpa mengulang pos ini / yang sudah diambil),
 		   supaya seksi tetap tampil walau kategori artikel hanya berisi
@@ -149,14 +146,14 @@ get_header(); ?>
        meluncur dari kanan (di luar <main> agar fixed tidak
        terpotong). Di desktop (>=1025px) tombol ini disembunyikan
        CSS — daftar isi tampil sebagai sidebar kiri sticky di
-       dalam .single-columns (lihat style.css v1.3.12). */ ?>
+       dalam .single-columns (lihat style.css ). */ ?>
 <button type="button" class="toc-btn" id="garudaLiteTocBtn" aria-label="<?php esc_attr_e( 'Open table of contents', 'garuda-lite' ); ?>" aria-expanded="false" aria-controls="garudaLiteTocPanel" hidden>
 	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
 </button>
 <div class="toc-overlay" id="garudaLiteTocOverlay"></div>
 <div class="toc-panel" id="garudaLiteTocPanel" role="navigation" aria-label="<?php esc_attr_e( 'Table of contents', 'garuda-lite' ); ?>" aria-hidden="true">
 	<div class="toc-head">
-		<h4><?php esc_html_e( 'Contents', 'garuda-lite' ); ?></h4>
+		<h2><?php esc_html_e( 'Contents', 'garuda-lite' ); ?></h2>
 		<button type="button" class="toc-close" id="garudaLiteTocClose" aria-label="<?php esc_attr_e( 'Close table of contents', 'garuda-lite' ); ?>">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 		</button>

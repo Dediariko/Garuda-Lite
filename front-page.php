@@ -15,6 +15,24 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 get_header();
 
+/* Reading Settings: a static front page shows its own content as the
+ * homepage; the pillar layout below is for "Your latest posts". */
+if ( is_front_page() && is_page() ) {
+	?>
+<main id="garuda-lite-main" class="wrap wrap-page">
+	<?php while ( have_posts() ) { the_post(); ?>
+	<article id="post-<?php the_ID(); ?>" <?php post_class( 'page' ); ?>>
+		<h1 class="entry-title"><?php the_title(); ?></h1>
+		<div class="entry-content"><?php the_content(); ?></div>
+		<?php wp_link_pages( array( 'before' => '<nav class="pagination" aria-label="' . esc_attr__( 'Post pages', 'garuda-lite' ) . '">', 'after' => '</nav>' ) ); ?>
+	</article>
+	<?php } ?>
+</main>
+<?php
+	get_footer();
+	return;
+}
+
 $pillar_ids = array();
 $sticky = get_option( 'sticky_posts' );
 $pillar_args = array( 'posts_per_page' => 4, 'ignore_sticky_posts' => false, 'no_found_rows' => true );
@@ -74,7 +92,7 @@ $pillar_ids = wp_list_pluck( $pillar->posts, 'ID' );
 	foreach ( garuda_lite_featured_categories() as $term ) {
 		$slug = $term->slug;
 		$q = new WP_Query( array(
-			'cat' => $term->term_id, 'posts_per_page' => -1,
+			'cat' => $term->term_id, 'posts_per_page' => 8,
 			'post__not_in' => $pillar_ids, 'ignore_sticky_posts' => true, 'no_found_rows' => true,
 		) );
 		if ( ! $q->have_posts() ) { wp_reset_postdata(); continue; }
@@ -106,16 +124,6 @@ $pillar_ids = wp_list_pluck( $pillar->posts, 'ID' );
 			<?php } ?>
 		</section>
 		<?php wp_reset_postdata();
-	}
-
-	// Bila halaman depan memakai halaman statis, tampilkan isinya (blok Gutenberg) di bawah daftar.
-	if ( is_page() ) {
-		while ( have_posts() ) { the_post();
-			$content = get_the_content();
-			if ( trim( wp_strip_all_tags( $content ) ) !== '' ) {
-				echo '<div class="entry-content">'; the_content(); echo '</div>';
-			}
-		}
 	}
 	?>
 	</div>

@@ -37,7 +37,7 @@
 @media(max-width:782px){.admin-bar .toc-panel{top:46px;height:calc(100vh - 46px);height:calc(100dvh - 46px)}}
 @media(prefers-reduced-motion:reduce){.toc-panel,.toc-overlay{transition:none}}
 .toc-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.toc-panel h4{margin:0;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--garuda-lite-muted)}
+.toc-panel h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--garuda-lite-muted)}
 .toc-close{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--garuda-lite-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit}
 .toc-close:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
 .toc-close svg{width:19px;height:19px}
