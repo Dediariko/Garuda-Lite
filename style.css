@@ -4,7 +4,7 @@ Theme URI: https://www.garuda.website/
 Author: Garuda Website
 Author URI: https://www.garuda.website/
 Description: A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage (one large card plus three companions), numbered article rows per category, a desktop icon rail and full-height drawer menu, dark mode, a sticky table of contents, and a three-column single post layout. Self-hosted Plus Jakarta Sans, hero image preloading, and deferred non-critical CSS keep it quick on phones and desktops.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -162,7 +162,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* ============ Homepage: baris per kategori, tanpa thumbnail ============ */
 .cat-block{margin-bottom:30px}
-.rows{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px}
+.rows{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:4px 16px}
 .row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--garuda-lite-line);text-decoration:none}
 .row:last-child{border-bottom:0}
 .row .no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);min-width:20px;text-align:right;flex:none;line-height:1.4;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -173,6 +173,8 @@ img{max-width:100%;height:auto;display:block}
 /* ============ Sidebar ============ */
 .site-sidebar{display:flex;flex-direction:column;gap:16px;min-width:0}
 .side-card,.widget{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px}
+/* v1.0.2: Recent Posts mengikuti padding .rows (4px 16px), bukan sebaliknya. */
+.widget_garuda_lite_recent_posts{padding:4px 16px}
 .side-card h3,.widget h3,.widget-title{font-size:15px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .side-card h3::before,.widget-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--garuda-lite-accent);flex:none}
 .side-card p{font-size:13px;line-height:1.6;color:var(--garuda-lite-muted);margin:0}
@@ -1259,8 +1261,9 @@ article.post .toc,main .toc{display:none!important}
    bila pemilik minta hero ikut rata, itu putusan desain terpisah. */
 @media(max-width:760px){
   .wrap-home{padding:18px 10px 8px}
-  .wrap-home .rows{padding:16px 7px}
+  .wrap-home .rows{padding:4px 7px}
   .wrap-home .side-card,.wrap-home .widget{padding:16px 7px}
+  .wrap-home .widget_garuda_lite_recent_posts{padding:4px 7px}
   .wrap-home .sec-head{padding:0 8px}
   .home-band-inner{padding:22px 18px 18px}
 }
