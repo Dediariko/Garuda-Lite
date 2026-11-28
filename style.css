@@ -1,0 +1,1266 @@
+/*
+Theme Name: Garuda Lite
+Theme URI: https://www.garuda.website/
+Author: Garuda Website
+Author URI: https://www.garuda.website/
+Description: A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage (one large card plus three companions), numbered article rows per category, a desktop icon rail and full-height drawer menu, dark mode, a sticky table of contents, and a three-column single post layout. Self-hosted Plus Jakarta Sans, hero image preloading, and deferred non-critical CSS keep it quick on phones and desktops.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: garuda-lite
+Tags: blog, news, one-column, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks
+*/
+
+/* ============ Tokens: warna, font, dan bayangan tema ============ */
+:root{
+  --garuda-lite-ink:#1a1a1a; --garuda-lite-muted:#616161; --garuda-lite-accent:#2b2b2b;
+  --garuda-lite-accent-soft:#ececec; --garuda-lite-bg:#f2f2f2; --garuda-lite-card:#ffffff;
+  --garuda-lite-line:#dedede; --garuda-lite-header:#ffffff; --garuda-lite-chip:#ededed; --garuda-lite-icon:#4d4d4d;
+  --garuda-lite-shadow:0 10px 30px rgba(0,0,0,.14);
+  --garuda-lite-link:#1a73e8; --garuda-lite-on-accent:#ffffff;
+  --garuda-lite-font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html[data-theme="dark"]{
+  --garuda-lite-ink:#ededed; --garuda-lite-muted:#a3a3a3; --garuda-lite-accent:#d6d6d6;
+  --garuda-lite-accent-soft:#262626; --garuda-lite-bg:#121212; --garuda-lite-card:#1c1c1c;
+  --garuda-lite-line:#333333; --garuda-lite-header:#181818; --garuda-lite-chip:#262626; --garuda-lite-icon:#a6a6a6;
+  --garuda-lite-link:#8ab4f8; --garuda-lite-on-accent:#161616;
+  --garuda-lite-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]){
+    --garuda-lite-ink:#ededed; --garuda-lite-muted:#a3a3a3; --garuda-lite-accent:#d6d6d6;
+    --garuda-lite-accent-soft:#262626; --garuda-lite-bg:#121212; --garuda-lite-card:#1c1c1c;
+    --garuda-lite-line:#333333; --garuda-lite-header:#181818; --garuda-lite-chip:#262626; --garuda-lite-icon:#a6a6a6;
+    --garuda-lite-link:#8ab4f8; --garuda-lite-on-accent:#161616;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--garuda-lite-font);background:var(--garuda-lite-bg);color:var(--garuda-lite-ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+body.garuda-lite-locked{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link:focus{position:fixed!important;width:auto;height:auto;clip:auto;top:8px;left:8px;z-index:200;background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);padding:10px 16px;border-radius:10px}
+::selection{background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent)}
+:focus-visible{outline:2px solid var(--garuda-lite-accent);outline-offset:2px;border-radius:4px}
+
+/* ============ Header ============ */
+.site-header{background:var(--garuda-lite-header);border-bottom:1px solid var(--garuda-lite-line);padding:0 20px;display:flex;align-items:center;gap:18px;min-height:62px;position:sticky;top:0;z-index:40}
+.admin-bar .site-header{top:32px}
+@media(max-width:782px){.admin-bar .site-header{top:46px}}
+.site-branding{display:flex;align-items:center;flex:none}
+.site-title{font-size:16px;font-weight:800;letter-spacing:-.5px;margin:0}
+.site-title a,.custom-logo-link{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.site-title em{font-style:normal;color:var(--garuda-lite-accent)}
+.custom-logo{max-height:40px;width:auto}
+/* (v1.3.0: menu horizontal header dihapus — Menu Utama lewat drawer/rel kiri) */
+.head-actions{margin-left:auto;display:flex;gap:6px;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:transparent;color:var(--garuda-lite-icon);display:inline-flex;align-items:center;justify-content:center;font:inherit}
+.icon-btn:hover{background:rgba(127,127,127,.14)}
+.icon-btn svg{width:20px;height:20px;flex:none}
+.burger{display:none}
+.searchbar{display:none;background:var(--garuda-lite-header);border-bottom:1px solid var(--garuda-lite-line);padding:10px 20px;position:sticky;top:62px;z-index:39}
+.searchbar.open{display:block}
+.searchbar form{display:flex;gap:8px;max-width:560px;width:100%;min-width:0}
+.searchbar input[type="search"]{flex:1 1 auto;min-width:0;width:100%;font:inherit;font-size:14px;padding:9px 14px;border:1px solid var(--garuda-lite-line);border-radius:10px;background:var(--garuda-lite-bg);color:var(--garuda-lite-ink);min-height:40px}
+.searchbar button{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:9px 18px;background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);min-height:40px}
+
+/* ============ Drawer HP ============ */
+.menu-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.menu-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;z-index:91;width:300px;max-width:86vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;background:var(--garuda-lite-header);color:var(--garuda-lite-ink);box-shadow:8px 0 30px rgba(0,0,0,.22);transform:translateX(-106%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s;display:flex;flex-direction:column;overflow:hidden}
+/* Hanya area menu yang di-scroll; kepala & dasar drawer diam di tempatnya */
+.drawer-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer-head{flex:none}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+@media(prefers-reduced-motion:reduce){.drawer,.menu-overlay{transition:none}html{scroll-behavior:auto}}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;min-height:62px;border-bottom:1px solid var(--garuda-lite-line)}
+.drawer-head .site-title{font-size:16px}
+.drawer-close{margin-left:auto}
+.drawer-nav{padding:10px 12px}
+.drawer-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.drawer-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;font-weight:600;padding:13px 12px;min-height:48px;border-radius:10px}
+.drawer-nav a:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
+.drawer-nav .count{margin-left:auto;font-size:12px;font-weight:700;color:var(--garuda-lite-accent);background:var(--garuda-lite-accent-soft);border-radius:999px;padding:2px 9px}
+/* Menu Sederhana (27 Nov 2026): sub-menu drawer — tertutup baku, dibuka
+   dengan ketuk tombol chevron tipis di samping tautan induk (bukan
+   dengan mengubah tautan itu). Tetap minimalis: menjorok 14px, teks
+   12px/500 abu-abu redup, tanpa hiasan; chevron berputar saat terbuka. */
+.drawer-nav li{position:relative}
+.drawer-nav li.menu-item-has-children>a{padding-right:46px}
+.drawer-nav .sub-menu{display:none;list-style:none;margin:0;padding:0 0 4px 14px;flex-direction:column}
+.drawer-nav li.is-open>.sub-menu{display:flex}
+.drawer-nav .sub-menu a{font-size:12px;font-weight:500;min-height:40px;padding:9px 12px;color:var(--garuda-lite-muted)}
+.drawer-nav .sub-menu a:hover{color:var(--garuda-lite-ink)}
+.drawer-nav .drawer-sub-toggle{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--garuda-lite-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.drawer-nav .drawer-sub-toggle:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
+.drawer-nav .drawer-sub-toggle:focus-visible{outline:2px solid var(--garuda-lite-accent);outline-offset:2px}
+.drawer-nav .drawer-sub-toggle svg{width:16px;height:16px;transition:transform .2s ease}
+.drawer-nav li.is-open>.drawer-sub-toggle svg{transform:rotate(180deg)}
+.drawer-sep{height:1px;background:var(--garuda-lite-line);margin:8px 20px}
+/* DESAIN35-lipatan (27 Nov 2026, keputusan pemilik ~18:15): dasar
+   drawer MENEMPEL di bawah (di luar .drawer-scroll, tidak ikut
+   scroll, selalu terlihat) dengan urutan dari atas ke bawah yang
+   SAMA dengan footer desktop: (1) baris ikon sosial, (2) baris
+   legal Privacy Policy / Terms of Use, (3) hak cipta + kredit tema
+   PALING BAWAH (.drawer-foot) dengan garis pemisah di atasnya
+   seperti footer desktop. */
+.drawer-bottom{flex:none;margin-top:0;border-top:1px solid var(--garuda-lite-line);padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:var(--garuda-lite-header)}
+.drawer-bottom .social-row{margin-bottom:14px}
+.drawer-legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:0}
+.drawer-legal ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.drawer-legal a{text-decoration:none;font-size:14px;font-weight:600;padding:4px 0}
+.drawer-legal a:hover{color:var(--garuda-lite-accent)}
+/* DESAIN35-lipatan (27 Nov 2026, keputusan pemilik ~18:15):
+   hak cipta + kredit tema kini di PALING BAWAH .drawer-bottom
+   (bukan lagi akhir .drawer-scroll) — teks tipis abu-abu 400
+   seperti judul baris, dengan garis pemisah di atasnya seperti
+   .footer-copy di footer desktop; padding kiri/kanan 0 karena
+   .drawer-bottom sudah memberi padding 20px. */
+.drawer-bottom .drawer-foot{margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--garuda-lite-line);display:flex;flex-direction:column;gap:6px}
+.drawer-foot .footer-copy,.drawer-foot .footer-credit{display:block;font-size:12.5px;font-weight:400;color:var(--garuda-lite-muted);line-height:1.6}
+.drawer-foot .footer-credit a{color:inherit;text-decoration:none}
+.drawer-foot .footer-credit a:hover{color:var(--garuda-lite-ink)}
+.social-row{display:flex;flex-wrap:wrap;gap:8px}
+.social-row a,.social-row .social-icon{width:38px;height:38px;border:1px solid var(--garuda-lite-line);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--garuda-lite-muted);text-decoration:none;background:var(--garuda-lite-card)}
+.social-row a:hover{color:var(--garuda-lite-ink);border-color:var(--garuda-lite-icon);background:rgba(127,127,127,.14)}
+.social-row .social-icon.is-empty{opacity:.75}
+.social-row svg{width:18px;height:18px;flex:none}
+
+/* ============ Layout ============ */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:22px 20px 8px;align-items:start;max-width:1200px;margin:0 auto}
+.wrap-single{grid-template-columns:minmax(0,1fr);max-width:860px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.sec-head h2{font-size:15px;font-weight:400;color:var(--garuda-lite-muted);margin:0;letter-spacing:-.3px;display:flex;align-items:center;gap:9px;line-height:1.3}
+/* PUTARAN 4 (desain30): aturan .sec-head h2::before (batang vertikal 2px
+   di depan judul seksi) DIHAPUS — semua <h2> di dalam .sec-head kini
+   memakai class section-head (19px/400/muted + garis mendatar ::after),
+   jadi tidak ada lagi <h2> polos yang butuh aturan ini. */
+.sec-head .more{margin-left:auto;font-size:13px;font-weight:700;color:var(--garuda-lite-accent);text-decoration:none;white-space:nowrap;padding:6px 2px}
+.card{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;overflow:hidden}
+.meta{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--garuda-lite-muted);flex-wrap:wrap}
+.meta .avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}
+.excerpt{font-size:13px;color:var(--garuda-lite-muted);line-height:1.55;margin:0 0 10px}
+
+/* ============ Homepage: artikel pilar 1 besar + 3 pendamping ============ */
+.pillar-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:30px}
+.pillar-main img.wp-post-image{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pillar-main .body{padding:14px 16px 16px}
+.pillar-main h3{font-size:17px;line-height:1.3;margin:9px 0 6px;font-weight:800;letter-spacing:-.2px}
+.pillar-main h3 a,.mini-card h3 a{text-decoration:none}
+.pillar-main h3 a:hover,.mini-card h3 a:hover{color:var(--garuda-lite-accent)}
+.pillar-side{display:flex;flex-direction:column;gap:14px}
+.mini-card{display:flex;gap:12px;padding:12px;align-items:flex-start;flex:1}
+.mini-card img.wp-post-image{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:none}
+.mini-card h3{font-size:17px;line-height:1.35;margin:7px 0 6px;font-weight:700}
+
+/* ============ Homepage: baris per kategori, tanpa thumbnail ============ */
+.cat-block{margin-bottom:30px}
+.rows{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:4px 16px}
+.row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--garuda-lite-line);text-decoration:none}
+.row:last-child{border-bottom:0}
+.row .no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);min-width:20px;text-align:right;flex:none;line-height:1.4;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.row .ttl{font-size:17px;font-weight:600;line-height:1.4}
+.row:hover .ttl{color:var(--garuda-lite-accent)}
+.row .dt{margin-left:auto;font-size:12.5px;color:var(--garuda-lite-muted);white-space:nowrap;flex:none}
+
+/* ============ Sidebar ============ */
+.site-sidebar{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side-card,.widget{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px}
+.side-card h3,.widget h3,.widget-title{font-size:15px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.side-card h3::before,.widget-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--garuda-lite-accent);flex:none}
+.side-card p{font-size:13px;line-height:1.6;color:var(--garuda-lite-muted);margin:0}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid var(--garuda-lite-line);font-size:14px}
+.widget li:last-child{border-bottom:0}
+.widget li a{display:flex;align-items:center;text-decoration:none;font-weight:600;padding:10px 0;min-height:40px}
+.cat-list{list-style:none;margin:0;padding:0}
+.cat-list li{border-bottom:1px solid var(--garuda-lite-line)}
+.cat-list li:last-child{border-bottom:0}
+.cat-list a{display:flex;align-items:center;text-decoration:none;font-size:14px;font-weight:600;padding:10px 0;min-height:40px}
+.cat-list .count,.widget .count{margin-left:auto;font-size:12px;font-weight:700;color:var(--garuda-lite-accent);background:var(--garuda-lite-accent-soft);border-radius:999px;padding:2px 9px}
+.pop{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--garuda-lite-line);text-decoration:none;align-items:flex-start}
+.pop:last-child{border-bottom:0;padding-bottom:2px}
+.pop-no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);min-width:20px;text-align:right;flex:none;line-height:1.4;padding-top:21px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pop-main{display:flex;flex-direction:column;min-width:0}
+.pop-meta{font-size:12px;color:var(--garuda-lite-muted);line-height:1.4;margin:0 0 4px}
+.pop-ttl{font-size:16px;font-weight:700;line-height:1.4;color:var(--garuda-lite-ink)}
+.pop-exc{font-size:13px;font-weight:400;color:var(--garuda-lite-muted);line-height:1.55;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pop:hover .pop-ttl{color:var(--garuda-lite-accent)}
+/* (gaya .pop lama digantikan aturan bernomor v1.3.6 di atas) */
+
+/* ============ Footer: legal + sosial di baris terbawah ============ */
+.site-footer{border-top:1px solid var(--garuda-lite-line);background:var(--garuda-lite-header);padding:18px 20px;margin-top:14px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--garuda-lite-muted)}
+.site-footer nav ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;flex-wrap:wrap}
+.site-footer .footer-nav{margin-left:auto}
+.site-footer a{text-decoration:none;font-weight:600}
+.site-footer a:hover{color:var(--garuda-lite-accent)}
+.footer-bottom{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--garuda-lite-line);padding-top:14px;margin-top:4px}
+.footer-legal ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;flex-wrap:wrap}
+
+/* ============ Artikel (single) ============ */
+.crumbs{font-size:13px;color:var(--garuda-lite-muted);margin-bottom:12px}
+.crumbs a{text-decoration:none;font-weight:600}
+.crumbs a:hover{color:var(--garuda-lite-accent)}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;gap:6px}
+article.post h1,.entry-title{font-size:36px;line-height:1.25;font-weight:800;letter-spacing:-.4px;margin:10px 0 12px;overflow-wrap:break-word}
+.post-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--garuda-lite-muted);margin-bottom:16px;flex-wrap:wrap}
+.post-meta .avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.featured{border-radius:14px;overflow:hidden;border:1px solid var(--garuda-lite-line);margin:0 0 6px}
+.featured img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.wp-caption{max-width:100%}
+.wp-caption-text,.caption{font-size:12px;color:var(--garuda-lite-muted);margin:6px 0 14px}
+.entry-content{position:relative;font-size:16px;line-height:1.7;overflow-wrap:break-word}
+.entry-content p{margin:0 0 16px}
+.entry-content h2{font-size:25px;font-weight:800;margin:26px 0 10px;letter-spacing:-.2px;scroll-margin-top:84px;line-height:1.35}
+.entry-content h3{font-size:24px;font-weight:800;margin:22px 0 8px;scroll-margin-top:84px}
+.entry-content h4{font-size:22px;font-weight:800;margin:20px 0 8px;scroll-margin-top:84px}
+.entry-content a{color:var(--garuda-lite-accent);font-weight:400}
+.entry-content ul,.entry-content ol{margin:0 0 16px;padding-left:22px}
+.entry-content li{margin:5px 0}
+.entry-content img{border-radius:10px}
+.entry-content table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;display:block;overflow-x:auto}
+.entry-content th,.entry-content td{border:1px solid var(--garuda-lite-line);padding:8px 10px;text-align:left}
+.entry-content blockquote{margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--garuda-lite-accent);background:var(--garuda-lite-card);border-radius:0 10px 10px 0}
+/* v1.3.9: gaya tag, navigasi pos, artikel terkait, panel daftar isi,
+   dan komentar dipindah ke assets/css/deferred.css (dimuat async,
+   khusus halaman singular) — semuanya di bawah lipatan / tampil
+   sesuai permintaan, tidak pernah terlihat pada render pertama. */
+.entry-content pre{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px}
+.alignwide{max-width:1100px}
+.alignfull{max-width:none}
+/* (gaya .rel-card lama digantikan aturan bernomor v1.3.6) */
+
+/* Daftar isi STICKY DI KANAN (v1.3.4, sebelumnya di kiri sejak v1.1.0):
+   tombol menempel di tepi KANAN layar (fixed, ikut saat scroll) dan
+   mengambang DI ATAS teks — tidak mengambil ruang layout; panel
+   "Contents" meluncur dari kanan. */
+.toc-zone{position:relative}
+.toc-btn{position:fixed;right:0;left:auto;top:50%;transform:translateY(-50%);z-index:85;width:34px;height:44px;border-radius:12px 0 0 12px;border:1px solid var(--garuda-lite-line);border-right:0;background:var(--garuda-lite-card);color:var(--garuda-lite-icon);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:-4px 4px 14px rgba(0,0,0,.14)}
+.toc-btn svg{width:18px;height:18px}
+.toc-btn[hidden]{display:none}
+
+/* ============ Arsip / pencarian / daftar artikel ============ */
+.archive-head{margin-bottom:18px}
+.archive-head h1{font-size:28px;font-weight:800;margin:6px 0;letter-spacing:-.3px}
+.archive-desc{color:var(--garuda-lite-muted);font-size:16px;line-height:1.6}
+.post-list{display:flex;flex-direction:column;gap:14px}
+.list-card{display:flex;gap:14px;padding:12px;align-items:flex-start;text-decoration:none}
+.list-card img.wp-post-image{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:none}
+.list-card h3{font-size:17px;line-height:1.35;margin:7px 0 6px;font-weight:700}
+.list-card h3 a{text-decoration:none}
+.list-card .excerpt{margin-top:6px}
+.list-card:hover h3{color:var(--garuda-lite-accent)}
+.pagination,.nav-links{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;align-items:center}
+.page-numbers{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 10px;border:1px solid var(--garuda-lite-line);border-radius:10px;background:var(--garuda-lite-card);text-decoration:none;font-size:14px;font-weight:700}
+.page-numbers.current{background:var(--garuda-lite-accent);border-color:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent)}
+a.page-numbers:hover{color:var(--garuda-lite-accent)}
+.empty-state{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:22px}
+.empty-state h2{margin:0 0 8px;font-size:25px}
+.empty-state .error-code{font-size:44px;margin:0 0 6px}
+.empty-state .back-home{margin-top:16px}
+.empty-state .back-home a{font-weight:700;color:var(--garuda-lite-accent)}
+.empty-state p{color:var(--garuda-lite-muted);margin:0 0 14px}
+
+/* ============ Komentar ============ */
+/* Gaya kolom komentar tinggal di assets/css/deferred.css (v1.3.9:
+   komponen di bawah lipatan, dimuat async khusus singular).
+   JANGAN menduplikasi aturannya di sini: deferred.css dimuat
+   sesudah style.css dan menang atas selektor yang sama, jadi
+   duplikat hanya menimbulkan kaskade ganda (insiden pekerja C,
+   28 Nov 2026 — blok di sini sempat melawan deferred.css). */
+
+/* ============ Gutenberg: editor & blok ============ */
+.wp-block{max-width:760px}
+.wp-block[data-align="wide"]{max-width:1100px}
+.wp-block[data-align="full"]{max-width:none}
+.wp-block-image img{border-radius:10px}
+.wp-block-button__link{background:var(--garuda-lite-accent);border-radius:10px;font-weight:700}
+.wp-block-quote{border-left:4px solid var(--garuda-lite-accent)}
+.wp-block-table table{border-collapse:collapse;width:100%}
+.wp-block-table th,.wp-block-table td{border:1px solid var(--garuda-lite-line);padding:8px 10px}
+.wp-block-search__input{border:1px solid var(--garuda-lite-line);border-radius:10px;padding:9px 12px;font:inherit}
+.wp-block-search__button{background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);border:0;border-radius:10px;font-weight:700}
+
+/* ============ Responsif: HP (<=760px) ============ */
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .site-sidebar{order:2}
+}
+@media(max-width:760px){
+  .wrap{padding:16px 12px 4px;gap:16px}
+  .burger{display:inline-flex}
+  .site-header{padding:0 12px;gap:8px}
+  .site-title{font-size:16px}
+  .pillar-grid{grid-template-columns:minmax(0,1fr)}
+  .mini-card img.wp-post-image{width:76px;height:76px}
+  .list-card img.wp-post-image{width:76px;height:76px}
+  .row{gap:10px}
+  .row .dt{display:none}
+  .row .ttl{font-size:15px}
+  article.post h1,.entry-title{font-size:28px}
+  .site-footer .footer-nav{margin-left:0}
+  .searchbar{top:62px;padding:10px 12px}
+}
+
+/* ============ Meta penulis: SATU baris, tanpa avatar (v1.0.1) ============ */
+.post-meta{flex-wrap:nowrap}
+.post-meta .wp-block-post-author-name,.post-meta .wp-block-post-date{white-space:nowrap}
+
+/* ============ Sticky bottom bar HP (v1.0.1) ============ */
+/* 5 tombol: Home, Share, Menu, Dark, Go Top — HANYA tampil di HP
+   (Search dihilangkan, diganti Share; posisi Share lama
+   diganti Go Top). */
+.mobile-bar{display:none}
+.mobile-bar-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;background:transparent;border:0;cursor:pointer;font:inherit;font-size:11px;font-weight:600;color:var(--garuda-lite-icon);text-decoration:none;border-radius:12px;padding:4px 2px}
+.mobile-bar-item svg{width:22px;height:22px;flex:none}
+.mobile-bar-item:hover,.mobile-bar-item:active{color:var(--garuda-lite-ink);background:rgba(127,127,127,.14)}
+@media(max-width:760px){
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--garuda-lite-header);border-top:1px solid var(--garuda-lite-line);border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  body{padding-bottom:64px}
+  /* DESAIN35: footer halaman HILANG di HP — isinya pindah ke drawer
+     (.drawer-foot); di desktop (>760px) footer tetap tampil. Bilah
+     bawah HP (.mobile-bar) TIDAK disentuh. */
+  .site-footer{display:none}
+}
+
+/* ============ v1.1.0: anti-meluber (overflow-x) di semua halaman ============ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+body{width:100%}
+img,video,iframe,embed,object,svg{max-width:100%}
+.site-header,.searchbar,.site-footer,.wrap,.garuda-lite-single,.entry-content,.entry-content p,.entry-content li,.entry-content figure,.entry-content figcaption{min-width:0;max-width:100%}
+.wrap-single{width:100%}
+article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100%;overflow-wrap:break-word;word-break:normal}
+.entry-content{overflow-x:clip}
+.entry-content pre{max-width:100%}
+.entry-content iframe,.entry-content video{width:100%;height:auto;aspect-ratio:16/9}
+.entry-content .wp-block-embed iframe{height:100%}
+.searchbar{width:100%}
+.search-form{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-width:0;max-width:560px}
+.search-form>svg{position:absolute;left:13px;width:17px;height:17px;color:var(--garuda-lite-muted);pointer-events:none;flex:none}
+.search-form input[type="search"]{flex:1 1 auto;min-width:0;width:100%;padding-left:38px}
+.search-form button{flex:0 0 auto;white-space:nowrap}
+
+/* ============ Kelas wajib WordPress ============ */
+.sticky{box-shadow:inset 3px 0 0 var(--garuda-lite-accent)}
+.gallery-caption{font-size:13px;color:var(--garuda-lite-muted);text-align:center;padding:6px 0}
+.comment-list .bypostauthor{border-left:3px solid var(--garuda-lite-accent)}
+.alignleft{float:left;margin:0 16px 12px 0;max-width:50%}
+.alignright{float:right;margin:0 0 12px 16px;max-width:50%}
+.aligncenter{display:block;margin-left:auto;margin-right:auto;text-align:center}
+@media(max-width:760px){
+  .wrap-single{padding-left:12px;padding-right:12px}
+  .garuda-lite-single{padding-left:12px;padding-right:12px;width:100%}
+  .searchbar form,.search-form{max-width:100%}
+  .featured img{width:100%}
+}
+
+/* ============ Single post ============ */
+/* Byline: avatar KECIL bulat 40px (dikunci tegas, tidak akan membesar) +
+   nama penulis, lalu baris "Updated: ... \00B7 ... min read". */
+.entry-dek:empty{display:none}
+.entry-dek{font-size:16px;line-height:1.6;color:var(--garuda-lite-muted);margin:0 0 14px;max-width:100%;overflow-wrap:break-word}
+.byline{display:flex;align-items:center;gap:8px;margin:0 0 14px;max-width:100%;min-width:0}
+.byline .avatar,.byline-avatar{width:28px!important;height:28px!important;min-width:28px;max-width:28px;border-radius:50%!important;object-fit:cover;flex:none;display:block}
+.byline-text{display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
+.byline-name{font-size:13px;font-weight:600;line-height:1.4;color:var(--garuda-lite-ink);white-space:nowrap;flex:none}
+.byline-sub{font-size:12px;color:var(--garuda-lite-muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.garuda-lite-byline-row{margin:0 0 16px}
+.garuda-lite-byline-row .wp-block-post-author__avatar img{width:28px!important;height:28px!important;border-radius:50%;object-fit:cover}
+.garuda-lite-byline-row .wp-block-post-author__name{font-size:13px;font-weight:600}
+.garuda-lite-byline-row .wp-block-post-date,.garuda-lite-byline-row p{font-size:12px;color:var(--garuda-lite-muted);margin:0}
+
+/* "In Short": kotak ringkasan berbutir tepat sesudah paragraf pembuka
+   (dibungkus otomatis oleh main.js dari heading "In Short" + daftarnya). */
+.in-short{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px 18px 8px;margin:20px 0 22px;max-width:100%}
+.in-short h2{margin:0 0 10px;font-size:25px}
+.in-short ul{list-style:none;margin:0 0 10px;padding:0}
+.in-short li{position:relative;margin:0 0 9px;padding-left:24px;line-height:1.6}
+.in-short li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--garuda-lite-accent)}
+/* Infografik / gambar di tengah isi: selebar konten, sudut membulat, caption kecil. */
+.entry-content figure{margin:20px 0}
+.entry-content figure img{width:100%;border-radius:12px}
+.entry-content figcaption{font-size:12px;color:var(--garuda-lite-muted);margin-top:7px;line-height:1.5}
+/* FAQ (H3 = pertanyaan), Methodology & References di akhir artikel. */
+.entry-content h2.faq-h,.entry-content h2.meth-h,.entry-content h2.refs-h{margin-top:32px;padding-top:20px;border-top:1px solid var(--garuda-lite-line)}
+.entry-content .faq-q{margin-top:18px}
+.entry-content .refs-list li{margin:0 0 8px;line-height:1.6;overflow-wrap:break-word}
+
+/* ============ v1.2.0: daftar isi TIDAK tampil inline di artikel ============ */
+/* Daftar isi hanya lewat tombol sticky kanan + panel "Contents" (di luar
+   .entry-content). Semua wadah TOC inline dari blok/plugin/HTML mentah di
+   dalam isi artikel disembunyikan; main.js juga membuangnya dari DOM dan
+   blok core/table-of-contents tidak dirender sama sekali (functions.php). */
+.entry-content .wp-block-table-of-contents,
+.entry-content .ez-toc-container,
+.entry-content #ez-toc-container,
+.entry-content .lwptoc,
+.entry-content .toc-container,
+.entry-content .table-of-contents,
+.entry-content .garuda-lite-inline-toc,
+.entry-content .toc{display:none!important}
+
+/* ============ v1.2.0: anti-meluber — tabel & gambar di HP (360px) ============ */
+/* Tabel: wadah bisa di-scroll horizontal, halaman tidak ikut bergeser.
+   .garuda-lite-table-scroll dibuat main.js membungkus tabel polos; blok tabel
+   Gutenberg (.wp-block-table) adalah wadah scroll-nya sendiri. */
+.garuda-lite-table-scroll{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+.garuda-lite-table-scroll>table{display:table;width:100%;margin:0;overflow:visible}
+.entry-content .wp-block-table{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+.entry-content .wp-block-table table{display:table;width:100%;margin:0}
+.entry-content td,.entry-content th{overflow-wrap:break-word}
+.entry-content a{overflow-wrap:break-word}
+/* Gambar: tidak ada gambar yang boleh melewati lebar viewport/konten,
+   termasuk gambar sisipan ber-atribut width/height atau gaya inline. */
+.entry-content img,
+.entry-content .wp-block-image img,
+.entry-content figure img{max-width:100%!important;height:auto!important}
+.entry-content figure,
+.entry-content .wp-block-image,
+.entry-content .wp-block-embed,
+.entry-content .wp-block-gallery{max-width:100%;min-width:0}
+.entry-content .wp-block-image img{width:auto}
+.featured img,.pillar-main img,.mini-card img,.list-card img{max-width:100%}
+@media(max-width:760px){
+  .entry-content table{font-size:13px}
+  .entry-content th,.entry-content td{padding:7px 8px}
+}
+
+/* ============ v1.3.0: header desktop + rel ikon kiri ============ */
+/* Header desktop: hamburger (selalu tampil, membuka drawer yang sama),
+   logo, kolom pencarian INLINE di dalam header, lalu ikon mode gelap
+   dan ikon profil penulis di kanan. TIDAK ada menu horizontal panjang
+   di header — Menu Utama hidup di drawer (hamburger) dan rel ikon kiri. */
+.burger{display:inline-flex}
+.head-search{display:none}
+.head-profile{display:none}
+@media(min-width:761px){
+  .head-search{display:block;flex:1 1 auto;max-width:430px;min-width:0;margin-left:6px}
+  .head-search .search-form{position:relative;display:flex;align-items:center}
+  .head-search .search-form>svg{position:absolute;left:13px;width:17px;height:17px;color:var(--garuda-lite-muted);pointer-events:none;flex:none}
+  .head-search .search-form input[type="search"]{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--garuda-lite-ink);background:var(--garuda-lite-bg);border:1px solid transparent;border-radius:999px;padding:9px 14px 9px 38px;min-height:40px}
+  .head-search .search-form input[type="search"]::placeholder{color:var(--garuda-lite-muted)}
+  .head-search .search-form input[type="search"]:focus{outline:none;border-color:var(--garuda-lite-accent);background:var(--garuda-lite-card)}
+  .head-search .search-form button{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .head-actions .head-search-toggle{display:none}
+  .head-profile{display:inline-flex;text-decoration:none}
+}
+/* Rel ikon vertikal DESKTOP: sederet ikon
+   menempel di tepi KIRI layar, di bawah header, dari atas sampai dasar:
+   Home, Menu, Search, profil penulis, Guide, Statistics, News, lalu
+   Dark, Share, dan kembali ke atas menempel di dasar rel.
+   HANYA tampil di desktop (>=1025px); di HP/tablet rel ini tidak ada —
+   navigasi HP tetap sticky bottom bar + drawer. */
+.side-rail{display:none}
+@media(min-width:1025px){
+  body{padding-left:58px}
+  .side-rail{display:flex;flex-direction:column;align-items:center;gap:4px;position:fixed;left:0;top:0;bottom:0;width:58px;padding:76px 0 12px;background:var(--garuda-lite-header);border-right:1px solid var(--garuda-lite-line);z-index:55}
+  .admin-bar .side-rail{top:32px;padding-top:44px}
+  .side-rail-item{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--garuda-lite-icon);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit;text-decoration:none}
+  .side-rail-item svg{width:21px;height:21px;flex:none}
+  .side-rail-item:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
+  .side-rail-item.is-active{color:var(--garuda-lite-ink);background:rgba(127,127,127,.14)}
+  .side-rail-sep{width:24px;height:1px;background:var(--garuda-lite-line);margin:8px 0;flex:none}
+  .side-rail-spacer{flex:1 1 auto}
+  /* (v1.3.4: tombol daftar isi sticky TIDAK lagi di kiri — kini selalu
+     di tepi KANAN layar, jadi tidak perlu digeser mengikuti rel ini.) */
+}
+
+/* ============ v1.3.1: daftar isi inline dibuang total + tombol sticky tidak menutupi teks ============ */
+/* (1) Daftar isi inline: lapisan CSS terakhir. Kotak TOC suntikan plugin
+   (the_content) sudah dibuang di server oleh functions.php; aturan ini
+   menyembunyikan sisa wadah TOC dari plugin/blok mana pun, di mana pun
+   di dalam artikel — bukan hanya di dalam .entry-content. */
+#ez-toc-container,.ez-toc-container,#toc_container,.toc_container,
+.lwptoc,.simpletoc,.wp-block-table-of-contents,.wp-block-rank-math-toc-block,
+.ub_table-of-contents,.toc-container,.table-of-contents,.garuda-lite-inline-toc,
+article.post .toc,main .toc{display:none!important}
+
+/* (2) Tombol sticky daftar isi TIDAK PERNAH menutupi teks.
+   Tombol diperkecil (34px, ikon 18px) dan halaman artikel mencadangkan
+   GUTTER KIRI khusus untuk tombol: seluruh kolom artikel (judul, dek,
+   byline, gambar utama, isi) bergeser ke kanan selebar tombol + jarak
+   aman, di semua lebar layar. Tombol selalu berada di dalam gutter itu,
+   tidak pernah di atas huruf judul atau isi.
+   HP (<=760px): gutter 52px — tombol 32px di tepi kiri, teks mulai 52px.
+   Tablet (761-1024px): gutter 60px — tombol 34px, teks mulai 60px.
+   Desktop (>=1025px): rel ikon 58px + tombol 36px menempel di tepi rel
+   (berakhir di 94px); padding kiri kolom artikel 64px di atas padding
+   body 58px membuat teks mulai paling kiri di 122px — selalu ada jarak
+   aman >=28px dari tepi kanan tombol. */
+@media(max-width:760px){
+  body.single-post .wrap-single,body.single-post .garuda-lite-single{padding-left:52px}
+  .toc-btn{width:32px;height:42px}
+  .toc-btn svg{width:17px;height:17px}
+}
+@media(min-width:761px) and (max-width:1024px){
+  body.single-post .wrap-single,body.single-post .garuda-lite-single{padding-left:60px}
+}
+@media(min-width:1025px){
+  .toc-btn{width:36px}
+  body.single-post .wrap-single,body.single-post .garuda-lite-single{padding-left:64px}
+}
+
+/* ============ v1.3.2: jarak tepi HP — konten TIDAK menempel ke sisi layar ============ */
+/* Keluhan pemilik (21:26): di halaman artikel HP, teks isi, caption, dan
+   judul menempel ke tepi kiri-kanan layar tanpa jarak. Sebabnya: gutter
+   HP wadah halaman hanya 12px, hanya menjangkau templat PHP (.wrap),
+   jalur templat blok/cadangan Gutenberg tidak bergutter, dan blok
+   alignfull bisa menarik elemen selebar viewport.
+   Aturan ini (paling akhir, menang atas semua aturan sebelumnya):
+   - Beranda, arsip, pencarian, 404, halaman statis: 18px kiri + 18px kanan.
+   - Artikel (single post): kanan 18px; kiri 52px — gutter khusus tombol
+     daftar isi sticky (tombol 32px di tepi kiri + jarak aman 20px),
+     jadi teks tetap berjarak jauh dari tepi DAN tidak tertutup tombol.
+   - Header, bilah pencarian, dan footer disejajarkan ke gutter yang sama.
+   - Tidak ada elemen isi (judul, byline, gambar utama, paragraf, tabel,
+     caption, figure) yang boleh keluar dari kolom bergutter itu. */
+@media(max-width:760px){
+  .wrap{padding:18px 18px 8px}
+  .wrap-single{padding-left:18px;padding-right:18px}
+  .garuda-lite-single{padding:18px 18px 8px}
+  .wrap>*{min-width:0}
+  .site-header{padding-left:18px;padding-right:18px}
+  .searchbar{padding-left:18px;padding-right:18px}
+  .site-footer{padding-left:18px;padding-right:18px}
+  /* Artikel: gutter kiri tombol daftar isi + gutter kanan 18px,
+     di jalur templat PHP maupun blok. */
+  body.single-post .wrap-single,
+  body.single-post .garuda-lite-single{padding-left:52px;padding-right:18px}
+  body.single-post .wp-site-blocks>main:not(:has(.wrap-single)):not(:has(.garuda-lite-single)),
+  body.single-post main.wp-block-group:not(:has(.wrap-single)):not(:has(.garuda-lite-single)){padding-left:52px;padding-right:18px}
+  .wp-site-blocks>main:not(:has(.wrap)):not(:has(.garuda-lite-single)),
+  main.wp-block-group:not(:has(.wrap)):not(:has(.garuda-lite-single)){padding-left:18px;padding-right:18px}
+  /* Elemen artikel & isi: tetap di dalam kolom, tidak menyentuh tepi. */
+  article.post,.entry-title,.entry-dek,.byline,.featured,.caption,
+  .wp-caption-text,.entry-content,.post-nav,.tags,.related,
+  .comments-area{min-width:0;max-width:100%}
+  .featured{margin-left:0;margin-right:0}
+  .entry-content figure,.entry-content .wp-block-image,
+  .entry-content .wp-block-table,.entry-content .wp-block-embed,
+  .entry-content .wp-block-gallery,.garuda-lite-table-scroll{margin-left:0;margin-right:0;max-width:100%}
+  .entry-content .alignfull,.entry-content .alignwide,
+  .wp-block-post-content .alignfull,.wp-block-post-content .alignwide{max-width:100%!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+  .wp-block-post-content{max-width:100%;min-width:0}
+}
+
+/* ============ v1.3.3: tabel lebar di HP jadi kartu bertumpuk (tanpa geser) ============ */
+/* Keluhan pemilik: tabel 4 kolom "The 7 sources at a glance" meluber ke
+   tepi kanan HP — hanya Source, License, dan sebagian Attribution yang
+   terlihat, teks Attribution terpotong di tengah kata, dan kolom ke-4
+   "Monetized videos" tidak terlihat tanpa digeser horizontal.
+   Perbaikan (HP <=760px, berlaku untuk SEMUA tabel di isi artikel,
+   bukan hanya tabel itu): geser horizontal DIMATIKAN; setiap baris
+   tabel menjadi satu kartu bertumpuk yang utuh di dalam gutter artikel
+   (simetris, kini 18px kiri / 18px kanan sejak v1.3.4), dan setiap sel menampilkan label kolomnya
+   di atas nilainya, jadi keempat kolom terbaca penuh tanpa ada yang
+   terpotong dan tanpa teks menyentuh tepi kanan layar. Label berasal
+   dari atribut data-label yang diisi server (functions.php) dan
+   dicadangkan main.js dari baris judul tabel (thead / baris th
+   pertama). Desktop (>760px) TIDAK berubah: tabel tetap tampil
+   sebagai tabel biasa dengan wadah scroll pengaman seperti sebelumnya. */
+@media(max-width:760px){
+  .garuda-lite-table-scroll,
+  .entry-content .wp-block-table,
+  .wp-block-post-content .wp-block-table{overflow:visible}
+  .entry-content table,
+  .wp-block-post-content table{display:block;width:100%!important;max-width:100%;border-collapse:separate;border-spacing:0;overflow:visible;margin:0}
+  .entry-content .wp-block-table table,
+  .wp-block-post-content .wp-block-table table,
+  .garuda-lite-table-scroll>table{display:block;width:100%!important;max-width:100%;margin:0}
+  .entry-content table caption,
+  .wp-block-post-content table caption{display:block;width:100%;max-width:100%;text-align:left;padding:0 2px 8px;font-weight:700;overflow-wrap:break-word}
+  .entry-content table thead,
+  .wp-block-post-content table thead{display:none}
+  .entry-content table tbody,
+  .entry-content table tfoot,
+  .wp-block-post-content table tbody,
+  .wp-block-post-content table tfoot{display:block;width:100%;max-width:100%}
+  .entry-content table tr,
+  .wp-block-post-content table tr{display:block;width:100%;max-width:100%;background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:12px;padding:2px 0;margin:0 0 12px;overflow:hidden}
+  .entry-content table tr.garuda-lite-head-row,
+  .wp-block-post-content table tr.garuda-lite-head-row{display:none}
+  .entry-content table td,
+  .entry-content table tbody th,
+  .wp-block-post-content table td,
+  .wp-block-post-content table tbody th{display:block;width:100%!important;max-width:100%;min-width:0;border:0;border-bottom:1px solid var(--garuda-lite-line);padding:9px 12px;text-align:left;white-space:normal;overflow-wrap:break-word;line-height:1.55}
+  .entry-content table tr td:last-child,
+  .entry-content table tr th:last-child,
+  .wp-block-post-content table tr td:last-child,
+  .wp-block-post-content table tr th:last-child{border-bottom:0}
+  .entry-content table td::before,
+  .entry-content table tbody th::before,
+  .wp-block-post-content table td::before,
+  .wp-block-post-content table tbody th::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--garuda-lite-muted);line-height:1.4;margin:0 0 2px}
+  .entry-content table td:not([data-label])::before,
+  .entry-content table td[data-label=""]::before,
+  .entry-content table tbody th:not([data-label])::before,
+  .entry-content table tbody th[data-label=""]::before,
+  .wp-block-post-content table td:not([data-label])::before,
+  .wp-block-post-content table td[data-label=""]::before,
+  .wp-block-post-content table tbody th:not([data-label])::before,
+  .wp-block-post-content table tbody th[data-label=""]::before{display:none}
+  .entry-content table td:first-child,
+  .wp-block-post-content table td:first-child{font-weight:700}
+}
+
+/* ============ v1.3.4: daftar isi di KANAN, mengambang di atas teks; gutter artikel SIMETRIS ============ */
+/* Permintaan pemilik (21:52): tombol daftar isi yang ditandai merah di
+   tepi KIRI dipindah ke sebelah KANAN, posisinya berada DI ATAS teks
+   (mengambang), sehingga space kiri dan kanan presisi.
+   - Tombol: fixed di tepi kanan layar (right:0, left:auto) di SEMUA
+     lebar layar — murni overlay di atas teks, TIDAK mengambil ruang
+     layout, jadi kolom artikel tidak perlu gutter khusus lagi.
+   - Panel "Contents": ikut di kanan, meluncur masuk dari kanan.
+   - Gutter artikel SIMETRIS/PRESISI: aturan gutter kiri khusus tombol
+     dari v1.3.1 (tablet 60px, desktop 64px) dan v1.3.2 (HP 52px)
+     DICABUT di sini — kiri = kanan di semua lebar layar:
+     HP (<=760px) 18px = 18px; tablet & desktop 20px = 20px
+     (padding dasar .wrap/.garuda-lite-single). Rel ikon kiri desktop dan
+     padding-left body 58px untuk rel itu TIDAK berubah. */
+.toc-btn{left:auto;right:0}
+@media(max-width:760px){
+  body.single-post .wrap-single,
+  body.single-post .garuda-lite-single{padding-left:18px;padding-right:18px}
+  body.single-post .wp-site-blocks>main:not(:has(.wrap-single)):not(:has(.garuda-lite-single)),
+  body.single-post main.wp-block-group:not(:has(.wrap-single)):not(:has(.garuda-lite-single)){padding-left:18px;padding-right:18px}
+  .toc-btn{width:32px;height:42px}
+  .toc-btn svg{width:17px;height:17px}
+}
+@media(min-width:761px) and (max-width:1024px){
+  body.single-post .wrap-single,body.single-post .garuda-lite-single{padding-left:20px;padding-right:20px}
+  .toc-btn{width:34px}
+}
+@media(min-width:1025px){
+  body.single-post .wrap-single,body.single-post .garuda-lite-single{padding-left:20px;padding-right:20px}
+  .toc-btn{width:36px}
+}
+
+/* ============ Skala teks (HP) + breadcrumb SATU baris + ikon drawer ============ */
+/* Ukuran HP: isi artikel 15px,
+   dek 15px, judul kartu 15px; judul artikel 28px sudah diatur di
+   blok HP yang lama. Breadcrumb: pemilik meminta SATU baris selalu —
+   <ol> tidak lagi membungkus (flex-wrap:nowrap), butir tautan tidak
+   menyusut, dan butir terakhir (judul artikel) dipotong elipsis.
+   Ikon di dalam drawer memakai warna ikon yang sama (--garuda-lite-icon). */
+.crumbs ol{flex-wrap:nowrap}
+.crumbs li{flex:none;white-space:nowrap}
+.crumbs li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.drawer-nav a svg{color:var(--garuda-lite-icon)}
+/* Ikon butir menu drawer (28 Nov 2026, pekerja E): SVG inline 18px di
+   kiri label, selaras dengan label (tautan drawer flex + gap 12px);
+   warnanya mengikuti warna teks tema --garuda-lite-muted (#616161
+   di mode terang, #a3a3a3 di mode gelap) lewat currentColor, bukan
+   warna ikon rel (--garuda-lite-icon). Sub-menu 16px. */
+.drawer-nav a svg.drawer-menu-icon{width:18px;height:18px;flex:none;color:var(--garuda-lite-muted)}
+.drawer-nav .sub-menu a svg.drawer-menu-icon{width:16px;height:16px}
+@media(max-width:760px){
+  .entry-content{font-size:15px}
+  .entry-dek{font-size:15px}
+  .archive-desc{font-size:15px}
+  .pillar-main h3{font-size:15px}
+  .mini-card h3{font-size:15px}
+  .list-card h3{font-size:15px}
+}
+
+/* ============ v1.3.6: penomoran baris kategori ============ */
+/* Nomor baris (01, 02, ...) mengikuti referensi  pemilik:
+   jauh lebih kecil dari judul baris, abu-abu muted, berat medium,
+   dan RATA KE ATAS (flex-start) — bukan baseline dan bukan di
+   tengah. Judul baris, tanggal, dan hover judul tidak berubah. */
+.row{align-items:flex-start}
+.row .no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);line-height:1.4;padding-top:2px}
+@media(max-width:760px){
+  .row .no{font-size:11px;min-width:18px;padding-top:2px}
+}
+
+/* ============ v1.3.6: byline penulis kecil minimalis ============ */
+/* Satu baris: avatar 28px, nama 13px, "Updated: ... · ... min read"
+   12px abu-abu di baris yang sama, ikon share tipis abu-abu di
+   ujung kanan. Tanpa latar, tanpa hiasan tambahan. */
+.byline-share{margin-left:auto;flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--garuda-lite-icon);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:inherit}
+.byline-share svg{width:18px;height:18px;flex:none}
+.byline-share:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
+@media(max-width:760px){
+  .byline{gap:7px}
+  .byline-text{gap:6px}
+  .byline-name{font-size:12.5px}
+  .byline-sub{font-size:11.5px}
+  .byline-share{width:28px;height:28px}
+}
+
+/* ============ v1.3.6: Popular Posts + You may like these posts ============ */
+/* Dua seksi bernomor: nomor 01-04 kecil abu-abu
+   rata atas; Popular Posts bermeta tanggal + kategori di atas
+   judul; related berthumbnail kecil di kanan. Daftar polos,
+   tanpa kartu berbingkai, tanpa hiasan tambahan. */
+
+/* ============ v1.3.7: byline HP membungkus + tautan isi tidak tebal ============ */
+/* Byline: di HP teks byline boleh membungkus ke baris kedua
+   (white-space normal, tanpa elipsis) supaya "min read" selalu
+   terlihat penuh walau waktu baca dua digit (mis. 18 min read).
+   Desktop tidak berubah: tetap satu baris seperti sebelumnya. */
+@media(max-width:760px){
+  .byline-text{flex-wrap:wrap;row-gap:1px}
+  .byline-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+}
+/* Tautan di dalam isi artikel (terutama daftar Referensi) TIDAK
+   tebal: bobot normal 400, warna tautan tetap sama. Berlaku juga
+   bila tautan terbungkus atau membungkus <strong>/<b>, dan untuk
+   varian blok .wp-block-post-content. */
+.entry-content a,.entry-content a strong,.entry-content a b,.entry-content strong a,.entry-content b a,
+.wp-block-post-content a,.wp-block-post-content a strong,.wp-block-post-content a b,.wp-block-post-content strong a,.wp-block-post-content b a{font-weight:400}
+
+/* ============ v1.3.8: Popular Posts #01 bergambar besar ============ */
+/* Pos 01 seksi Popular Posts: gambar featured BESAR (16:9,
+   selebar kartu sidebar) di atas baris nomor/teks — gambar,
+   lalu meta tanggal + kategori, judul, excerpt. .pop-first
+   membungkus (flex-wrap) dan .pop-hero mengambil satu baris
+   penuh (flex 0 0 100%); nomor 01 tetap kecil abu-abu rata
+   atas sejajar judul (padding-top .pop-no tidak berubah).
+   Pos 02-04 tetap teks saja seperti sebelumnya. Bila pos 01
+   tidak punya featured image, sidebar.php tidak mencetak
+   .pop-hero maupun kelas .pop-first sama sekali — pos itu
+   tampil sebagai pos teks biasa, tanpa placeholder. */
+.pop-first{flex-wrap:wrap;row-gap:10px}
+.pop-hero{flex:0 0 100%;display:block;border-radius:10px;overflow:hidden}
+.pop-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.pop-first .pop-main{flex:1 1 0%}
+
+/* ============ v1.3.9: LCP — tanpa aturan visual baru ============ */
+/* Perbaikan LCP murni cara muat, BUKAN tampilan: preload +
+   fetchpriority gambar utama, sizes srcset yang pas, CSS
+   non-kritis async (assets/css/deferred.css), font async, dan
+   JS defer ada di functions.php / templat. Tidak ada satu pun
+   aturan visual yang berubah di versi ini. */
+
+/* ============ Thumbnail kartu KOTAK 1:1 + judul kartu lega + judul seksi ============ */
+/* (1) Thumbnail kartu KOTAK sama sisi (permintaan pemilik dari
+   tangkapan HP): thumbnail kartu pendamping pilar, kartu daftar
+   arsip/pencarian ditegaskan ulang di sini (blok terakhir, menang
+   urutan kaskade) sebagai kotak 1:1 — lebar = tinggi +
+   aspect-ratio 1/1 + object-fit:cover, di desktop maupun HP —
+   supaya tidak ada keadaan yang menampilkannya persegi panjang.
+   Thumbnail artikel terkait ditegaskan sama di deferred.css.
+   Gambar besar Popular Posts #01 (.pop-hero) TIDAK termasuk:
+   tetap 16:9 seperti sebelumnya. Gambar utama pilar juga tetap
+   16:9. */
+.mini-card img.wp-post-image,.list-card img.wp-post-image{width:104px;height:104px;aspect-ratio:1/1;object-fit:cover}
+@media(max-width:760px){
+  .mini-card img.wp-post-image,.list-card img.wp-post-image{width:76px;height:76px;aspect-ratio:1/1}
+}
+/* (2) Judul kartu yang membungkus banyak baris (mis. 3 baris)
+   diberi jarak antar-baris yang lega dan rapi: line-height
+   judul kartu pilar, pendamping, dan daftar -> 1.45 (ukuran
+   huruf, bobot, dan margin tidak berubah). */
+.pillar-main h3,.mini-card h3,.list-card h3{line-height:1.45}
+/* (3) AKAR MASALAH thumbnail persegi panjang (temuan ukur
+   Chromium): <a> pembungkus thumbnail adalah item flex yang
+   menyusut, dan max-width:100% lalu memangkas lebar gambar
+   mengikuti lebar <a> sementara tingginya tetap. Pembungkus
+   kini TIDAK boleh menyusut (flex:none) dan gambar block —
+   kotak 1:1 di butir (1) benar-benar terwujud di semua lebar. */
+.mini-card>a,.list-card>a{flex:none;display:block}
+.mini-card img.wp-post-image,.list-card img.wp-post-image{display:block}
+/* (4) Judul seksi: teks judul diikuti GARIS horizontal
+   pendek di kanannya, tanpa batang aksen di kiri, 19px.
+   PUTARAN 4 (desain30, putusan pemilik 27 Nov 2026 ~08:24):
+   teks TIPIS abu-abu — 400 + muted (#616161), BUKAN tebal;
+   "Pinned Post" adalah model GARISNYA saja, teksnya pun
+   ikut 400/muted. Berlaku untuk SEMUA judul seksi: "Pinned
+   Post", Guide/Statistics/News, "You may like these posts",
+   dan judul kartu sidebar (Tentang/Kategori/Popular Posts)
+   serta judul widget sidebar (klasik + blok). */
+.sec-head h2.section-head,.side-card h3.section-head,.widget-title.section-head{font-size:19px;font-weight:400;color:var(--garuda-lite-muted);letter-spacing:-.2px}
+.sec-head h2.section-head::before,.side-card h3.section-head::before,.widget-title.section-head::before{display:none}
+.section-head::after{content:"";width:52px;height:1px;background:var(--garuda-lite-muted);opacity:.55;flex:none;align-self:center}
+/* PUTARAN 4: judul widget BLOK di sidebar (Recent Posts/Comments —
+   h2.wp-block-heading, bukan h3.widget-title) mendapat perlakuan
+   yang sama; dirender WP dari blok, jadi tidak bisa diberi class —
+   aturannya ditulis eksplisit di sini, terbatas .site-sidebar
+   (footer-1 tidak ikut). */
+.site-sidebar .widget h2.wp-block-heading{font-size:19px;font-weight:400;color:var(--garuda-lite-muted);letter-spacing:-.2px;margin:0 0 10px;display:flex;align-items:center;gap:8px;line-height:1.3}
+.site-sidebar .widget h2.wp-block-heading::after{content:"";width:52px;height:1px;background:var(--garuda-lite-muted);opacity:.55;flex:none;align-self:center}
+/* (5) Kartu pinned: gambar besar penuh, lalu
+   kartu putih MENUMPUK di atas bagian bawah gambar (margin
+   negatif) berisi "in Guide", judul, kutipan, dan tanggal.
+   Tanpa featured image, panel tampil biasa tanpa tumpukan.
+   Wadah luar transparan tanpa bingkai; panel yang berbingkai. */
+.pinned-card{background:transparent;border:0;overflow:visible;box-shadow:none}
+.pinned-card>a{display:block}
+.pinned-card img.wp-post-image{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.pinned-card .body{padding:16px 18px 18px}
+.pinned-card.has-thumb .body{position:relative;background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;box-shadow:var(--garuda-lite-shadow);margin:-56px 14px 0;padding:16px 18px 18px}
+.pin-cat{font-size:13.5px;color:var(--garuda-lite-muted);margin:0 0 6px;line-height:1.5}
+.pin-cat a{color:var(--garuda-lite-muted);text-decoration:none;font-weight:600}
+.pin-cat a:hover{color:var(--garuda-lite-accent)}
+.pinned-card .meta{margin-top:10px}
+
+/* (6) Warna monokrom + tautan biru:
+   SEMUA elemen UI hitam-abu-abu lewat token di :root (terang
+   dan gelap) — pill kategori, tombol, batang seksi, lencana,
+   ikon, hover. SATU pengecualian: TAUTAN ISI berwarna biru
+   (--garuda-lite-link), tanpa garis bawah; garis bawah
+   hanya muncul saat hover. Tautan judul, navigasi, dan
+   breadcrumb tetap warna tinta. Logo situs tidak diubah di sini. */
+.entry-content a,.wp-block-post-content a{color:var(--garuda-lite-link);text-decoration:none}
+.entry-content a:hover,.wp-block-post-content a:hover{text-decoration:underline}
+.comment-body a{color:var(--garuda-lite-link);text-decoration:none}
+.comment-body a:hover{text-decoration:underline}
+.sec-head .more{color:var(--garuda-lite-link);text-decoration:none}
+.sec-head .more:hover{text-decoration:underline}
+
+/* ============ v1.3.12: single post desktop TIGA KOLOM ============ */
+/* Tata letak tiga kolom artikel desktop:
+   kepala artikel (breadcrumb, pill, judul, dek, byline) dan gambar
+   utama tetap SELEBAR PENUH di atas; di BAWAH gambar utama halaman
+   terbagi tiga kolom — Daftar Isi sebagai sidebar KIRI (rata kiri,
+   sejajar awal badan artikel, STICKY saat scroll), badan artikel
+   di TENGAH (tetap sempit), dan Popular Posts sebagai sidebar
+   KANAN (di bawah judul). Tombol "Daftar isi" tepi kanan DIHAPUS
+   di desktop karena sudah ada sidebar kiri; tombol + panel
+   Contents TETAP dipakai di HP/tablet (<=1024px) yang tidak
+   punya ruang untuk sidebar. Rel ikon kiri desktop tidak berubah.
+   Sidebar daftar isi memakai gaya daftar yang sama dengan panel
+   Contents (nomor hierarkis dari main.js, daftar yang sama). */
+.single-columns{display:block}
+.toc-sidebar{display:none}
+.single-pop{margin-top:26px;min-width:0}
+@media(max-width:1024px){
+  /* Tanpa sidebar kiri: daftar isi hanya lewat tombol tepi kanan. */
+  .toc-sidebar{display:none!important}
+}
+@media(min-width:1025px){
+  .toc-btn{display:none}
+  body.single-post .wrap-single{max-width:1240px}
+  .single-columns{display:grid;grid-template-columns:190px minmax(0,1fr) 270px;gap:20px;align-items:start;margin-top:4px}
+  .toc-sidebar{display:block;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;overflow-x:hidden;min-width:0;text-align:left;padding:2px 6px 10px 0}
+  .admin-bar .toc-sidebar{top:116px;max-height:calc(100vh - 136px)}
+  .toc-side-title{margin:0 0 8px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--garuda-lite-muted)}
+  .toc-sidebar ol{list-style:none;margin:0;padding:0}
+  .toc-sidebar li{margin:0}
+  .toc-sidebar a{display:flex;gap:9px;font-size:14px;font-weight:500;text-decoration:none;line-height:1.45;color:var(--garuda-lite-ink);padding:6px 4px;border-radius:8px}
+  .toc-sidebar a:hover{color:var(--garuda-lite-accent);background:var(--garuda-lite-accent-soft)}
+  .toc-sidebar .toc-num{flex:none;font-weight:600;color:var(--garuda-lite-ink);min-width:26px}
+  .toc-sidebar a:hover .toc-num{color:var(--garuda-lite-accent)}
+  .toc-sidebar .toc-item-sub a{padding-left:22px;font-size:13.5px}
+  .toc-sidebar .toc-item-sub .toc-num{min-width:34px}
+  .single-body{min-width:0}
+  .single-pop{margin-top:0;min-width:0}
+}
+@media(min-width:1280px){
+  .single-columns{grid-template-columns:210px minmax(0,1fr) 300px;gap:22px}
+}
+
+/* ============ v1.3.13: gambar utama selebar kolom artikel + Popular Posts rata atas ============ */
+/* Keputusan pemilik: gambar unggulan TIDAK lagi full kiri-kanan.
+   Di desktop (>=1025px) gambar utama kini duduk di KOLOM TENGAH
+   .single-columns (di dalam .single-body, di atas badan artikel —
+   lihat single.php v1.3.13), selebar kolom artikel itu, dan
+   Popular Posts di kolom kanan mulai di ketinggian yang sama:
+   bagian atasnya RATA dengan bagian atas gambar. Ketiga kolom
+   sudah align-items:start + margin-top:0 sejak v1.3.12, jadi
+   perubahan ini murni pemindahan gambar ke kolom tengah;
+   aturan di bawah hanya menegaskan lebar gambar = lebar kolom
+   tengah dan tidak ada jarak atas tambahan. Judul/dek/byline
+   tetap selebar penuh di atas ketiga kolom. Di HP/tablet
+   (<=1024px) tidak berubah: satu kolom, gambar selebar kolom
+   sesudah byline, Popular Posts bertumpuk di bawah artikel,
+   daftar isi lewat tombol tepi kanan. sizes + preload gambar
+   utama disesuaikan di functions.php (garuda_lite_hero_sizes). */
+.single-hero .featured{width:100%;margin-top:0}
+.single-hero .featured img{width:100%}
+@media(min-width:1025px){
+  .single-pop{margin-top:0}
+}
+
+/* ============ v1.3.14: Daftar Isi tetap di bawah gambar; hanya Popular Posts rata atas ============ */
+/* Klarifikasi pemilik atas v1.3.13: Daftar Isi TIDAK ikut naik ke
+   ketinggian gambar — bagian atasnya tetap sejajar AWAL BADAN
+   artikel, yaitu di BAWAH gambar unggulan (seperti v1.3.12).
+   Hanya Popular Posts yang rata atas dengan gambar. Struktur
+   (single.php v1.3.14): gambar + caption kini di .single-hero,
+   anak langsung .single-columns di luar .single-body. Di desktop
+   grid jadi DUA baris: baris 1 = .single-hero (kolom tengah) +
+   .single-pop (kolom kanan, membentang 2 baris, align start,
+   jadi atasnya rata dengan atas gambar); baris 2 = .toc-sidebar
+   (kolom kiri, sticky seperti sebelumnya) + .single-body (kolom
+   tengah), jadi atas Daftar Isi = atas badan artikel persis.
+   row-gap:0 — jarak gambar ke isi tetap diatur margin figure
+   (0 0 6px) + caption (6px 0 14px) seperti v1.3.13, bukan gap
+   grid. Lebar kolom TIDAK berubah (gambar tetap selebar kolom
+   artikel, sizes/preload v1.3.13 tetap berlaku). Di HP/tablet
+   (<=1024px) tidak berubah: satu kolom, urutan gambar sesudah
+   byline lalu isi, Popular Posts bertumpuk di bawah artikel,
+   daftar isi lewat tombol tepi kanan. */
+.single-hero{min-width:0}
+@media(min-width:1025px){
+  .single-columns{grid-template-rows:auto auto;row-gap:0}
+  .single-hero{grid-column:2;grid-row:1}
+  .toc-sidebar{grid-column:1;grid-row:2}
+  .single-body{grid-column:2;grid-row:2}
+  .single-pop{grid-column:3;grid-row:1/span 2;align-self:start}
+}
+
+/* ============ v1.3.15: footer hanya Privacy Policy + Terms ============ */
+/* Perintah pemilik: baris tautan "Home, Guide, Statistics, News"
+   (bekas <nav class="footer-nav">) DIHAPUS dari footer di semua
+   halaman — footer.php tidak lagi merender menu lokasi 'footer'.
+   Yang tersisa di footer: baris hak cipta, lalu baris terbawah
+   berisi tautan legal (Privacy Policy + Terms) dan ikon sosial,
+   persis seperti sebelumnya. Aturan .footer-nav di atas kini
+   tidak terpakai dan dibiarkan apa adanya (tidak memengaruhi
+   tampilan). Drawer HP, menu utama, dan tata letak single post
+   v1.3.14 TIDAK berubah. */
+
+/* --- v1.3.15 (tambahan): susunan footer legal > sosial > hak cipta --- */
+/* Ikon sosial dipindah ke ATAS baris hak cipta. Ketiga baris
+   kini masing-masing selebar penuh di dalam .footer-inner
+   (flex-wrap): .footer-legal baris 1, .social-row baris 2,
+   .footer-copy baris 3 paling bawah. Garis pemisah yang
+   sebelumnya di atas baris legal (.footer-bottom, kini tidak
+   lagi dipakai di footer.php) kini di atas baris hak cipta,
+   supaya baris terbawah tetap terpisah rapi seperti
+   sebelumnya. Urutan ini berlaku di semua lebar layar. */
+.site-footer .footer-legal{flex-basis:100%}
+.site-footer .social-row{flex-basis:100%}
+.site-footer .footer-copy{flex-basis:100%;border-top:1px solid var(--garuda-lite-line);padding-top:14px;margin-top:4px}
+.site-footer .footer-credit{flex-basis:100%;order:4;font-size:12px;color:var(--garuda-lite-muted);margin-top:8px}
+.site-footer .footer-credit a{color:inherit}
+
+/* ============ v1.3.16: gambar unggulan RATA KIRI dengan Daftar Isi ============ */
+/* Perintah pemilik: gambar unggulan rata kiri dengan Daftar Isi —
+   tepi KIRI gambar sejajar tepi kiri sidebar Daftar Isi. Di
+   desktop (>=1025px) .single-hero kini membentang kolom 1+2 grid
+   (kolom kiri + kolom tengah) di baris 1: gambar melebar ke kiri
+   melintasi kolom Daftar Isi, tepi kanannya tetap sejajar tepi
+   kanan kolom artikel (kolom tengah). Popular Posts (kolom
+   kanan, membentang 2 baris) tetap mulai rata atas dengan
+   gambar. Daftar Isi tetap di baris 2 kolom kiri — atasnya
+   sejajar awal badan artikel di bawah gambar, tepi kirinya kini
+   sejajar tepi kiri gambar — dan tetap sticky saat scroll.
+   Lebar kolom TIDAK berubah; yang berubah hanya rentang gambar
+   dan sizes/preload-nya (functions.php garuda_lite_hero_sizes):
+   gambar tampil 620px di viewport 1025, 843px di 1280,
+   terkunci 876px di layar >=1313px. Judul/dek/byline tetap
+   selebar penuh di atas. HP/tablet (<=1024px) TIDAK berubah:
+   satu kolom, gambar selebar kolom sesudah byline, Popular
+   Posts bertumpuk di bawah artikel, tombol "Daftar isi" tepi
+   kanan tetap ada dan berfungsi. Footer v1.3.15 (hanya
+   Privacy Policy + Terms, ikon sosial di atas hak cipta)
+   tidak berubah. */
+@media(min-width:1025px){
+  .single-hero{grid-column:1/span 2;grid-row:1}
+}
+
+/* ============ v1.3.17: susunan footer — Privacy Policy tepat di atas hak cipta ============ */
+/* Perintah pemilik: Privacy Policy tepat di atas hak cipta.
+   Susunan footer dari atas ke bawah kini: (1) baris ikon
+   sosial (5 ikon), (2) baris legal "Privacy Policy, Terms
+   and Conditions" TEPAT di atas hak cipta, (3) baris hak
+   cipta PALING BAWAH, dengan garis pemisah (border-top pada
+   .footer-copy, sama seperti v1.3.15) di atas hak cipta —
+   jadi baris legal duduk persis di atas garis itu dan hak
+   cipta persis di bawahnya. Urutan ditegaskan ganda: urutan
+   DOM di footer.php (sosial, lalu legal, lalu widget
+   opsional, lalu hak cipta) DAN nilai order flex di sini,
+   supaya tidak ada jalur render yang mengembalikannya ke
+   susunan lama (legal > sosial > hak cipta). Footer tetap
+   HANYA berisi Privacy Policy + Terms and Conditions —
+   tanpa Home/Guide/Statistics/News. Hal lain TIDAK berubah
+   dari 1.3.16: gambar unggulan rata kiri dengan Daftar Isi,
+   Popular Posts rata atas dengan gambar, Daftar Isi di
+   bawah gambar dan sticky, tombol "Daftar isi" di HP/tablet,
+   drawer HP, menu utama, font self-host, dan semua gaya lain. */
+.site-footer .social-row{flex-basis:100%;order:1}
+.site-footer .footer-legal{flex-basis:100%;order:2}
+.site-footer .footer-inner>.widget{order:2}
+.site-footer .footer-copy{flex-basis:100%;order:3;border-top:1px solid var(--garuda-lite-line);padding-top:14px;margin-top:4px}
+
+/* ============ Bilah bawah HP — Share ganti Search, Go Top ganti posisi Share ============ */
+/* Perintah pemilik: tombol Search di bilah bawah HP DIHILANGKAN,
+   di posisinya diganti tombol Share; posisi tombol Share lama
+   diganti tombol Go Top (kembali ke atas). Susunan bilah bawah
+   HP kini: Home, Share, Menu, Dark, Go Top. Perubahan murni
+   susunan DOM di footer.php + listener di main.js — gaya
+   .mobile-bar / .mobile-bar-item TIDAK berubah (tetap 5 slot
+   flex yang sama). Rail ikon kiri desktop TIDAK diubah dan
+   ikon cari di header tetap ada. Hal lain TIDAK berubah dari
+   1.3.17: susunan footer (ikon sosial, lalu Privacy Policy dan
+   Terms tepat di atas hak cipta, hak cipta paling bawah),
+   gambar unggulan rata kiri dengan Daftar Isi, Popular Posts
+   rata atas dengan gambar, Daftar Isi di bawah gambar dan
+   sticky, serta semua gaya lain. */
+
+/* ============ Desain pemilik 27 Nov 2026 (lab — Garuda Lite) ============ */
+/* Arahan 1–6 sekaligus, ditulis sebagai SATU blok di akhir berkas
+   supaya menang urutan kaskade atas aturan lama tanpa mengacak
+   blok berversi sebelumnya. Aturan lama yang digantikan dibiarkan
+   di tempatnya (termasuk .row .no dan .mini-card img yang kini
+   dorman — lihat catatan-nomor-010203.md); yang berlaku adalah
+   aturan di bawah ini. */
+
+/* --- (2) Teks kartu/butir JANGAN bold — abu-abu tipis (400).
+   Putaran 2: 500 masih terbaca sedang/tebal oleh pemilik, jadi 400.
+   Berlaku: judul pinned besar, judul kartu pendamping, judul baris
+   kategori, judul Popular Posts, judul kartu daftar; label "in
+   Kategori" polos juga tipis. TIDAK termasuk: judul utama artikel
+   (.entry-title, H1), judul halaman, dan judul seksi ("Pinned Post",
+   "Guide", "Popular Posts" — tetap seperti sebelumnya). Hover judul
+   tetap ke warna aksen (aturan :hover lama, spesifisitas lebih
+   tinggi, tidak disentuh). --- */
+.pillar-main h3,.mini-card h3,.list-card h3{font-weight:400;color:var(--garuda-lite-muted)}
+.pillar-main h3 a,.mini-card h3 a,.list-card h3 a{color:var(--garuda-lite-muted)}
+.row .ttl{font-weight:400;color:var(--garuda-lite-muted)}
+.pop-ttl{font-weight:400;color:var(--garuda-lite-muted)}
+.pin-cat a{font-weight:400}
+
+/* --- (3) Kartu/butir rapi walau panjang judul bervariasi:
+   judul dibatasi 2 baris (line-clamp); kartu pendamping menyamakan
+   tinggi (.pillar-side sudah flex + .mini-card flex:1 — ditegaskan
+   di sini) dan meta menempel di dasar kartu; badan pinned besar
+   mengisi tinggi kartu supaya metanya juga konsisten. --- */
+.pillar-main{display:flex;flex-direction:column}
+.pillar-main .body{flex:1;display:flex;flex-direction:column}
+.pillar-main .meta{margin-top:auto}
+.pillar-main h3,.mini-card h3,.list-card h3,.row .ttl,.pop-ttl{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-card .mini-body{display:flex;flex-direction:column;min-width:0;flex:1}
+.mini-card .meta{margin-top:auto}
+/* Ruang dalam kartu pendamping dikencangkan (padding 12→10px,
+   margin judul 7/6→5/4px) supaya kartu judul 2 baris + pil + meta
+   muat dalam jatah tingginya yang disamakan (flex:1): sebelum ini
+   meta kartu judul panjang meluber ~2px ke bawah bingkai kartu di
+   1200px/360px. line-height judul 1.45 (aturan pemilik) tetap.
+   Lantai tinggi 120px: isi kartu terikat (pil + judul maks 2 baris
+   + meta + padding ≤ ~115px di HP, ~111px posisi meta di desktop)
+   — bila pinned post pendek sehingga jatah flex:1 menyusut di
+   bawah isi terikat itu, lantai ini yang menahan supaya meta
+   tidak pernah keluar dari bingkai kartu. */
+.mini-card{padding:10px 12px;min-height:120px}
+.mini-card h3{margin:5px 0 4px}
+
+/* --- (1) Baris Guide/Statistics gaya TEKS pinned post: label
+   "in Kategori" polos + judul + meta penulis • tanggal (markup di
+   front-page.php, .row-main); PUTARAN 3: garis vertikal 2px di depan
+   blok teks (putaran 2) DIHAPUS atas putusan pemilik 27 Nov 2026
+   ~07:56; nomor 01/02/03
+   dilepas (markup + pencacah $n dihapus — catatannya di
+   catatan-nomor-010203.md). --- */
+.row .row-main{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
+.row .meta{font-size:12.5px}
+
+/* --- (4) Daftar isi single post dilebarkan ~15% (190→219px di
+   ≥1025px; 210→242px di ≥1280px) + ruang lebih lega antara daftar
+   isi dan teks artikel: gap grid 20→28px / 22→30px dan padding
+   kanan .toc-sidebar 6→12px (jarak visual teks TOC ke badan
+   artikel: 28+12=40px, dulu 20+6=26px; di ≥1280px: 30+12=42px).
+   Lebar gambar utama ikut menyesuaikan — lihat
+   garuda_lite_hero_sizes() di functions.php (100vw-413px /
+   100vw-445px / 870px). --- */
+@media(min-width:1025px){
+  .single-columns{grid-template-columns:219px minmax(0,1fr) 270px;gap:28px}
+  .toc-sidebar{padding:2px 12px 10px 0}
+}
+@media(min-width:1280px){
+  .single-columns{grid-template-columns:242px minmax(0,1fr) 300px;gap:30px}
+}
+
+/* --- (5) Header rata dengan konten di bawahnya (desktop + HP,
+   beranda + single post). HASIL UKUR, bukan teori — DUA temuan:
+   (a) .wrap beranda TIDAK pernah terpusat pada max-width 1200px:
+   aturan "max-width:100%" (baris ~297, menang kaskade atas baris
+   106) membuatnya selebar penuh wadah body, jadi tepi konten
+   beranda selalu di padding 20px (18px di HP) dan padding header
+   20px (18px HP) SUDAH sejajar — TIDAK boleh dihitung dari
+   1200px. (b) .wrap-single JUGA selebar penuh di ≤1024px:
+   max-width:860px (baris 107) kalah oleh max-width:100% yang
+   sama — lewat kelas .wrap pada elemen yang sama (main.wrap.
+   wrap-single) — jadi judul single di 900px mulai di 20px,
+   bukan 40px. Yang terpusat hanyalah .wrap-single di ≥1025px:
+   max-width:1240px (baris ~782) menang karena spesifisitasnya
+   lebih tinggi (body.single-post .wrap-single). Karena itu
+   HANYA single post ≥1025px yang butuh padding header
+   terhitung: (100% − 1240px)/2 + 20px, batas bawah 20px. 100%
+   = lebar content-box body — wadah yang sama dengan
+   .wrap/.wrap-single — jadi rel ikon kiri desktop (padding-left
+   body 58px di ≥1025px) dan scrollbar sudah termasuk dalam
+   hitungan, tanpa angka koreksi terpisah. Di ≤1024px (beranda
+   maupun single) dan di HP, padding header dasar 20px/18px
+   sudah sejajar dengan konten. --- */
+@media(min-width:1025px){
+  body.single-post .site-header{padding-left:calc(max(20px,(100% - 1240px)/2 + 20px));padding-right:calc(max(20px,(100% - 1240px)/2 + 20px))}
+}
+
+/* --- (6) Single post HP (≤760px): gambar unggulan FULL-BLEED —
+   margin negatif sebesar padding wrap pada breakpoint itu (18px),
+   radius 0, tanpa bingkai kiri/kanan. Caption di bawah gambar
+   TIDAK ikut melebar: padding konten 18px kiri/kanan di caption
+   supaya teksnya tetap rata dengan konten artikel. --- */
+@media(max-width:760px){
+  body.single-post .single-hero{margin-left:-18px;margin-right:-18px}
+  body.single-post .single-hero .featured{border-radius:0;border-left-width:0;border-right-width:0}
+  body.single-post .single-hero .caption{padding-left:18px;padding-right:18px}
+}
+
+/* --- (7) Celah verifikasi induk 27 Nov 2026: judul daftar widget
+   sidebar MASIH tebal — .widget li a (baris ~150, 600, warna tinta)
+   belum tersentuh arahan (2), padahal judul "Tips" di mini-card
+   sudah 400/muted. Samakan dengan judul kartu: 400 + muted.
+   Berlaku: Recent Posts, Recent Comments (nama penulis + judul
+   komentar), Archives, Categories, dan daftar widget sejenis —
+   klasik maupun blok (wp:latest-posts / latest-comments /
+   archives / categories semuanya merender <li><a> di dalam
+   .widget, dan footer-1 memakai .widget yang sama). Hover ke
+   aksen, seperti judul kartu dan tautan tema lainnya.
+   TIDAK termasuk: judul HEADING widget di FOOTER (footer-1,
+   tetap 800 — putaran 4 hanya menyamakan judul SIDEBAR),
+   .entry-title/H1, dan lencana .count (angka, tetap 700 aksen).
+   Judul seksi + judul sidebar kini 400/muted + garis (aturan (4)).
+   Daftar fallback
+   .cat-list (Kategori di sidebar bila tidak ada widget aktif)
+   ikut diringankan — daftar sejenis di kartu sidebar yang sama.
+   BUKAN "teks sejenis" (tetap 600, lihat laporan): tautan drawer
+   nav + drawer legal (navigasi utama/legal, bukan judul daftar),   tautan footer legal + kredit (navigasi, bukan judul), breadcrumb
+   (.crumbs a), dan nama penulis byline (.byline-name) — semuanya
+   peran navigasi/atribusi, bukan judul daftar isi.
+   Putaran 2: 500 → 400, sama seperti judul kartu. --- */
+.widget li a,.cat-list a{font-weight:400;color:var(--garuda-lite-muted)}
+.widget li a:hover,.cat-list a:hover{color:var(--garuda-lite-accent)}
+
+/* --- (8) Arahan pemilik 27 Nov 2026 ~06:44 (acuan: tangkapan HP
+   situs lama, kotak "Cari artikel..." dilingkari merah): outline
+   kotak pencarian TIPIS dan ABU-ABU. Ukur "sebelum" (light mode,
+   shots/probe-search-before.json): border istirahat searchbar HP +
+   sidebar blok SUDAH 1px solid #dedede (tipis abu — tidak diubah);
+   TAPI tiga hal tebal/gelap: (a) fokus searchbar/sidebar/404 =
+   outline 2px solid #2b2b2b dari aturan global ::focus-visible
+   (baris ~51) — inilah yang tampak di tangkapan HP pemilik saat
+   kotak diketuk; (b) fokus header = border 1px #2b2b2b (aksen
+   gelap); (c) form hasil-kosong/404 TIDAK punya aturan border
+   sama sekali = border default browser 2px inset rgb(118,118,118);
+   (d) header istirahat = border 1px transparent (tak terlihat).
+   Perbaikan 06:44: semua kotak pencarian 1px solid var(--garuda-lite-line)
+   saat istirahat; saat fokus outline 1px solid var(--garuda-lite-muted)
+   + border muted (tetap terlihat jelas sebagai penanda fokus —
+   kontras muted vs putih ~5,9:1 — tapi tipis dan abu-abu, bukan
+   2px gelap). KOREKSI 27 Nov 2026 ~14:47 (tangkapan HP pezmp3.com
+   live): outline 1px + border 1px ber-offset saat fokus tetap
+   terbaca sebagai GARIS GANDA TEBAL di HP — dua garis tidak boleh
+   hidup bersamaan. Perbaikan dipasang live via Additional CSS lalu
+   dilipat ke sini: SATU garis tipis di kedua keadaan — istirahat
+   border 1px var(--garuda-lite-line), fokus border 1px
+   var(--garuda-lite-muted), outline:none di keduanya. Aturan :focus di
+   sini mengalahkan ::focus-visible global (baris ~51) dan aturan
+   :focus lama baris ~410 (border aksen; latar fokus kartu dari
+   baris itu TETAP) karena selektor sama tapi lebih akhir. --- */
+.searchbar input[type="search"],.head-search .search-form input[type="search"],.search-form input[type="search"],.wp-block-search__input{border:1px solid var(--garuda-lite-line);outline:none}
+.searchbar input[type="search"]:focus,.head-search .search-form input[type="search"]:focus,.search-form input[type="search"]:focus,.wp-block-search__input:focus{border:1px solid var(--garuda-lite-muted);outline:none}
+
+/* ============ DESAIN PUTARAN 2 — 27 Nov 2026 (koreksi pemilik) ============
+   (A) Perataan header diukur dari GLYPH, bukan box (pelajaran putaran 1:
+   box burger sudah 0px vs konten, tapi tinta ikonnya 13,33px di dalam
+   box — 10px pusatkan SVG 20px dalam tombol 40px + ~3,33px inset path
+   SVG; glyph kanan 14,17px di dalam box di desktop, 13,33px di HP).
+   Diukur sebelum (verif28base): burger glyph 91,33 vs konten 78
+   (1200/1400), 31,33 vs 18 (360); glyph kanan 1165,83 vs 1180
+   (desktop), 328,67 vs 342 (HP). Koreksi: geser tombol burger ke kiri
+   13px dan seluruh .head-actions ke kanan 13px — glyph kini ≤~1,2px
+   dari tepi konten di semua viewport (toleransi pemilik ≤2px).
+   (B) Garis halus di depan teks kartu mini pinned: border 2px di
+   .mini-body (langsung di kiri blok teks, bukan tepi kartu), warna
+   #9e9e9e supaya JELAS TERLIHAT. PUTARAN 3: kedua garis ini DIHAPUS
+   atas putusan pemilik 27 Nov 2026 ~07:56 — lihat blok (1) di atas.
+   (C) Label kategori polos "in <Kategori>" (generalisasi pemilik):
+   gaya .row-cat di bawah = gaya .pin-cat kartu pinned besar
+   (13,5px, muted); dipakai baris Guide/Statistics (teks polos, tanpa
+   tautan — barisnya sendiri sudah <a>). Kartu mini pinned, kartu
+   daftar, dan kepala artikel memakai .pin-cat yang sama. --- */
+.burger{margin-left:-13px}
+.head-actions{margin-right:-13px}
+.row-cat{font-size:13.5px;color:var(--garuda-lite-muted);line-height:1.5;margin-bottom:4px}
+
+/* ============ DESAIN34 — 27 Nov 2026 (keputusan pemilik ~16:09 + ~16:10):
+   beranda saja; single post tidak disentuh. ============
+   (1) Tiap seksi beranda (Guide / Statistics / News) jadi grid 2 kolom
+   di dalam kolom konten; judul seksi + "Lihat semua →" tetap selebar
+   penuh di atas grid (ia saudara .rows, bukan butir grid). Butir tetap
+   gaya baris yang sudah ada — judul .row .ttl 400/muted (baris ~974),
+   tanpa thumbnail, tanpa judul tebal. Garis bawah butir dihapus hanya
+   pada baris terakhir grid (2 butir terakhir); di HP (1 kolom) hanya
+   butir terakhir yang tanpa garis.
+   (2) Load more per seksi: mula-mula 4 butir; sisanya (.row--extra)
+   disembunyikan HANYA bila JS jalan — kelas .cat-block--collapsed
+   ditambah main.js saat init; tanpa JS kelas itu tidak ada, jadi
+   semua butir tetap terlihat (fail-open) dan tombol tetap tersembunyi
+   lewat atribut hidden. Tombol <button> asli, bisa keyboard.
+   (3) Widget TERAKHIR sidebar beranda menempel (desktop saja,
+   min-width:901px — di bawah itu .wrap jadi 1 kolom dan sidebar
+   menumpuk biasa). top:76px = header menempel 62px + celah 14px.
+   Kolom sidebar merentang setinggi kolom konten utama
+   (align-items:stretch, HANYA .wrap-home) supaya widget terakhir
+   punya ruang gerak sticky; .wrap biasa dan .wrap-single tetap
+   align-items:start seperti semula. Widget berhenti sendiri sebelum
+   footer karena containing block-nya (.site-sidebar) berakhir di
+   ujung <main>. Hanya widget terakhir yang sticky.
+   (4) Band bawah selebar penuh: grid Popular Posts TEKS-SAJA (tanpa
+   thumbnail), 4 kolom desktop / 1 kolom HP; judul item tipis abu-abu
+   400/muted — sama seperti judul baris (bukan tebal). Strip langganan
+   + footer 3 kolom v1.0.7 TIDAK dibawa ke sini (masih ditunda). */
+.cat-block .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.cat-block .rows .row:nth-last-child(-n+2){border-bottom:0}
+.load-more{display:flex;width:max-content;margin:16px auto 4px;padding:10px 22px;border:1px solid var(--garuda-lite-line);border-radius:999px;background:var(--garuda-lite-card);color:var(--garuda-lite-muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.load-more:hover{color:var(--garuda-lite-accent);border-color:var(--garuda-lite-accent)}
+.load-more[hidden]{display:none}
+.cat-block--collapsed .row--extra{display:none}
+.cat-block--expanded .row--extra{display:flex}
+.wrap-home{align-items:stretch}
+@media(min-width:901px){
+  .wrap-home .site-sidebar>*:last-child{position:sticky;top:76px}
+}
+.home-band{border-top:1px solid var(--garuda-lite-line);background:var(--garuda-lite-header);margin-top:22px}
+.home-band-inner{max-width:1200px;margin:0 auto;padding:26px 20px 22px}
+.pop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+.pop-grid-item{display:block;text-decoration:none;padding:14px 0;border-top:1px solid var(--garuda-lite-line);min-width:0}
+.pop-grid-cat{display:block;font-size:13.5px;color:var(--garuda-lite-muted);line-height:1.5;margin-bottom:4px}
+.pop-grid-ttl{display:block;font-size:16px;font-weight:400;line-height:1.4;color:var(--garuda-lite-muted)}
+.pop-grid-item:hover .pop-grid-ttl{color:var(--garuda-lite-accent)}
+.pop-grid-meta{display:block;font-size:13px;color:var(--garuda-lite-muted);line-height:1.5;margin-top:6px}
+@media(max-width:900px){
+  .cat-block .rows{grid-template-columns:minmax(0,1fr)}
+  .cat-block .rows .row:nth-last-child(-n+2){border-bottom:1px solid var(--garuda-lite-line)}
+  .cat-block .rows .row:last-child{border-bottom:0}
+  .pop-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .home-band-inner{padding:22px 35px 18px}
+}
+
+/* ============ LIPATAN 3 (27 Nov 2026 ~19:4x, keputusan pemilik):
+   kolom konten HP digeser ke kiri sejajar tombol menu (hamburger).
+   Diukur di staging 360px (bukan aritmetika CSS): glyph garis hamburger
+   18.3, glyph kanan ikon mode gelap 341.7 (= 360-18.3) — garis desain
+   header memang 18px (padding header 18px + .burger margin-left -13px).
+   Target: teks konten HP di 18px kiri / 342px kanan (simetris).
+   Pembagian: .wrap-home 18->10, kartu 16->7 (10+1+7=18); judul seksi
+   (.sec-head di .wrap-home) diberi padding 0 8px agar tetap di 18/342;
+   band 35->18. Hanya beranda: .wrap global 18px (v1.3.2, keluhan pemilik
+   soal teks artikel menempel tepi) + artikel single (52px kiri) TIDAK
+   disentuh. Desktop tidak disentuh (semua aturan di bawah ini di dalam
+   @media max-width:760px). Kartu hero pinned (teks 51) + mini-card (31)
+   TIDAK diubah — bagian hero punya inset sendiri (overlap gambar);
+   bila pemilik minta hero ikut rata, itu putusan desain terpisah. */
+@media(max-width:760px){
+  .wrap-home{padding:18px 10px 8px}
+  .wrap-home .rows{padding:4px 7px}
+  .wrap-home .side-card,.wrap-home .widget{padding:16px 7px}
+  .wrap-home .sec-head{padding:0 8px}
+  .home-band-inner{padding:22px 18px 18px}
+}

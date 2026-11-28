@@ -1,0 +1,120 @@
+/* Garuda Lite — CSS NON-KRITIS (v1.3.9).
+   Dimuat ASYNC oleh functions.php (media="print" onload -> "all",
+   + <noscript> cadangan) KHUSUS halaman singular, sesudah render
+   pertama. Isinya hanya komponen yang tidak pernah terlihat pada
+   render pertama: panel + overlay daftar isi (tersembunyi sampai
+   dibuka), tag, navigasi pos, artikel terkait, dan komentar —
+   semuanya di bawah lipatan. Urutan aturan sama persis dengan
+   urutannya semula di style.css v1.3.8, jadi kaskade tidak berubah.
+   Gaya render pertama (header, judul, byline, gambar utama, isi,
+   tabel, sidebar, footer, bar bawah) tetap di style.css. */
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.tags a{font-size:13px;font-weight:700;text-decoration:none;background:var(--garuda-lite-chip);color:var(--garuda-lite-accent);padding:7px 12px;border-radius:999px}
+.post-nav{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}
+.post-nav a{flex:1;min-width:200px;text-decoration:none;font-size:14px;font-weight:700}
+.related{margin-top:30px}
+.related-list{display:flex;flex-direction:column}
+.rel-card{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--garuda-lite-line);align-items:flex-start;text-decoration:none}
+.rel-card:last-child{border-bottom:0}
+.rel-no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);min-width:20px;text-align:right;flex:none;line-height:1.4;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rel-main{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.rel-ttl{font-size:17px;font-weight:700;line-height:1.4;color:var(--garuda-lite-ink)}
+/* Desain pemilik 27 Nov 2026 (lab): judul kartu terkait JANGAN bold
+   — abu-abu tipis (400/muted — putaran 2: 500 masih terbaca
+   sedang/tebal), dibatasi 2 baris seperti judul kartu
+   lain. Judul utama artikel (.entry-title) TIDAK termasuk. */
+.rel-ttl{font-weight:400;color:var(--garuda-lite-muted);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel-exc{font-size:14px;font-weight:400;color:var(--garuda-lite-muted);line-height:1.55;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel-dt{font-size:12.5px;color:var(--garuda-lite-muted);line-height:1.4;margin:6px 0 0}
+.rel-card img{width:76px;height:76px;aspect-ratio:1/1;border-radius:10px;object-fit:cover;flex:none}
+.rel-card:hover .rel-ttl{color:var(--garuda-lite-accent)}
+.toc-overlay{position:fixed;inset:0;z-index:86;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.toc-overlay.open{opacity:1;pointer-events:auto}
+.toc-panel{position:fixed;top:0;right:0;left:auto;z-index:87;width:330px;max-width:86vw;height:100vh;height:100dvh;background:var(--garuda-lite-card);color:var(--garuda-lite-ink);border-left:1px solid var(--garuda-lite-line);box-shadow:-8px 0 30px rgba(0,0,0,.22);padding:18px 20px 24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateX(106%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+.toc-panel.open{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+.admin-bar .toc-panel{top:32px;height:calc(100vh - 32px);height:calc(100dvh - 32px)}
+@media(max-width:782px){.admin-bar .toc-panel{top:46px;height:calc(100vh - 46px);height:calc(100dvh - 46px)}}
+@media(prefers-reduced-motion:reduce){.toc-panel,.toc-overlay{transition:none}}
+.toc-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.toc-panel h4{margin:0;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--garuda-lite-muted)}
+.toc-close{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--garuda-lite-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit}
+.toc-close:hover{background:rgba(127,127,127,.14);color:var(--garuda-lite-ink)}
+.toc-close svg{width:19px;height:19px}
+.toc-panel ol{list-style:none;margin:0;padding:0}
+.toc-panel li{margin:0}
+.toc-panel a{display:flex;gap:9px;font-size:15px;font-weight:500;text-decoration:none;line-height:1.45;color:var(--garuda-lite-ink);padding:6px 4px;border-radius:8px}
+.toc-panel a:hover{color:var(--garuda-lite-accent);background:var(--garuda-lite-accent-soft)}
+.toc-num{flex:none;font-weight:600;color:var(--garuda-lite-ink);min-width:26px}
+.toc-panel a:hover .toc-num{color:var(--garuda-lite-accent)}
+.toc-item-sub a{padding-left:22px;font-size:14px}
+.toc-item-sub .toc-num{min-width:34px}
+/* Kolom komentar (pekerja C, 28 Nov 2026): daftar + formulir dalam bahasa
+   desain Garuda Lite — tipis, abu-abu redup (token muted #616161), bersih,
+   tanpa hiasan. Markup default WordPress (html5) diberi gaya; tanpa
+   callback kustom supaya perilaku inti tidak berubah. Rumah gaya ini DI
+   SINI (bukan style.css): berkas ini dimuat sesudah style.css dan menang
+   atas selektor yang sama. Balasan berjenjang menjorok lewat .children
+   (border kiri tipis + indent). */
+.comments-area{margin-top:48px;padding-top:32px;border-top:1px solid var(--garuda-lite-line)}
+.comments-title{font-size:19px;font-weight:400;color:var(--garuda-lite-muted);margin:0 0 24px;letter-spacing:-.2px}
+.comment-list{list-style:none;margin:0;padding:0}
+.comment-list .comment{margin:0 0 24px}
+.comment-list .children{list-style:none;margin:24px 0 0;padding-left:20px;border-left:1px solid var(--garuda-lite-line)}
+.comment-list .children .comment{margin-bottom:0}
+.comment-list .children .comment + .comment{margin-top:24px}
+.comment-body{border-bottom:1px solid var(--garuda-lite-line);padding:12px 0;font-size:14px;line-height:1.6;overflow-wrap:break-word}
+.comment-meta{font-size:13px;color:var(--garuda-lite-muted)}
+.comment-author{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4}
+.comment-author .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.comment-author .fn{font-weight:700;font-style:normal}
+.comment-author .fn a{color:var(--garuda-lite-ink);text-decoration:none}
+.comment-author .fn a:hover{color:var(--garuda-lite-accent)}
+.comment-author .says{display:none}
+.comment-metadata{font-size:12px;color:var(--garuda-lite-muted);margin-top:2px;margin-left:40px}
+.comment-metadata a{color:var(--garuda-lite-muted);text-decoration:none}
+.comment-metadata a:hover{color:var(--garuda-lite-accent);text-decoration:underline}
+.comment-metadata .comment-edit-link{margin-left:8px}
+.comment-content{margin-top:8px}
+.comment-content p{margin:0 0 8px}
+.comment-content p:last-child{margin-bottom:0}
+.comment-awaiting-moderation{font-size:13px;font-style:italic;color:var(--garuda-lite-muted)}
+.reply{margin-top:8px}
+/* Spesifisitas 0,2,1 supaya menang atas .comment-body a (0,1,1) di
+   style.css yang mewarnai semua tautan isi komentar menjadi biru. */
+.comment-body .comment-reply-link,.comment-body .comment-edit-link{font-size:13px;font-weight:700;color:var(--garuda-lite-muted);text-decoration:none}
+.comment-body .comment-reply-link:hover,.comment-body .comment-edit-link:hover{color:var(--garuda-lite-accent)}
+.comment-list .pingback,.comment-list .trackback{font-size:14px;color:var(--garuda-lite-muted)}
+.comment-respond{margin-top:32px}
+.comment-reply-title{font-size:19px;font-weight:400;color:var(--garuda-lite-muted);margin:0 0 16px;letter-spacing:-.2px}
+.comment-reply-title #cancel-comment-reply-link{font-size:13px;font-weight:700;color:var(--garuda-lite-muted);margin-left:8px;text-decoration:none}
+.comment-reply-title #cancel-comment-reply-link:hover{color:var(--garuda-lite-accent)}
+.comment-notes,.logged-in-as{font-size:13px;color:var(--garuda-lite-muted);margin:0 0 16px}
+.comment-notes a,.logged-in-as a{color:var(--garuda-lite-muted)}
+.comment-form p{margin:0 0 16px}
+.comment-form label{display:block;font-size:13px;color:var(--garuda-lite-muted);margin-bottom:6px}
+.comment-form input[type="text"],.comment-form input[type="email"],.comment-form input[type="url"],.comment-form textarea{width:100%;font:inherit;font-size:14px;line-height:1.5;padding:10px 12px;border:1px solid var(--garuda-lite-line);border-radius:10px;background:var(--garuda-lite-bg);color:var(--garuda-lite-ink)}
+.comment-form input:focus,.comment-form textarea:focus{outline:none;border-color:var(--garuda-lite-muted)}
+.comment-form textarea{min-height:120px;resize:vertical}
+.comment-form .form-submit{margin:0}
+.comment-form .submit{font:inherit;font-weight:700;background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);border:0;border-radius:10px;padding:11px 20px;cursor:pointer;min-height:44px}
+.comment-form-cookies-consent label{display:inline;font-size:13px}
+.comment-form-cookies-consent input[type="checkbox"]{margin-right:6px}
+.no-comments{font-size:14px;color:var(--garuda-lite-muted);margin:0 0 16px}
+.comments-area .comment-navigation{margin:0 0 24px}
+.comments-area .comment-navigation .nav-links{display:flex;justify-content:space-between;gap:16px}
+.comments-area .comment-navigation a{font-size:13px;font-weight:700;color:var(--garuda-lite-muted);text-decoration:none}
+.comments-area .comment-navigation a:hover{color:var(--garuda-lite-accent)}
+@media(max-width:760px){
+  .rel-card{gap:10px}
+  .rel-ttl{font-size:16px}
+  .rel-card img{width:72px;height:72px;aspect-ratio:1/1}
+  .comments-area{margin-top:32px;padding-top:24px}
+  .comment-list .children{padding-left:12px;margin-top:16px}
+}
+.post-nav a{min-width:0}
+.toc-panel{left:auto;right:0;transform:translateX(106%)}
+.toc-panel.open{transform:translateX(0)}
+@media(max-width:760px){
+  .toc-panel a{font-size:14px}
+}

@@ -1,0 +1,347 @@
+/* Garuda Lite — Customizer: kontrol centang kategori unggulan.
+ * Hanya dimuat di panel Customizer (customize_controls_enqueue_scripts),
+ * bukan di front-end. Bahasa desain tema: bersih, tipis, abu-abu redup —
+ * garis 1px #dedede, radius 10px, teks redup #616161, tinta #1a1a1a. */
+
+.garuda-lite-cat-checks {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #dedede;
+	border-radius: 10px;
+	max-height: 264px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+.garuda-lite-cat-check + .garuda-lite-cat-check {
+	border-top: 1px solid #f0f0f1;
+}
+
+.garuda-lite-cat-check label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	cursor: pointer;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.garuda-lite-cat-check label:hover {
+	background: #f6f7f7;
+}
+
+.garuda-lite-cat-check.is-checked {
+	background: #f2f2f2;
+}
+
+.garuda-lite-cat-check.is-checked .garuda-lite-cat-name {
+	font-weight: 600;
+	color: #1a1a1a;
+}
+
+.garuda-lite-cat-check-input {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	accent-color: #1a1a1a;
+	cursor: pointer;
+}
+
+.garuda-lite-cat-check-input:focus-visible {
+	outline: 2px solid #1a73e8;
+	outline-offset: 2px;
+}
+
+.garuda-lite-cat-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #1a1a1a;
+}
+
+.garuda-lite-cat-count {
+	margin-left: auto;
+	flex: none;
+	font-size: 12px;
+	color: #616161;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Kategori 0 posting: redup + ditandai supaya tidak salah pilih seksi kosong. */
+.garuda-lite-cat-check.is-empty .garuda-lite-cat-name,
+.garuda-lite-cat-check.is-empty .garuda-lite-cat-count {
+	color: #8c8f94;
+}
+
+.garuda-lite-cat-empty {
+	flex: none;
+	font-size: 11px;
+	line-height: 1.5;
+	color: #8c8f94;
+	border: 1px solid #dedede;
+	border-radius: 999px;
+	padding: 0 6px;
+}
+
+.garuda-lite-cat-checks-summary {
+	margin: 6px 2px 0;
+	font-size: 12px;
+	color: #616161;
+}
+
+.garuda-lite-cat-checks-none {
+	margin: 8px 0 0;
+	font-size: 13px;
+	color: #616161;
+}
+
+/* Garuda Lite — Customizer: kontrol Menu Sederhana.
+ * Bahasa desain sama seperti kontrol kategori: garis 1px #dedede,
+ * radius 10px, abu redup #616161, tinta #1a1a1a, tanpa hiasan. */
+
+.garuda-lite-menu-subhead {
+	margin: 14px 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #1a1a1a;
+}
+
+.garuda-lite-menu-subhead:first-of-type {
+	margin-top: 8px;
+}
+
+.garuda-lite-menu-checks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #dedede;
+	border-radius: 10px;
+	max-height: 180px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+.garuda-lite-menu-cats {
+	max-height: 220px;
+}
+
+.garuda-lite-menu-check + .garuda-lite-menu-check {
+	border-top: 1px solid #f0f0f1;
+}
+
+.garuda-lite-menu-check label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	cursor: pointer;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.garuda-lite-menu-check label:hover {
+	background: #f6f7f7;
+}
+
+.garuda-lite-menu-check.is-checked {
+	background: #f2f2f2;
+}
+
+.garuda-lite-menu-check.is-checked .garuda-lite-menu-name {
+	font-weight: 600;
+	color: #1a1a1a;
+}
+
+.garuda-lite-menu-check-input {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	accent-color: #1a1a1a;
+	cursor: pointer;
+}
+
+.garuda-lite-menu-check-input:focus-visible {
+	outline: 2px solid #1a73e8;
+	outline-offset: 2px;
+}
+
+.garuda-lite-menu-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #1a1a1a;
+}
+
+.garuda-lite-menu-count {
+	margin-left: auto;
+	flex: none;
+	font-size: 12px;
+	color: #616161;
+	font-variant-numeric: tabular-nums;
+}
+
+.garuda-lite-menu-check.is-empty .garuda-lite-menu-name,
+.garuda-lite-menu-check.is-empty .garuda-lite-menu-count {
+	color: #8c8f94;
+}
+
+.garuda-lite-menu-empty {
+	flex: none;
+	font-size: 11px;
+	line-height: 1.5;
+	color: #8c8f94;
+	border: 1px solid #dedede;
+	border-radius: 999px;
+	padding: 0 6px;
+}
+
+.garuda-lite-menu-none {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: #616161;
+}
+
+.garuda-lite-menu-field-label {
+	display: block;
+	margin: 6px 0;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.garuda-lite-menu-field-label input,
+.garuda-lite-menu-field-label select {
+	display: block;
+	width: 100%;
+	margin-top: 3px;
+}
+
+.garuda-lite-menu-hint {
+	margin: 4px 0 6px;
+	font-size: 12px;
+	color: #616161;
+}
+
+.garuda-lite-menu-link-msg,
+.garuda-lite-menu-newcat-msg {
+	margin: 6px 2px 0;
+	font-size: 12px;
+	color: #616161;
+	min-height: 1em;
+}
+
+.garuda-lite-menu-link-msg.is-error,
+.garuda-lite-menu-newcat-msg.is-error {
+	color: #b32d2e;
+}
+
+.garuda-lite-menu-order {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #dedede;
+	border-radius: 10px;
+}
+
+.garuda-lite-menu-order-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 8px;
+}
+
+.garuda-lite-menu-order-row + .garuda-lite-menu-order-row {
+	border-top: 1px solid #f0f0f1;
+}
+
+.garuda-lite-menu-order-label {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 13px;
+	color: #1a1a1a;
+}
+
+.garuda-lite-menu-parent {
+	flex: 1 1 110px;
+	min-width: 0;
+	font-size: 12px;
+}
+
+.garuda-lite-menu-remove {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border: 1px solid #dedede;
+	border-radius: 50%;
+	background: #fff;
+	color: #616161;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0;
+}
+
+.garuda-lite-menu-remove:hover {
+	background: #f2f2f2;
+	color: #1a1a1a;
+}
+
+/* Ikon per butir (28 Nov 2026): baris kedua tiap baris "Susunan menu" —
+   pratinjau kecil 18px + dropdown ikon. Pratinjau memakai warna teks
+   tema (#616161) seperti ikon di drawer. */
+.garuda-lite-menu-icon-row {
+	flex: 1 1 100%;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.garuda-lite-menu-icon-preview {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #616161;
+}
+
+.garuda-lite-menu-icon-preview svg {
+	width: 18px;
+	height: 18px;
+}
+
+.garuda-lite-menu-icon-label {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.garuda-lite-menu-icon {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+}
+
+.garuda-lite-menu-summary {
+	margin: 6px 2px 0;
+	font-size: 12px;
+	color: #616161;
+}
