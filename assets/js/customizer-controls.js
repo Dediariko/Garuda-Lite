@@ -75,7 +75,6 @@
  * lain ('' = tingkat atas); icon = kunci ikon ('' = otomatis,
  * 'none' = tanpa ikon). Centang baru masuk di akhir; hapus-centang
  * mengeluarkan butir (anaknya jadi tingkat atas). Tautan kustom dan
- * kategori anak (AJAX, nonce + manage_categories) ditambahkan lewat
  * tombol di kontrol. Vanilla JS, tanpa jQuery. */
 (function () {
 	'use strict';
@@ -118,10 +117,11 @@
 			if (items[i].parent) { subs++; }
 		}
 		if (!items.length) {
-			summary.textContent = wrap.getAttribute('data-summary-empty') || 'Empty menu — the drawer uses the WordPress Main Menu.';
+			summary.textContent = wrap.getAttribute('data-summary-empty') || data.summaryEmpty || 'Empty menu — the drawer uses the WordPress Main Menu.';
 			return;
 		}
-		var template = wrap.getAttribute('data-summary-template') || '%1$d butir menu';
+		var data = window.garudaLiteMenuData || {};
+		var template = wrap.getAttribute('data-summary-template') || data.summaryTemplate || '%1$d menu items';
 		var text = template.replace('%1$d', String(items.length));
 		if (subs) {
 			var subsTemplate = wrap.getAttribute('data-summary-subs') || ', %1$d sub-menus';
@@ -219,7 +219,7 @@
 		iconLabel.textContent = (data.iconLabel || 'Icon:') + ' ';
 		var select = document.createElement('select');
 		select.className = 'garuda-lite-menu-icon';
-		select.setAttribute('aria-label', 'Icon for ' + (item.label || ''));
+		select.setAttribute('aria-label', (data.iconFor || 'Icon for %s').replace('%s', item.label || ''));
 		var optAuto = document.createElement('option');
 		optAuto.value = '';
 		optAuto.textContent = data.iconAutoLabel || 'Automatic';
@@ -263,10 +263,10 @@
 			row.appendChild(label);
 			var select = document.createElement('select');
 			select.className = 'garuda-lite-menu-parent';
-			select.setAttribute('aria-label', 'Parent for ' + (item.label || ''));
+			select.setAttribute('aria-label', ((window.garudaLiteMenuData || {}).parentFor || 'Parent for %s').replace('%s', item.label || ''));
 			var optTop = document.createElement('option');
 			optTop.value = '';
-			optTop.textContent = 'Menu utama';
+			optTop.textContent = (window.garudaLiteMenuData || {}).mainMenuLabel || 'Main menu';
 			select.appendChild(optTop);
 			for (j = 0; j < tops.length; j++) {
 				var parentKey = keyOf(tops[j]);
@@ -281,7 +281,7 @@
 			var remove = document.createElement('button');
 			remove.type = 'button';
 			remove.className = 'garuda-lite-menu-remove';
-			remove.setAttribute('aria-label', 'Remove ' + (item.label || '') + ' from the menu');
+			remove.setAttribute('aria-label', ((window.garudaLiteMenuData || {}).removeFromMenu || 'Remove %s from the menu').replace('%s', item.label || ''));
 			remove.textContent = '×';
 			row.appendChild(remove);
 			row.appendChild(buildIconRow(item));
@@ -406,7 +406,7 @@
 			var ok = label !== '' && (/^https?:\/\//i.test(url) || url.charAt(0) === '/');
 			if (!ok) {
 				if (msg) {
-					msg.textContent = 'Isi label dan URL yang sah (https://… atau berawalan /).';
+					msg.textContent = (window.garudaLiteMenuData || {}).linkInvalid || 'Enter a label and a valid URL (https://… or starting with /).';
 					msg.classList.add('is-error');
 				}
 				return;
@@ -422,112 +422,10 @@
 			if (labelInput) { labelInput.value = ''; }
 			if (urlInput) { urlInput.value = ''; }
 			if (msg) {
-				msg.textContent = exists ? 'Tautan itu sudah ada di menu.' : 'Tautan ditambahkan ke menu.';
+				var linkData = window.garudaLiteMenuData || {};
+				msg.textContent = exists ? (linkData.linkExists || 'That link is already in the menu.') : (linkData.linkAdded || 'Link added to the menu.');
 				msg.classList.remove('is-error');
 			}
-		} else if (target.matches('.garuda-lite-menu-create-cat')) {
-			var nameInput = wrap.querySelector('.garuda-lite-menu-newcat-name');
-			var parentSelect = wrap.querySelector('.garuda-lite-menu-newcat-parent');
-			var catMsg = wrap.querySelector('.garuda-lite-menu-newcat-msg');
-			var name = nameInput ? nameInput.value.trim() : '';
-			var parentId = parentSelect ? parseInt(parentSelect.value || '0', 10) : 0;
-			var data = window.garudaLiteMenuData || {};
-			if (!name) {
-				if (catMsg) {
-					catMsg.textContent = 'Isi dulu nama kategorinya.';
-					catMsg.classList.add('is-error');
-				}
-				return;
-			}
-			if (!data.ajaxUrl || !data.nonce) {
-				if (catMsg) {
-					catMsg.textContent = 'AJAX Customizer tidak tersedia — simpan dulu, lalu buat kategori dari Posts > Categories.';
-					catMsg.classList.add('is-error');
-				}
-				return;
-			}
-			target.disabled = true;
-			if (catMsg) {
-				catMsg.textContent = 'Membuat kategori…';
-				catMsg.classList.remove('is-error');
-			}
-			fetch(data.ajaxUrl, {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-				body: new URLSearchParams({ action: 'garuda_lite_create_category', nonce: data.nonce, name: name, parent: String(parentId) })
-			}).then(function (resp) { return resp.json(); }).then(function (json) {
-				target.disabled = false;
-				if (!json || !json.success || !json.data) {
-					if (catMsg) {
-						catMsg.textContent = (json && json.data && json.data.message) ? json.data.message : 'Category creation failed.';
-						catMsg.classList.add('is-error');
-					}
-					return;
-				}
-				var term = json.data;
-				/* 1) Tambah baris centang ke daftar kategori + opsi induk. */
-				var catList = wrap.querySelector('.garuda-lite-menu-cats');
-				if (catList) {
-					var li = document.createElement('li');
-					li.className = 'garuda-lite-menu-check is-checked is-empty';
-					var lab = document.createElement('label');
-					var cb = document.createElement('input');
-					cb.type = 'checkbox';
-					cb.className = 'garuda-lite-menu-check-input';
-					cb.setAttribute('data-key', 'category:' + term.id);
-					cb.setAttribute('data-type', 'category');
-					cb.setAttribute('data-id', String(term.id));
-					cb.setAttribute('data-label', term.name);
-					cb.checked = true;
-					lab.appendChild(cb);
-					var nm = document.createElement('span');
-					nm.className = 'garuda-lite-menu-name';
-					nm.textContent = term.name;
-					lab.appendChild(nm);
-					var ct = document.createElement('span');
-					ct.className = 'garuda-lite-menu-count';
-					ct.textContent = '(0)';
-					lab.appendChild(ct);
-					var pill = document.createElement('span');
-					pill.className = 'garuda-lite-menu-empty';
-					pill.textContent = 'empty';
-					lab.appendChild(pill);
-					li.appendChild(lab);
-					catList.appendChild(li);
-				}
-				if (parentSelect) {
-					var opt = document.createElement('option');
-					opt.value = String(term.id);
-					opt.textContent = term.name;
-					parentSelect.appendChild(opt);
-				}
-				/* 2) Masukkan ke menu; bila induknya sudah di menu, jadikan
-				 *    sub-menu dari induk itu (sesuai pilihan "Induk" tadi). */
-				var items = syncFromCheckboxes(wrap);
-				var newKey = 'category:' + term.id;
-				var parentKey = parentId ? 'category:' + parentId : '';
-				var p;
-				for (p = 0; p < items.length; p++) {
-					if (keyOf(items[p]) === newKey && parentKey) {
-						var parentInMenu = items.some(function (it) { return keyOf(it) === parentKey && !it.parent; });
-						if (parentInMenu) { items[p].parent = parentKey; }
-					}
-				}
-				writeItems(wrap, items, true);
-				rebuildOrder(wrap, items);
-				if (nameInput) { nameInput.value = ''; }
-				if (catMsg) {
-					catMsg.textContent = 'Category "' + term.name + '" created and added to the menu.';
-					catMsg.classList.remove('is-error');
-				}
-			}).catch(function () {
-				target.disabled = false;
-				if (catMsg) {
-					catMsg.textContent = 'Category creation failed (network).';
-					catMsg.classList.add('is-error');
-				}
-			});
 		}
 	});
 

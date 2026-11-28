@@ -1,17 +1,39 @@
+# Copyright (C) 2026 Garuda Website
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Garuda Lite 1.0.0\n"
-"Report-Msgid-Bugs-To: https://www.garuda.website/\n"
-"POT-Creation-Date: 2026-11-27 18:52+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Garuda-Lite-fix\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: garuda-lite-pot-generator\n"
+"POT-Creation-Date: 2026-11-28T12:38:10+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: garuda-lite\n"
+
+#. Theme Name of the theme
+#: style.css
+#: functions.php:907
+msgid "Garuda Lite"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage (one large card plus three companions), numbered article rows per category, a desktop icon rail and full-height drawer menu, dark mode, a sticky table of contents, and a three-column single post layout. Self-hosted Plus Jakarta Sans, hero image preloading, and deferred non-critical CSS keep it quick on phones and desktops."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Garuda Website"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.garuda.website/"
+msgstr ""
 
 #: 404.php:7
 msgid "Page not found"
@@ -25,15 +47,22 @@ msgstr ""
 msgid "← Back to home"
 msgstr ""
 
-#: archive.php:13 comments.php:6 index.php:9
+#: archive.php:13
+#: comments.php:6
+#: home.php:12
+#: index.php:9
 msgid "← Previous"
 msgstr ""
 
-#: archive.php:13 comments.php:6 index.php:9
+#: archive.php:13
+#: comments.php:6
+#: home.php:12
+#: index.php:9
 msgid "Next →"
 msgstr ""
 
-#: archive.php:15 index.php:11
+#: archive.php:15
+#: index.php:11
 msgid "No posts yet"
 msgstr ""
 
@@ -42,6 +71,7 @@ msgid "This category is still empty."
 msgstr ""
 
 #: comments.php:4
+#, php-format
 msgctxt "comments title"
 msgid "%1$s Comment"
 msgid_plural "%1$s Comments"
@@ -52,51 +82,61 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: comments.php:17
+#: comments.php:19
 msgid "Leave a comment"
 msgstr ""
 
-#: comments.php:18
+#: comments.php:20
+#, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: comments.php:19
+#: comments.php:21
 msgid "Cancel reply"
 msgstr ""
 
-#: comments.php:20
+#: comments.php:22
 msgid "Post Comment"
 msgstr ""
 
-#: comments.php:21
+#: comments.php:23
 msgid "Comment"
 msgstr ""
 
-#: comments.php:21
+#: comments.php:23
 msgid "Write your comment…"
 msgstr ""
 
-#: comments.php:23
+#: comments.php:25
 msgid "Name"
 msgstr ""
 
-#: comments.php:23
+#: comments.php:25
 msgid "Your name"
 msgstr ""
 
-#: comments.php:24
+#: comments.php:26
 msgid "Email"
 msgstr ""
 
-#: comments.php:24
+#: comments.php:26
 msgid "Your email address"
 msgstr ""
 
-#: comments.php:25
+#: comments.php:27
+msgid "Save my name, email, and website in this browser for the next time I comment."
+msgstr ""
+
+#: comments.php:28
 msgid "Website"
 msgstr ""
 
-#: footer.php:16 header.php:48
+#: comments.php:28
+msgid "https://example.com (optional)"
+msgstr ""
+
+#: footer.php:16
+#: header.php:48
 msgid "Legal"
 msgstr ""
 
@@ -104,184 +144,202 @@ msgstr ""
 msgid "Mobile bottom navigation"
 msgstr ""
 
-#: footer.php:27 functions.php:445 functions.php:629 functions.php:913 header.php:71
+#: footer.php:27
+#: functions.php:436
+#: functions.php:607
+#: functions.php:885
+#: header.php:71
 msgid "Home"
 msgstr ""
 
-#: footer.php:34 header.php:103 single.php:50
-msgid "Share"
-msgstr ""
-
-#: footer.php:38 header.php:112 header.php:14 header.php:74
-msgid "Menu"
-msgstr ""
-
-#: footer.php:42 header.php:100
-msgid "Dark"
-msgstr ""
-
-#: footer.php:46 header.php:106
-msgid "Back to top"
-msgstr ""
-
-#: footer.php:48
-msgid "Go Top"
-msgstr ""
-
-#: front-page.php:36 front-page.php:37
-msgid "Pinned Post"
-msgstr ""
-
-#: front-page.php:45 front-page.php:55 functions.php:856 functions.php:883 single.php:34 template-parts/content-list.php:7
-msgid "in"
-msgstr ""
-
-#: front-page.php:87
-msgid "View all →"
-msgstr ""
-
-#: front-page.php:105
-msgid "Load more posts"
-msgstr ""
-
-#: functions.php:47
-msgid "Main Menu (drawer — via hamburger & left icon rail)"
-msgstr ""
-
-#: functions.php:48
-msgid "Footer Menu"
-msgstr ""
-
-#: functions.php:49
-msgid "Legal Menu (Privacy / Terms — drawer & footer base)"
-msgstr ""
-
-#: functions.php:56 sidebar.php:9
-msgid "Sidebar"
-msgstr ""
-
-#: functions.php:62
-msgid "Footer (optional)"
-msgstr ""
-
-#: functions.php:81
-msgid "Open sub-menu"
-msgstr ""
-
-#: functions.php:82
-msgid "Close sub-menu"
-msgstr ""
-
-#: functions.php:446
-msgid "Info"
-msgstr ""
-
-#: functions.php:447
-msgid "Mail"
-msgstr ""
-
-#: functions.php:448
-msgid "Music"
-msgstr ""
-
-#: functions.php:449
-msgid "Chart"
-msgstr ""
-
-#: functions.php:450
-msgid "News"
-msgstr ""
-
-#: functions.php:451
-msgid "Tag"
-msgstr ""
-
-#: functions.php:452
-msgid "Folder"
-msgstr ""
-
-#: functions.php:453
-msgid "Link"
-msgstr ""
-
-#: functions.php:454 header.php:77 searchform.php:6
+#: footer.php:31
+#: functions.php:445
+#: header.php:77
+#: searchform.php:6
 msgid "Search"
 msgstr ""
 
-#: functions.php:455
+#: footer.php:35
+#: header.php:14
+#: header.php:74
+#: header.php:109
+msgid "Menu"
+msgstr ""
+
+#: footer.php:39
+#: header.php:100
+msgid "Dark"
+msgstr ""
+
+#: footer.php:41
+#: header.php:103
+msgid "Back to top"
+msgstr ""
+
+#: footer.php:43
+msgid "Go Top"
+msgstr ""
+
+#: front-page.php:27
+#: single.php:76
+msgid "Post pages"
+msgstr ""
+
+#: front-page.php:54
+#: front-page.php:55
+msgid "Pinned Post"
+msgstr ""
+
+#: front-page.php:63
+#: front-page.php:73
+#: functions.php:828
+#: functions.php:855
+#: single.php:34
+#: template-parts/content-list.php:7
+msgid "in"
+msgstr ""
+
+#: front-page.php:105
+msgid "View all →"
+msgstr ""
+
+#: front-page.php:123
+msgid "Load more posts"
+msgstr ""
+
+#: functions.php:46
+msgid "Main Menu (drawer — via hamburger & left icon rail)"
+msgstr ""
+
+#: functions.php:47
+msgid "Legal Menu (Privacy / Terms — drawer & footer base)"
+msgstr ""
+
+#: functions.php:54
+#: sidebar.php:9
+msgid "Sidebar"
+msgstr ""
+
+#: functions.php:60
+msgid "Footer (optional)"
+msgstr ""
+
+#: functions.php:79
+msgid "Open sub-menu"
+msgstr ""
+
+#: functions.php:80
+msgid "Close sub-menu"
+msgstr ""
+
+#: functions.php:437
+msgid "Info"
+msgstr ""
+
+#: functions.php:438
+msgid "Mail"
+msgstr ""
+
+#: functions.php:439
+msgid "Music"
+msgstr ""
+
+#: functions.php:440
+msgid "Chart"
+msgstr ""
+
+#: functions.php:441
+msgid "News"
+msgstr ""
+
+#: functions.php:442
+msgid "Tag"
+msgstr ""
+
+#: functions.php:443
+msgid "Folder"
+msgstr ""
+
+#: functions.php:444
+msgid "Link"
+msgstr ""
+
+#: functions.php:446
 msgid "Document"
 msgstr ""
 
-#: functions.php:456
+#: functions.php:447
 msgid "Book"
 msgstr ""
 
-#: functions.php:457
+#: functions.php:448
 msgid "User"
 msgstr ""
 
-#: functions.php:458
+#: functions.php:449
 msgid "Star"
 msgstr ""
 
-#: functions.php:459
+#: functions.php:450
 msgid "Download"
 msgstr ""
 
-#: functions.php:460
+#: functions.php:451
 msgid "Globe"
 msgstr ""
 
-#: functions.php:461
+#: functions.php:452
 msgid "Video"
 msgstr ""
 
-#: functions.php:462
+#: functions.php:453
 msgid "Image"
 msgstr ""
 
-#: functions.php:463
+#: functions.php:454
 msgid "Chat"
 msgstr ""
 
-#: functions.php:464
+#: functions.php:455
 msgid "Calendar"
 msgstr ""
 
-#: functions.php:615
+#: functions.php:593
 msgid "Theme by Garuda Website"
 msgstr ""
 
-#: functions.php:646
+#: functions.php:624
+#, php-format
 msgid "Open sub-menu %s"
 msgstr ""
 
-#: functions.php:777
+#: functions.php:752
 msgid "Privacy Policy"
 msgstr ""
 
-#: functions.php:780
+#: functions.php:756
 msgid "Terms of Use"
 msgstr ""
 
-#: functions.php:783
+#: functions.php:760
 msgid "Sitemap"
 msgstr ""
 
-#: functions.php:851 functions.php:852 functions.php:903 inc/widgets.php:34 inc/widgets.php:46 single.php:139
+#: functions.php:823
+#: functions.php:824
+#: functions.php:875
+#: inc/widgets.php:34
+#: inc/widgets.php:46
+#: single.php:136
 msgid "Popular Posts"
 msgstr ""
 
-#: functions.php:912
+#: functions.php:884
 msgid "Breadcrumb"
 msgstr ""
 
-#: functions.php:923
+#: functions.php:895
 msgid "Search results"
-msgstr ""
-
-#: functions.php:935
-msgid "Garuda Lite"
 msgstr ""
 
 #: header.php:11
@@ -292,11 +350,15 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
-#: header.php:24 inc/customizer.php:298
+#: header.php:24
+#: inc/customizer.php:283
+#: inc/customizer.php:339
 msgid "Main menu"
 msgstr ""
 
-#: header.php:28 inc/customizer.php:243 sidebar.php:15
+#: header.php:28
+#: inc/customizer.php:243
+#: sidebar.php:15
 msgid "Categories"
 msgstr ""
 
@@ -304,39 +366,57 @@ msgstr ""
 msgid "Desktop menu (left icon rail)"
 msgstr ""
 
-#: header.php:131 header.php:81
+#: header.php:81
+#: header.php:128
 msgid "Author profile"
 msgstr ""
 
-#: header.php:100 header.php:127
+#: header.php:100
+#: header.php:124
 msgid "Dark mode"
 msgstr ""
 
-#: header.php:124 searchform.php:4
+#: header.php:121
+#: searchform.php:4
 msgid "Search articles"
 msgstr ""
 
-#: inc/customizer.php:157 inc/customizer.php:178
+#: home.php:14
+msgid "No posts found."
+msgstr ""
+
+#: inc/customizer.php:157
+#: inc/customizer.php:178
+#, php-format
 msgid "%1$d of %2$d categories selected"
 msgstr ""
 
-#: inc/customizer.php:159 inc/customizer.php:245
+#: inc/customizer.php:159
+#: inc/customizer.php:245
 msgid "No categories on this site yet."
 msgstr ""
 
-#: inc/customizer.php:172 inc/customizer.php:258
+#: inc/customizer.php:172
+#: inc/customizer.php:258
 msgid "empty"
 msgstr ""
 
-#: inc/customizer.php:215 inc/customizer.php:225
+#: inc/customizer.php:215
+#: inc/customizer.php:225
+#: inc/customizer.php:343
 msgid "Empty menu — the drawer uses the WordPress Main Menu."
 msgstr ""
 
-#: inc/customizer.php:216 inc/customizer.php:225
+#: inc/customizer.php:216
+#: inc/customizer.php:225
+#: inc/customizer.php:344
+#, php-format
 msgid "%1$d menu items"
 msgstr ""
 
-#: inc/customizer.php:217 inc/customizer.php:225
+#: inc/customizer.php:217
+#: inc/customizer.php:225
+#, php-format
 msgid ", %1$d sub-menus"
 msgstr ""
 
@@ -369,130 +449,115 @@ msgid "Add link"
 msgstr ""
 
 #: inc/customizer.php:274
-msgid "Create a child category"
-msgstr ""
-
-#: inc/customizer.php:275
-msgid "The new category is created on this site right away and appears in the checkbox list above — then it can be made a sub-menu under \"Menu order\"."
-msgstr ""
-
-#: inc/customizer.php:276
-msgid "New category name"
-msgstr ""
-
-#: inc/customizer.php:277
-msgid "e.g. Beginner Guide"
-msgstr ""
-
-#: inc/customizer.php:279
-msgid "Parent (category)"
-msgstr ""
-
-#: inc/customizer.php:281
-msgid "— No parent (top-level category) —"
-msgstr ""
-
-#: inc/customizer.php:287
-msgid "Create category"
-msgstr ""
-
-#: inc/customizer.php:289
 msgid "Menu order"
 msgstr ""
 
-#: inc/customizer.php:290
+#: inc/customizer.php:275
 msgid "Top-to-bottom order is the display order in the drawer. Choose a parent to make an item a sub-menu (maximum one level)."
 msgstr ""
 
-#: inc/customizer.php:297
+#: inc/customizer.php:282
+#: inc/customizer.php:337
+#, php-format
 msgid "Parent for %s"
 msgstr ""
 
-#: inc/customizer.php:306
+#: inc/customizer.php:291
+#: inc/customizer.php:338
+#, php-format
 msgid "Remove %s from the menu"
 msgstr ""
 
-#: inc/customizer.php:309 inc/customizer.php:386
+#: inc/customizer.php:294
+#: inc/customizer.php:335
 msgid "Icon:"
 msgstr ""
 
-#: inc/customizer.php:310
+#: inc/customizer.php:295
+#: inc/customizer.php:336
+#, php-format
 msgid "Icon for %s"
 msgstr ""
 
-#: inc/customizer.php:311 inc/customizer.php:384
+#: inc/customizer.php:296
+#: inc/customizer.php:333
 msgid "Automatic"
 msgstr ""
 
-#: inc/customizer.php:312 inc/customizer.php:385
+#: inc/customizer.php:297
+#: inc/customizer.php:334
 msgid "No icon"
 msgstr ""
 
-#: inc/customizer.php:336
-msgid "You do not have permission to manage categories."
+#: inc/customizer.php:340
+msgid "Enter a label and a valid URL (https://… or starting with /)."
 msgstr ""
 
 #: inc/customizer.php:341
-msgid "Enter the category name first."
+msgid "That link is already in the menu."
 msgstr ""
 
-#: inc/customizer.php:393
+#: inc/customizer.php:342
+msgid "Link added to the menu."
+msgstr ""
+
+#: inc/customizer.php:351
 msgid "Garuda Lite — Social & Footer"
 msgstr ""
 
-#: inc/customizer.php:409
+#: inc/customizer.php:367
 msgid "Only profiles with a URL show an icon in the drawer & footer."
 msgstr ""
 
-#: inc/customizer.php:416
+#: inc/customizer.php:374
 msgid "Footer text (empty = site name + description)"
 msgstr ""
 
-#: inc/customizer.php:423
+#: inc/customizer.php:381
 msgid "\"About\" text in the homepage sidebar (empty = site description)"
 msgstr ""
 
-#: inc/customizer.php:430
+#: inc/customizer.php:388
 msgid "Use the theme’s local Plus Jakarta Sans (self-hosted, no Google Fonts; turn off for the fastest system font)"
 msgstr ""
 
-#: inc/customizer.php:432
+#: inc/customizer.php:390
 msgid "This setting replaces the old misleading name; the old value is still read if the new setting has never been saved."
 msgstr ""
 
-#: inc/customizer.php:439
+#: inc/customizer.php:397
 msgid "Featured categories"
 msgstr ""
 
-#: inc/customizer.php:441
+#: inc/customizer.php:399
 msgid "Check the categories shown as rows on the homepage, drawer, icon rail, and sidebar — top-to-bottom order is the display order. Empty categories (0 posts) show no row until they have posts. Uncheck all to hide all category rows. Changes apply after Publish."
 msgstr ""
 
-#: inc/customizer.php:446
+#: inc/customizer.php:404
 msgid "Featured categories (slugs, comma-separated)"
 msgstr ""
 
-#: inc/customizer.php:448
+#: inc/customizer.php:406
 msgid "Homepage, drawer, icon rail, and sidebar rows show these categories in order. Empty it to hide all category rows."
 msgstr ""
 
-#: inc/customizer.php:455
+#: inc/customizer.php:413
 msgid "Show the theme credit in the footer (\"Theme by Garuda Website\")"
 msgstr ""
 
-#: inc/customizer.php:457
+#: inc/customizer.php:415
 msgid "The credit can also be removed via the garuda_lite_show_footer_credit filter."
 msgstr ""
 
-#: inc/customizer.php:467
+#: inc/customizer.php:425
 msgid "Garuda Lite — Simple Menu"
 msgstr ""
 
-#: inc/customizer.php:475
+#: inc/customizer.php:433
 msgid "Simple Menu"
 msgstr ""
 
-#: inc/customizer.php:477
+#: inc/customizer.php:435
 msgid "Check the pages and categories to include in the main menu (drawer). Under \"Menu order\", choose a parent to make an item a sub-menu, and pick its icon (Automatic = from the item type + title, or choose your own, or \"No icon\"). If this setting is empty, the drawer shows the WordPress Main Menu (Appearance > Menus) as usual — including the menu already filled in on this site. Changes apply after Publish."
 msgstr ""
 
@@ -504,11 +569,13 @@ msgstr ""
 msgid "Garuda Lite popular posts: post 01 with a large image, the rest text only."
 msgstr ""
 
-#: inc/widgets.php:125 inc/widgets.php:50
+#: inc/widgets.php:50
+#: inc/widgets.php:125
 msgid "Title:"
 msgstr ""
 
-#: inc/widgets.php:129 inc/widgets.php:54
+#: inc/widgets.php:54
+#: inc/widgets.php:129
 msgid "Number of posts:"
 msgstr ""
 
@@ -520,7 +587,8 @@ msgstr ""
 msgid "Garuda Lite latest posts: text rows with title, author and date."
 msgstr ""
 
-#: inc/widgets.php:120 inc/widgets.php:85
+#: inc/widgets.php:85
+#: inc/widgets.php:120
 msgid "Recent Posts"
 msgstr ""
 
@@ -532,7 +600,26 @@ msgstr ""
 msgid "Content will appear here once published."
 msgstr ""
 
+#: patterns/pillar-and-rows.php
+msgctxt "Pattern title"
+msgid "Garuda Lite — Pillar + Category Rows"
+msgstr ""
+
+#: patterns/pillar-and-rows.php
+msgctxt "Pattern description"
+msgid "Homepage: pillar Query Loop (featured post) then article rows without thumbnails. In front-page PHP this layout renders automatically; this pattern is for use in the block editor / Site Editor."
+msgstr ""
+
+#: patterns/pillar-and-rows.php:10
+msgid "Pillar Article"
+msgstr ""
+
+#: patterns/pillar-and-rows.php:23
+msgid "Latest posts"
+msgstr ""
+
 #: search.php:6
+#, php-format
 msgid "Search results: %s"
 msgstr ""
 
@@ -549,38 +636,99 @@ msgid "Search articles…"
 msgstr ""
 
 #: sidebar.php:11
+#, php-format
 msgid "About %s"
 msgstr ""
 
-#. 1: tanggal diperbarui, 2: menit baca
+#. translators: 1: tanggal diperbarui, 2: menit baca
 #: single.php:44
+#, php-format
 msgid "Updated: %1$s · %2$d min read"
 msgstr ""
 
-#: single.php:157 single.php:72
+#: single.php:69
+#: single.php:154
 msgid "Table of contents"
 msgstr ""
 
-#: single.php:159 single.php:73
+#: single.php:70
+#: single.php:156
 msgid "Contents"
 msgstr ""
 
-#: single.php:79
-msgid "Post pages"
-msgstr ""
-
-#: single.php:83
+#: single.php:80
 msgid "Post navigation"
 msgstr ""
 
-#: single.php:119 single.php:120
+#: single.php:116
+#: single.php:117
 msgid "You may like these posts"
 msgstr ""
 
-#: single.php:153
+#: single.php:150
 msgid "Open table of contents"
 msgstr ""
 
-#: single.php:160
+#: single.php:157
 msgid "Close table of contents"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Accent Soft"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Card"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Garuda Lite Line"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Plus Jakarta Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
 msgstr ""

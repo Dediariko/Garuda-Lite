@@ -1,15 +1,14 @@
 === Garuda Lite ===
-Contributors: dediariko
-Donate link: https://www.garuda.website/
-Tags: blog, news, one-column, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks
-Requires at least: 6.0
-Tested up to: 6.9
+Contributors: soradigital
+Tags: blog, news, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks, block-patterns, block-styles, footer-widgets, sticky-post, theme-options
+Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage, numbered article rows per category, dark mode, and a three-column single post layout with a sticky table of contents.
+A light, fast magazine theme: pillar homepage, category rows, dark mode, and a sticky table of contents. No jQuery, no page builder.
 
 == Description ==
 
@@ -19,18 +18,18 @@ Everything is built for speed and search:
 
 * No jQuery, no page builder, no external requests. The only font is Plus Jakarta Sans, self-hosted from the theme itself, with `font-display: swap` and a preload.
 * The hero image is preloaded with `fetchpriority="high"` and a matching `sizes` attribute; non-critical CSS loads asynchronously on single posts; the theme JavaScript is deferred.
-* Semantic HTML (`header`, `nav`, `main`, `article`, `aside`, `footer`), exactly one H1 per page, and built-in Schema.org JSON-LD (WebSite, Article, BreadcrumbList).
+* Semantic HTML (`header`, `nav`, `main`, `article`, `aside`, `footer`) and exactly one H1 per page. No SEO output of its own — titles, meta and schema are left to your SEO plugin.
 * Dark mode that respects the visitor's system preference and remembers the choice.
 * Translation-ready, with a `languages/garuda-lite.pot` file included.
 
-Customizer options (Appearance > Customize > "Garuda Lite — Social & Footer"): five social profile URLs, footer text, sidebar "About" text, a toggle for the self-hosted font, the featured categories shown on the homepage, drawer, icon rail and sidebar (tick the categories by name — the order from top to bottom is the display order, default `guide,statistics,news`), and a toggle for the footer theme credit. The Simple Menu (Appearance > Customize > "Garuda Lite — Simple Menu") lets you tick the pages and categories that go into the main drawer menu, add custom links, create a child category right from the panel, and pick a parent for any item to make it a sub-menu (one level). Every drawer menu item shows a small inline SVG icon to the left of its label (20 built-in icons, no icon font, no extra requests); pick an icon per item in "Menu order" — "Automatic" chooses one from the item type and title (e.g. Home, About, Contact, category), or choose "No icon" to hide it. When the Simple Menu is empty, the drawer shows the WordPress Primary menu (Appearance > Menus) as usual, including any sub-menu items you arranged there, with automatic icons as well; without a menu at all, it falls back to Home plus your featured categories.
+Customizer options (Appearance > Customize > "Garuda Lite — Social & Footer"): five social profile URLs, footer text, sidebar "About" text, a toggle for the self-hosted font, the featured categories shown on the homepage, drawer, icon rail and sidebar (tick the categories by name — the order from top to bottom is the display order, default `guide,statistics,news`), and a toggle for the footer theme credit. The Simple Menu (Appearance > Customize > "Garuda Lite — Simple Menu") lets you tick the pages and categories that go into the main drawer menu, add custom links, and pick a parent for any item to make it a sub-menu (one level). Every drawer menu item shows a small inline SVG icon to the left of its label (20 built-in icons, no icon font, no extra requests); pick an icon per item in "Menu order" — "Automatic" chooses one from the item type and title (e.g. Home, About, Contact, category), or choose "No icon" to hide it. When the Simple Menu is empty, the drawer shows the WordPress Primary menu (Appearance > Menus) as usual, including any sub-menu items you arranged there, with automatic icons as well; without a menu at all, it falls back to Home plus your featured categories.
 
 The footer shows a "Theme by Garuda Website" credit linking to https://www.garuda.website/ . You can remove it from the Customizer or with the `garuda_lite_show_footer_credit` filter.
 
 == Installation ==
 
 1. In your WordPress admin, go to Appearance > Themes > Add New, search for "Garuda Lite", and click Install, then Activate. Or upload the `garuda-lite.zip` file via Appearance > Themes > Add New > Upload Theme.
-2. Set a static homepage (Settings > Reading) or leave "Your latest posts" — the theme's pillar layout works with either.
+2. Leave Settings > Reading on "Your latest posts" for the pillar homepage, or set a static front page — a static front page shows that page's content, and your Posts page shows the blog index.
 3. Create the categories you want featured (for example `guide`, `statistics`, `news`), mark one or more posts as Sticky for the pillar slot, and add a Primary menu (Appearance > Menus). Without a menu, the theme falls back to Home plus your featured categories.
 4. Optional: add your social profile URLs and footer text in Appearance > Customize > "Garuda Lite — Social & Footer", and set a custom logo in Appearance > Customize > Site Identity.
 
@@ -42,7 +41,7 @@ No. Plus Jakarta Sans is bundled in the theme (`assets/fonts/plus-jakarta-sans-l
 
 = How do I build the main menu without the WordPress menu editor? =
 
-Appearance > Customize > "Garuda Lite — Simple Menu". Tick the pages and categories you want in the drawer menu, add custom links (label + URL) with "Add link", and in "Menu order" pick a parent for any item to make it a sub-menu — tap the thin chevron next to a parent link in the drawer to open or close it on phones. In the same "Menu order" row, pick an icon for each item (dropdown + small preview; "Automatic" picks from the item type and title, "No icon" hides it). You can also create a child category right from the panel ("Create a child category": type a name, pick a parent category, click "Create category") — the category is really created and appears in the tick list immediately. The order from top to bottom is the display order (new ticks go to the end). Leave the Simple Menu empty to use the WordPress Primary menu (Appearance > Menus) instead, including its sub-menus. Changes apply after Publish.
+Appearance > Customize > "Garuda Lite — Simple Menu". Tick the pages and categories you want in the drawer menu, add custom links (label + URL) with "Add link", and in "Menu order" pick a parent for any item to make it a sub-menu — tap the thin chevron next to a parent link in the drawer to open or close it on phones. In the same "Menu order" row, pick an icon for each item (dropdown + small preview; "Automatic" picks from the item type and title, "No icon" hides it). The order from top to bottom is the display order (new ticks go to the end). Leave the Simple Menu empty to use the WordPress Primary menu (Appearance > Menus) instead, including its sub-menus. Changes apply after Publish.
 
 = How do I choose which categories appear on the homepage? =
 
@@ -54,7 +53,7 @@ Appearance > Customize > "Garuda Lite — Social & Footer" > uncheck "Show the t
 
 = Does the theme work with SEO plugins? =
 
-Yes. Garuda Lite outputs no meta description of its own, so plugins such as Yoast SEO or Rank Math can manage titles and descriptions without duplicates. The theme's own JSON-LD (WebSite, Article, BreadcrumbList) is deliberately minimal; if your SEO plugin outputs the same graphs, you may see both — most sites simply leave the theme's in place.
+Yes. Garuda Lite outputs no meta description, Open Graph tags or schema of its own, so plugins such as Yoast SEO or Rank Math can manage titles, descriptions and structured data without duplicates.
 
 = Where is the table of contents on mobile? =
 
@@ -80,10 +79,25 @@ Social icons only appear for profiles whose URL you filled in (Appearance > Cust
 * Comments: threaded list with avatars, reply form, closed-comments and password-protected states, styled to match the theme.
 * Dark mode (system preference + saved choice), drawer menu, desktop icon rail, mobile bottom bar.
 * Self-hosted Plus Jakarta Sans (OFL), hero preload, deferred JS, async non-critical CSS.
-* Schema.org JSON-LD (WebSite, Article, BreadcrumbList), one H1 per page.
+* One H1 per page; SEO meta and schema are left to SEO plugins.
 * Customizer: social links, footer text, About text, local-font toggle, featured categories, footer-credit toggle.
-* Customizer "Simple Menu": tick pages + categories, custom links, create a child category from the panel, pick a parent per item for one-level sub-menus in the drawer (tap the chevron to open/close on phones), pick an inline SVG icon per item (Automatic / a named icon / no icon); empty Simple Menu falls back to the WordPress Primary menu (depth 2, automatic icons), then to Home + featured categories.
+* Customizer "Simple Menu": tick pages + categories, custom links, pick a parent per item for one-level sub-menus in the drawer (tap the chevron to open/close on phones), pick an inline SVG icon per item (Automatic / a named icon / no icon); empty Simple Menu falls back to the WordPress Primary menu (depth 2, automatic icons), then to Home + featured categories.
 * Translation-ready (`languages/garuda-lite.pot`).
+
+== Resources ==
+
+* Plus Jakarta Sans font — Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans), SIL Open Font License 1.1 (https://scripts.sil.org/OFL). Bundled file: `assets/fonts/plus-jakarta-sans-latin.woff2`; full license text: `assets/fonts/OFL.txt`.
+* All icons are original inline SVG drawn for this theme (no icon font, no third-party icon set, no external requests).
+* Screenshot: taken from a clean Garuda Lite installation with demo content created for the screenshot.
+
+== Privacy ==
+
+Garuda Lite does not collect, store or transmit any personal data, and makes no external requests (the font is self-hosted). The only browser storage it uses is a `localStorage` entry (`garuda-lite-theme`) that remembers the visitor's dark-mode choice on their own device.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial public release.
 
 == Credits ==
 

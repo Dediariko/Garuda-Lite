@@ -271,21 +271,6 @@ if ( class_exists( 'WP_Customize_Control' ) ) {
 				</label>
 				<button type="button" class="button garuda-lite-menu-add-link"><?php esc_html_e( 'Add link', 'garuda-lite' ); ?></button>
 				<p class="garuda-lite-menu-link-msg" aria-live="polite"></p>
-				<h4 class="garuda-lite-menu-subhead"><?php esc_html_e( 'Create a child category', 'garuda-lite' ); ?></h4>
-				<p class="garuda-lite-menu-hint"><?php esc_html_e( 'The new category is created on this site right away and appears in the checkbox list above — then it can be made a sub-menu under "Menu order".', 'garuda-lite' ); ?></p>
-				<label class="garuda-lite-menu-field-label"><?php esc_html_e( 'New category name', 'garuda-lite' ); ?>
-					<input type="text" class="garuda-lite-menu-newcat-name" placeholder="<?php esc_attr_e( 'e.g. Beginner Guide', 'garuda-lite' ); ?>">
-				</label>
-				<label class="garuda-lite-menu-field-label"><?php esc_html_e( 'Parent (category)', 'garuda-lite' ); ?>
-					<select class="garuda-lite-menu-newcat-parent">
-						<option value="0"><?php esc_html_e( '— No parent (top-level category) —', 'garuda-lite' ); ?></option>
-						<?php foreach ( $cats as $cat ) { ?>
-							<option value="<?php echo (int) $cat->term_id; ?>"><?php echo esc_html( $cat->name ); ?></option>
-						<?php } ?>
-					</select>
-				</label>
-				<button type="button" class="button garuda-lite-menu-create-cat"><?php esc_html_e( 'Create category', 'garuda-lite' ); ?></button>
-				<p class="garuda-lite-menu-newcat-msg" aria-live="polite"></p>
 				<h4 class="garuda-lite-menu-subhead"><?php esc_html_e( 'Menu order', 'garuda-lite' ); ?></h4>
 				<p class="garuda-lite-menu-hint"><?php esc_html_e( 'Top-to-bottom order is the display order in the drawer. Choose a parent to make an item a sub-menu (maximum one level).', 'garuda-lite' ); ?></p>
 				<ul class="garuda-lite-menu-order">
@@ -327,39 +312,6 @@ if ( class_exists( 'WP_Customize_Control' ) ) {
 	}
 }
 
-/** AJAX Customizer: buat kategori baru (benar-benar di DB, bukan teks).
- *  Hanya untuk pengguna yang boleh mengelola kategori; nonce
- *  'garuda-lite-menu'. Dipakai tombol "Buat kategori" di kontrol menu. */
-function garuda_lite_ajax_create_category() {
-	check_ajax_referer( 'garuda-lite-menu', 'nonce' );
-	if ( ! current_user_can( 'manage_categories' ) ) {
-		wp_send_json_error( array( 'message' => __( 'You do not have permission to manage categories.', 'garuda-lite' ) ), 403 );
-	}
-	$name   = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
-	$parent = isset( $_POST['parent'] ) ? (int) $_POST['parent'] : 0;
-	if ( '' === $name ) {
-		wp_send_json_error( array( 'message' => __( 'Enter the category name first.', 'garuda-lite' ) ) );
-	}
-	if ( $parent > 0 ) {
-		$parent_term = get_term( $parent, 'category' );
-		if ( ! $parent_term || is_wp_error( $parent_term ) ) { $parent = 0; }
-	}
-	$result = wp_insert_term( $name, 'category', array( 'parent' => $parent ) );
-	if ( is_wp_error( $result ) ) {
-		wp_send_json_error( array( 'message' => $result->get_error_message() ) );
-	}
-	$term = get_term( (int) $result['term_id'], 'category' );
-	wp_send_json_success( array(
-		'id'     => (int) $term->term_id,
-		'slug'   => $term->slug,
-		'name'   => $term->name,
-		'parent' => (int) $term->parent,
-		'count'  => (int) $term->count,
-		'url'    => get_category_link( $term ),
-	) );
-}
-add_action( 'wp_ajax_garuda_lite_create_category', 'garuda_lite_ajax_create_category' );
-
 /** CSS + JS panel Customizer untuk kontrol centang kategori (hanya di
  *  panel Customizer, bukan di front-end). */
 function garuda_lite_customize_controls_assets() {
@@ -367,9 +319,8 @@ function garuda_lite_customize_controls_assets() {
 	$js  = get_template_directory() . '/assets/js/customizer-controls.js';
 	wp_enqueue_style( 'garuda-lite-customizer-controls', get_template_directory_uri() . '/assets/css/customizer-controls.css', array( 'customize-controls' ), file_exists( $css ) ? filemtime( $css ) : GARUDA_LITE_VERSION );
 	wp_enqueue_script( 'garuda-lite-customizer-controls', get_template_directory_uri() . '/assets/js/customizer-controls.js', array( 'customize-controls' ), file_exists( $js ) ? filemtime( $js ) : GARUDA_LITE_VERSION, true );
-	/* Menu Sederhana: nonce + URL AJAX untuk tombol "Buat kategori",
-	 * + daftar ikon untuk dropdown ikon per butir (JS membangun baris
-	 * "Susunan menu" beserta pratinjaunya dari data ini). */
+	/* Simple Menu: icon list for the per-item icon dropdown, plus
+	 * translatable strings used by customizer-controls.js. */
 	$menu_icons = array();
 	foreach ( garuda_lite_menu_icons() as $icon_key => $icon_def ) {
 		$menu_icons[ $icon_key ] = array(
@@ -378,12 +329,19 @@ function garuda_lite_customize_controls_assets() {
 		);
 	}
 	wp_localize_script( 'garuda-lite-customizer-controls', 'garudaLiteMenuData', array(
-		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-		'nonce'   => wp_create_nonce( 'garuda-lite-menu' ),
 		'icons'   => $menu_icons,
 		'iconAutoLabel' => __( 'Automatic', 'garuda-lite' ),
 		'iconNoneLabel' => __( 'No icon', 'garuda-lite' ),
 		'iconLabel'     => __( 'Icon:', 'garuda-lite' ),
+		'iconFor'       => __( 'Icon for %s', 'garuda-lite' ),
+		'parentFor'     => __( 'Parent for %s', 'garuda-lite' ),
+		'removeFromMenu' => __( 'Remove %s from the menu', 'garuda-lite' ),
+		'mainMenuLabel' => __( 'Main menu', 'garuda-lite' ),
+		'linkInvalid'   => __( 'Enter a label and a valid URL (https://… or starting with /).', 'garuda-lite' ),
+		'linkExists'    => __( 'That link is already in the menu.', 'garuda-lite' ),
+		'linkAdded'     => __( 'Link added to the menu.', 'garuda-lite' ),
+		'summaryEmpty'  => __( 'Empty menu — the drawer uses the WordPress Main Menu.', 'garuda-lite' ),
+		'summaryTemplate' => __( '%1$d menu items', 'garuda-lite' ),
 	) );
 }
 add_action( 'customize_controls_enqueue_scripts', 'garuda_lite_customize_controls_assets' );
@@ -459,7 +417,7 @@ function garuda_lite_customize_register( $wp_customize ) {
 
 	/* Menu Sederhana — SECTION SENDIRI (bukan di "Social & Footer"):
 	 * isinya satu kontrol besar (centang halaman + kategori, tautan
-	 * kustom, buat kategori anak, susunan + induk). Section sendiri
+	 * kustom, susunan + induk). Section sendiri
 	 * dipilih supaya kontrol yang panjang ini tidak mendorong kontrol
 	 * Social & Footer dan supaya pemilik langsung menemukannya dengan
 	 * nama "Menu". */

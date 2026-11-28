@@ -33,12 +33,12 @@ class Garuda_Lite_Popular_Posts_Widget extends WP_Widget {
 	public function widget( $args, $instance ) {
 		$title  = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Popular Posts', 'garuda-lite' );
 		$number = isset( $instance['number'] ) ? max( 1, min( 8, (int) $instance['number'] ) ) : 4;
-		echo $args['before_widget'];
+		echo wp_kses_post( $args['before_widget'] );
 		if ( $title ) {
-			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title'];
+			echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $title ) ) . wp_kses_post( $args['after_title'] );
 		}
 		garuda_lite_popular_posts_list( $number );
-		echo $args['after_widget'];
+		echo wp_kses_post( $args['after_widget'] );
 	}
 
 	/** Formulir pengaturan di wp-admin. */
@@ -96,9 +96,9 @@ class Garuda_Lite_Recent_Posts_Widget extends WP_Widget {
 		if ( ! $q->have_posts() ) {
 			return;
 		}
-		echo $args['before_widget'];
+		echo wp_kses_post( $args['before_widget'] );
 		if ( $title ) {
-			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title'];
+			echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $title ) ) . wp_kses_post( $args['after_title'] );
 		}
 		while ( $q->have_posts() ) {
 			$q->the_post();
@@ -112,7 +112,7 @@ class Garuda_Lite_Recent_Posts_Widget extends WP_Widget {
 			<?php
 		}
 		wp_reset_postdata();
-		echo $args['after_widget'];
+		echo wp_kses_post( $args['after_widget'] );
 	}
 
 	/** Formulir pengaturan di wp-admin. */

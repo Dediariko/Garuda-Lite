@@ -5,7 +5,7 @@
 	<?php } ?>
 	<div>
 		<?php $c = garuda_lite_first_category(); if ( $c ) { printf( '<p class="pin-cat">%s <a href="%s">%s</a></p>', esc_html__( 'in', 'garuda-lite' ), esc_url( get_category_link( $c ) ), esc_html( $c->name ) ); } ?>
-		<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 		<div class="meta"><?php the_author(); ?> <span aria-hidden="true">•</span> <?php echo esc_html( get_the_date() ); ?></div>
 		<p class="excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
 	</div>

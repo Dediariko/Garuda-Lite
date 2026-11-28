@@ -3,11 +3,11 @@
  * Title: Garuda Lite — Pillar + Category Rows
  * Slug: garuda-lite/pillar-and-rows
  * Categories: garuda-lite, query
- * Description: Homepage: pillar Query Loop (featured post) then article rows per category without thumbnails. In front-page PHP this layout renders automatically; this pattern is for use in the block editor / Site Editor.
+ * Description: Homepage: pillar Query Loop (featured post) then article rows without thumbnails. In front-page PHP this layout renders automatically; this pattern is for use in the block editor / Site Editor.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 ?>
-<!-- wp:heading --><h2 class="wp-block-heading">Pillar Article</h2><!-- /wp:heading -->
+<!-- wp:heading --><h2 class="wp-block-heading"><?php echo esc_html__( 'Pillar Article', 'garuda-lite' ); ?></h2><!-- /wp:heading -->
 <!-- wp:query {"queryId":1,"query":{"perPage":4,"postType":"post","order":"desc","orderBy":"date","sticky":"only"}} -->
 <div class="wp-block-query">
 	<!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
@@ -20,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 	<!-- /wp:post-template -->
 </div>
 <!-- /wp:query -->
-<!-- wp:heading --><h2 class="wp-block-heading">Guide</h2><!-- /wp:heading -->
-<!-- wp:query {"queryId":2,"query":{"perPage":4,"postType":"post","order":"desc","orderBy":"date","taxQuery":{"category":[0]}}} -->
+<!-- wp:heading --><h2 class="wp-block-heading"><?php echo esc_html__( 'Latest posts', 'garuda-lite' ); ?></h2><!-- /wp:heading -->
+<!-- wp:query {"queryId":2,"query":{"perPage":4,"postType":"post","order":"desc","orderBy":"date"}} -->
 <div class="wp-block-query">
 	<!-- wp:post-template -->
 		<!-- wp:post-title {"isLink":true,"level":3} /-->
