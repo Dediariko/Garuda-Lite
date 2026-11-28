@@ -11,7 +11,7 @@
  * @package Garuda Lite
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'GARUDA_LITE_VERSION', '1.0.0' );
+define( 'GARUDA_LITE_VERSION', '1.1.0' );
 
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/widgets.php';

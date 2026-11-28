@@ -1,10 +1,10 @@
 === Garuda Lite ===
-Contributors: soradigital
+Contributors: dediariko
 Tags: blog, news, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks, block-patterns, block-styles, footer-widgets, sticky-post, theme-options
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,14 @@ Social icons only appear for profiles whose URL you filled in (Appearance > Cust
 
 == Changelog ==
 
+= 1.1.0 =
+* WordPress.org readiness release (includes the 1.0.1/1.0.2 card-padding tweaks).
+* Removed plugin-territory features: SEO schema JSON-LD output, share buttons, and the Customizer "create category" AJAX tool — titles, meta, schema and sharing are left to plugins.
+* The theme no longer strips other plugins' table-of-contents output or assets, no longer deletes block template customizations on activation, and no longer removes core emoji/manifest hooks.
+* Front page now honours Reading Settings: a static front page shows its own content, the Posts page shows the blog index, and homepage category queries are capped with a "View all" link.
+* Social icons render only for profiles with a URL filled in; footer legal links render only for pages that exist.
+* Accessibility and i18n: corrected heading levels, restored the comment cookies-consent field, dark mode applies before first paint, Customizer control strings are translatable, and the translation template was regenerated.
+
 = 1.0.0 =
 * Initial public release of Garuda Lite.
 * Pillar homepage (1 large + 3 companion cards), numbered category rows, Popular Posts sidebar.
@@ -95,6 +103,9 @@ Social icons only appear for profiles whose URL you filled in (Appearance > Cust
 Garuda Lite does not collect, store or transmit any personal data, and makes no external requests (the font is self-hosted). The only browser storage it uses is a `localStorage` entry (`garuda-lite-theme`) that remembers the visitor's dark-mode choice on their own device.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+WordPress.org readiness release: plugin-territory features (schema output, share buttons, category AJAX) were removed and the front page now honours Reading Settings. If you relied on the theme's schema or share buttons, install a plugin for those instead.
 
 = 1.0.0 =
 Initial public release.
