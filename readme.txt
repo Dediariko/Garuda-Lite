@@ -5,7 +5,7 @@ Tags: blog, news, one-column, two-columns, right-sidebar, custom-logo, custom-me
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ The footer shows a "Theme by Garuda Website" credit linking to https://www.garud
 1. In your WordPress admin, go to Appearance > Themes > Add New, search for "Garuda Lite", and click Install, then Activate. Or upload the `garuda-lite.zip` file via Appearance > Themes > Add New > Upload Theme.
 2. Set a static homepage (Settings > Reading) or leave "Your latest posts" — the theme's pillar layout works with either.
 3. Create the categories you want featured (for example `guide`, `statistics`, `news`), mark one or more posts as Sticky for the pillar slot, and add a Primary menu (Appearance > Menus). Without a menu, the theme falls back to Home plus your featured categories.
-4. Optional: add your social profile URLs and footer text in Appearance > Customize > "Garuda Lite — Social & Footer", and set a custom logo in Appearance > Customize > Site Identity.
+4. Optional: add your social profile URLs and footer text in Appearance > Customize > "Garuda Lite — Social & Footer", and set a custom logo in Appearance > Customize > Site Identity. A dark-mode logo can be picked in Appearance > Customize > Site Identity > Dark mode logo (empty = the bundled light Pezmp3 logo).
 
 == Frequently Asked Questions ==
 
@@ -72,6 +72,20 @@ Social icons only appear for profiles whose URL you filled in (Appearance > Cust
 4. Mobile — homepage at phone width with the bottom navigation bar.
 
 == Changelog ==
+
+= 1.0.16 =
+* Archive/search list cards: thumbnail now spans the full card width (16:9 on top, text below, like the pillar card) instead of a small square beside the text, per owner request. Uses the 960x540 hero image size so the wide thumbnail stays sharp.
+* Dark-mode links are now teal (#2EC9B6, same as the link underline) instead of light blue, per owner request.
+* Dark-mode card/row titles are now the brighter ink color instead of muted, so titles stand out from excerpts and meta, per owner request. Weight stays thin (400); hover still goes to the accent color.
+* Dark-mode WPForms contact form is now readable: labels use the ink color, First/Last sub-labels muted, and fields use the card color with ink text, per owner request. Light mode unchanged.
+
+= 1.0.15 =
+* Header logo ~25% smaller per owner request: max-height 40px → 30px on desktop, max-width 180px → 135px on phones.
+
+= 1.0.14 =
+* Dark mode is now navy blue (#1C1534) instead of near-black, per owner request.
+* Customizer: new "Dark mode logo" setting in Site Identity — pick the logo shown in dark mode (empty = the bundled light Pezmp3 logo). The light-mode logo still uses the standard Site Identity Logo setting.
+* Dark-mode logo asset: big "PEZMP3" text (as tall as the equalizer bars), no tagline, tight crop.
 
 = 1.0.0 =
 * Initial public release of Garuda Lite.

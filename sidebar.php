@@ -23,8 +23,9 @@
 	       ke grid teks-saja di band bawah (front-page.php). Kondisional ini
 	       hanya berlaku di beranda: arsip/indeks/pencarian tetap menampilkan
 	       kartu ini di sidebar, dan single post tidak memakai sidebar.php
-	       sama sekali (ia memanggil garuda_lite_popular_posts_card() langsung
-	       di single.php:140), jadi single post tetap persis seperti semula.
+	       sama sekali (ia memanggil garuda_lite_popular_posts_card() dan —
+	       sejak v1.0.10 — garuda_lite_recent_posts_card() langsung di
+	       single.php:140), jadi single post tetap persis seperti semula.
 	       DESAIN39: kartu tidak dirender bila widget Garuda Lite Popular Posts
 	       aktif — isinya sama, jangan digandakan. */
 	if ( ! is_front_page() && ! is_active_widget( false, false, 'garuda_lite_popular_posts' ) ) { garuda_lite_popular_posts_card(); } ?>

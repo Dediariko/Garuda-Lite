@@ -136,8 +136,9 @@ get_header(); ?>
 
 		<?php if ( comments_open() || get_comments_number() ) { comments_template(); } ?>
 				</div>
-				<aside class="single-pop" aria-label="<?php esc_attr_e( 'Popular Posts', 'garuda-lite' ); ?>">
+				<aside class="single-pop" aria-label="<?php esc_attr_e( 'Sidebar', 'garuda-lite' ); ?>">
 					<?php garuda_lite_popular_posts_card(); ?>
+					<?php /* v1.0.10: Recent Posts di bawah Popular Posts — perintah pemilik 28 Nov ~21:52. */ garuda_lite_recent_posts_card( get_the_ID() ); ?>
 				</aside>
 			</div>
 		</article>

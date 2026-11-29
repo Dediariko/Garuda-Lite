@@ -4,7 +4,7 @@ Theme URI: https://www.garuda.website/
 Author: Garuda Website
 Author URI: https://www.garuda.website/
 Description: A light, fast magazine theme for the block editor — no Elementor, no jQuery. Pillar homepage (one large card plus three companions), numbered article rows per category, a desktop icon rail and full-height drawer menu, dark mode, a sticky table of contents, and a three-column single post layout. Self-hosted Plus Jakarta Sans, hero image preloading, and deferred non-critical CSS keep it quick on phones and desktops.
-Version: 1.0.2
+Version: 1.0.16
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -20,22 +20,23 @@ Tags: blog, news, one-column, two-columns, right-sidebar, custom-logo, custom-me
   --garuda-lite-accent-soft:#ececec; --garuda-lite-bg:#f2f2f2; --garuda-lite-card:#ffffff;
   --garuda-lite-line:#dedede; --garuda-lite-header:#ffffff; --garuda-lite-chip:#ededed; --garuda-lite-icon:#4d4d4d;
   --garuda-lite-shadow:0 10px 30px rgba(0,0,0,.14);
-  --garuda-lite-link:#1a73e8; --garuda-lite-on-accent:#ffffff;
+  --garuda-lite-link:#1a73e8; --garuda-lite-on-accent:#ffffff; --garuda-lite-link-underline:#14B8A6;
   --garuda-lite-font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
+/* v1.0.14: mode gelap biru navy (perintah pemilik 30 Nov ~01:00) — dulu hitam #121212. */
 html[data-theme="dark"]{
-  --garuda-lite-ink:#ededed; --garuda-lite-muted:#a3a3a3; --garuda-lite-accent:#d6d6d6;
-  --garuda-lite-accent-soft:#262626; --garuda-lite-bg:#121212; --garuda-lite-card:#1c1c1c;
-  --garuda-lite-line:#333333; --garuda-lite-header:#181818; --garuda-lite-chip:#262626; --garuda-lite-icon:#a6a6a6;
-  --garuda-lite-link:#8ab4f8; --garuda-lite-on-accent:#161616;
+  --garuda-lite-ink:#ededed; --garuda-lite-muted:#B3ACD1; --garuda-lite-accent:#d6d6d6;
+  --garuda-lite-accent-soft:#2D2452; --garuda-lite-bg:#1C1534; --garuda-lite-card:#261E49;
+  --garuda-lite-line:#3D3168; --garuda-lite-header:#221A40; --garuda-lite-chip:#2D2452; --garuda-lite-icon:#B8B1D8;
+  --garuda-lite-link:#2EC9B6; --garuda-lite-on-accent:#161616; --garuda-lite-link-underline:#2EC9B6;
   --garuda-lite-shadow:0 10px 30px rgba(0,0,0,.5);
 }
 @media (prefers-color-scheme:dark){
   html:not([data-theme="light"]){
-    --garuda-lite-ink:#ededed; --garuda-lite-muted:#a3a3a3; --garuda-lite-accent:#d6d6d6;
-    --garuda-lite-accent-soft:#262626; --garuda-lite-bg:#121212; --garuda-lite-card:#1c1c1c;
-    --garuda-lite-line:#333333; --garuda-lite-header:#181818; --garuda-lite-chip:#262626; --garuda-lite-icon:#a6a6a6;
-    --garuda-lite-link:#8ab4f8; --garuda-lite-on-accent:#161616;
+    --garuda-lite-ink:#ededed; --garuda-lite-muted:#B3ACD1; --garuda-lite-accent:#d6d6d6;
+    --garuda-lite-accent-soft:#2D2452; --garuda-lite-bg:#1C1534; --garuda-lite-card:#261E49;
+    --garuda-lite-line:#3D3168; --garuda-lite-header:#221A40; --garuda-lite-chip:#2D2452; --garuda-lite-icon:#B8B1D8;
+    --garuda-lite-link:#2EC9B6; --garuda-lite-on-accent:#161616; --garuda-lite-link-underline:#2EC9B6;
   }
 }
 *{box-sizing:border-box}
@@ -58,7 +59,17 @@ img{max-width:100%;height:auto;display:block}
 .site-title{font-size:16px;font-weight:800;letter-spacing:-.5px;margin:0}
 .site-title a,.custom-logo-link{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .site-title em{font-style:normal;color:var(--garuda-lite-accent)}
-.custom-logo{max-height:40px;width:auto}
+.custom-logo{max-height:30px;width:auto}
+/* (v1.0.13: varian terang logo untuk mode gelap — teks/tagline putih, bar sama.
+   Kondisi gelap mengikuti tema: data-theme="dark", atau prefers-color-scheme
+   gelap tanpa data-theme="light". Varian terang default sembunyi.) */
+.custom-logo-dark{display:none}
+html[data-theme="dark"] .custom-logo-link .custom-logo:not(.custom-logo-dark){display:none}
+html[data-theme="dark"] .custom-logo-link .custom-logo-dark{display:block}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .custom-logo-link .custom-logo:not(.custom-logo-dark){display:none}
+  html:not([data-theme="light"]) .custom-logo-link .custom-logo-dark{display:block}
+}
 /* (v1.3.0: menu horizontal header dihapus — Menu Utama lewat drawer/rel kiri) */
 .head-actions{margin-left:auto;display:flex;gap:6px;flex:none}
 .icon-btn{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:transparent;color:var(--garuda-lite-icon);display:inline-flex;align-items:center;justify-content:center;font:inherit}
@@ -156,13 +167,14 @@ img{max-width:100%;height:auto;display:block}
 .pillar-main h3 a,.mini-card h3 a{text-decoration:none}
 .pillar-main h3 a:hover,.mini-card h3 a:hover{color:var(--garuda-lite-accent)}
 .pillar-side{display:flex;flex-direction:column;gap:14px}
-.mini-card{display:flex;gap:12px;padding:12px;align-items:flex-start;flex:1}
+/* v1.0.6: .mini-card mengikuti padding .pinned-card .body (16px 18px 18px) — perintah pemilik 28 Nov ~20:59; v1.0.3 hanya memperbaiki .rows. */
+.mini-card{display:flex;gap:12px;padding:16px 18px 18px;align-items:flex-start;flex:1}
 .mini-card img.wp-post-image{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:none}
 .mini-card h3{font-size:17px;line-height:1.35;margin:7px 0 6px;font-weight:700}
 
 /* ============ Homepage: baris per kategori, tanpa thumbnail ============ */
 .cat-block{margin-bottom:30px}
-.rows{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:4px 16px}
+.rows{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px 18px 18px}
 .row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--garuda-lite-line);text-decoration:none}
 .row:last-child{border-bottom:0}
 .row .no{font-size:12px;font-weight:500;color:var(--garuda-lite-muted);min-width:20px;text-align:right;flex:none;line-height:1.4;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -172,9 +184,10 @@ img{max-width:100%;height:auto;display:block}
 
 /* ============ Sidebar ============ */
 .site-sidebar{display:flex;flex-direction:column;gap:16px;min-width:0}
-.side-card,.widget{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px}
-/* v1.0.2: Recent Posts mengikuti padding .rows (4px 16px), bukan sebaliknya. */
-.widget_garuda_lite_recent_posts{padding:4px 16px}
+/* v1.0.7: kartu sidebar samakan padding .pinned-card .body (16px 18px 18px) — perintah pemilik 28 Nov ~21:01; di HP tadinya 16px 7px. */
+.side-card,.widget{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px 18px 18px}
+/* v1.0.3: .rows mengikuti padding .pinned-card .body (16px 18px 18px) — perintah pemilik 28 Nov ~19:35. */
+/* v1.0.9: pengecualian Recent Posts (atas 4px) DIHAPUS — perintah pemilik 28 Nov ~21:48, padding atas belum proporsional; widget ini ikut padding .side-card/.widget (16px 18px 18px). */
 .side-card h3,.widget h3,.widget-title{font-size:15px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .side-card h3::before,.widget-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--garuda-lite-accent);flex:none}
 .side-card p{font-size:13px;line-height:1.6;color:var(--garuda-lite-muted);margin:0}
@@ -254,8 +267,12 @@ article.post h1,.entry-title{font-size:36px;line-height:1.25;font-weight:800;let
 .archive-head h1{font-size:28px;font-weight:800;margin:6px 0;letter-spacing:-.3px}
 .archive-desc{color:var(--garuda-lite-muted);font-size:16px;line-height:1.6}
 .post-list{display:flex;flex-direction:column;gap:14px}
-.list-card{display:flex;gap:14px;padding:12px;align-items:flex-start;text-decoration:none}
-.list-card img.wp-post-image{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:none}
+/* v1.0.16: thumbnail kartu daftar SELEBAR KARTU (perintah pemilik
+   30 Nov ~01:47) — gambar 16:9 di atas, teks di bawah, seperti
+   kartu pilar besar; bukan lagi kotak kecil di samping teks. */
+.list-card{display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch;text-decoration:none}
+.list-card img.wp-post-image{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.list-card>div{padding:14px 16px 16px}
 .list-card h3{font-size:17px;line-height:1.35;margin:7px 0 6px;font-weight:700}
 .list-card h3 a{text-decoration:none}
 .list-card .excerpt{margin-top:6px}
@@ -303,7 +320,6 @@ a.page-numbers:hover{color:var(--garuda-lite-accent)}
   .site-title{font-size:16px}
   .pillar-grid{grid-template-columns:minmax(0,1fr)}
   .mini-card img.wp-post-image{width:76px;height:76px}
-  .list-card img.wp-post-image{width:76px;height:76px}
   .row{gap:10px}
   .row .dt{display:none}
   .row .ttl{font-size:15px}
@@ -354,7 +370,7 @@ article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100
 /* ============ Kelas wajib WordPress ============ */
 .sticky{box-shadow:inset 3px 0 0 var(--garuda-lite-accent)}
 .gallery-caption{font-size:13px;color:var(--garuda-lite-muted);text-align:center;padding:6px 0}
-.comment-list .bypostauthor{border-left:3px solid var(--garuda-lite-accent)}
+.comment-list .bypostauthor>.comment-body{border-left:3px solid var(--garuda-lite-accent)}
 .alignleft{float:left;margin:0 16px 12px 0;max-width:50%}
 .alignright{float:right;margin:0 0 12px 16px;max-width:50%}
 .aligncenter{display:block;margin-left:auto;margin-right:auto;text-align:center}
@@ -444,6 +460,15 @@ article.post,.entry-title,.garuda-lite-single .wp-block-post-title{max-width:100
 .burger{display:inline-flex}
 .head-search{display:none}
 .head-profile{display:none}
+/* v1.0.14: di HP logo dibatasi 180px agar header muat — logo baru
+   1934×261 tampil 296px pada tinggi 40px, sementara ruang logo di
+   layar 360px hanya ~184px (padding 40 + burger 27 + celah 36 +
+   aksi 73); tanpa batas ini tombol mode gelap terpotong di kanan.
+   v1.0.15 (perintah pemilik 30 Nov ~01:09, kurangi ~25%): batas
+   180px → 135px, seiring tinggi logo 40px → 30px. */
+@media(max-width:760px){
+  .custom-logo{max-width:135px}
+}
 @media(min-width:761px){
   .head-search{display:block;flex:1 1 auto;max-width:430px;min-width:0;margin-left:6px}
   .head-search .search-form{position:relative;display:flex;align-items:center}
@@ -746,18 +771,19 @@ article.post .toc,main .toc{display:none!important}
 
 /* ============ Thumbnail kartu KOTAK 1:1 + judul kartu lega + judul seksi ============ */
 /* (1) Thumbnail kartu KOTAK sama sisi (permintaan pemilik dari
-   tangkapan HP): thumbnail kartu pendamping pilar, kartu daftar
-   arsip/pencarian ditegaskan ulang di sini (blok terakhir, menang
-   urutan kaskade) sebagai kotak 1:1 — lebar = tinggi +
-   aspect-ratio 1/1 + object-fit:cover, di desktop maupun HP —
-   supaya tidak ada keadaan yang menampilkannya persegi panjang.
-   Thumbnail artikel terkait ditegaskan sama di deferred.css.
-   Gambar besar Popular Posts #01 (.pop-hero) TIDAK termasuk:
-   tetap 16:9 seperti sebelumnya. Gambar utama pilar juga tetap
-   16:9. */
-.mini-card img.wp-post-image,.list-card img.wp-post-image{width:104px;height:104px;aspect-ratio:1/1;object-fit:cover}
+   tangkapan HP): thumbnail kartu pendamping pilar ditegaskan ulang
+   di sini (blok terakhir, menang urutan kaskade) sebagai kotak 1:1
+   — lebar = tinggi + aspect-ratio 1/1 + object-fit:cover, di
+   desktop maupun HP — supaya tidak ada keadaan yang menampilkannya
+   persegi panjang. Kartu daftar arsip/pencarian (.list-card) TIDAK
+   termasuk sejak v1.0.16: thumbnail-nya selebar kartu, 16:9
+   (perintah pemilik 30 Nov ~01:47). Thumbnail artikel terkait
+   ditegaskan sama di deferred.css. Gambar besar Popular Posts #01
+   (.pop-hero) TIDAK termasuk: tetap 16:9 seperti sebelumnya.
+   Gambar utama pilar juga tetap 16:9. */
+.mini-card img.wp-post-image{width:104px;height:104px;aspect-ratio:1/1;object-fit:cover}
 @media(max-width:760px){
-  .mini-card img.wp-post-image,.list-card img.wp-post-image{width:76px;height:76px;aspect-ratio:1/1}
+  .mini-card img.wp-post-image{width:76px;height:76px;aspect-ratio:1/1}
 }
 /* (2) Judul kartu yang membungkus banyak baris (mis. 3 baris)
    diberi jarak antar-baris yang lega dan rapi: line-height
@@ -806,17 +832,75 @@ article.post .toc,main .toc{display:none!important}
 .pin-cat a:hover{color:var(--garuda-lite-accent)}
 .pinned-card .meta{margin-top:10px}
 
-/* (6) Warna monokrom + tautan biru:
+/* (6) Warna monokrom + tautan biru bergaris bawah teal (v1.0.12):
    SEMUA elemen UI hitam-abu-abu lewat token di :root (terang
    dan gelap) — pill kategori, tombol, batang seksi, lencana,
    ikon, hover. SATU pengecualian: TAUTAN ISI berwarna biru
-   (--garuda-lite-link), tanpa garis bawah; garis bawah
-   hanya muncul saat hover. Tautan judul, navigasi, dan
-   breadcrumb tetap warna tinta. Logo situs tidak diubah di sini. */
-.entry-content a,.wp-block-post-content a{color:var(--garuda-lite-link);text-decoration:none}
-.entry-content a:hover,.wp-block-post-content a:hover{text-decoration:underline}
+   (--garuda-lite-link), dengan garis bawah tipis putus-putus
+   teal yang SELALU tampil (--garuda-lite-link-underline:
+   terang #14B8A6 / gelap #2EC9B6 — teal khas keluarga Garuda,
+   sama seperti Garuda Journey v1.0.14) — bukan hanya saat
+   hover. Tautan judul, navigasi, dan breadcrumb tetap warna
+   tinta. Logo situs tidak diubah di sini. */
+.entry-content a,.wp-block-post-content a{color:var(--garuda-lite-link);text-decoration:underline dashed 1px var(--garuda-lite-link-underline);text-underline-offset:2px}
+.entry-content a:hover,.wp-block-post-content a:hover{text-decoration:underline dashed 1px var(--garuda-lite-link-underline);text-underline-offset:2px}
 .comment-body a{color:var(--garuda-lite-link);text-decoration:none}
 .comment-body a:hover{text-decoration:underline}
+
+/* ============ Komentar (v1.0.11) — gaya khas Garuda Lite: kartu
+   .side-card (16px 18px 18px), judul .section-head, tombol aksen,
+   input pola .searchbar. Berlaku terang + gelap lewat variabel. */
+.comments-area{margin-top:32px}
+.comments-title,.comment-reply-title{font-size:15px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.comments-title::before,.comment-reply-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--garuda-lite-accent);flex:none}
+#reply-title small{font-size:13px;font-weight:400;margin-left:auto}
+#cancel-comment-reply-link{color:var(--garuda-lite-link);text-decoration:none}
+.comment-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.comment-list .comment-body{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px 18px 18px}
+.comment-author{display:flex;align-items:center;gap:10px;font-size:14px}
+.comment-author .avatar{border-radius:50%;flex:none}
+.comment-author .fn{font-weight:800;font-style:normal}
+.comment-author .says{color:var(--garuda-lite-muted);font-weight:400}
+.comment-metadata{font-size:12px;color:var(--garuda-lite-muted);margin:6px 0 0}
+.comment-metadata a{color:var(--garuda-lite-muted);text-decoration:none}
+.comment-metadata a:hover{text-decoration:underline}
+.comment-content{font-size:14px;line-height:1.6;margin:10px 0 0}
+.comment-content p{margin:0 0 10px}
+.comment-content p:last-child{margin-bottom:0}
+.comment-list .reply{margin-top:12px}
+.comment-list .reply a{display:inline-block;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;border:0;border-radius:10px;padding:7px 16px;background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);min-height:36px}
+.comment-list .children{list-style:none;margin:16px 0 0;padding:0 0 0 16px;border-left:2px solid var(--garuda-lite-line)}
+.comment-respond{background:var(--garuda-lite-card);border:1px solid var(--garuda-lite-line);border-radius:14px;padding:16px 18px 18px;margin-top:16px}
+.comment-respond .comment-notes,.comment-respond .logged-in-as{font-size:13px;color:var(--garuda-lite-muted);margin:0 0 12px}
+.comment-respond .comment-notes a,.comment-respond .logged-in-as a{color:var(--garuda-lite-link)}
+.comment-form p{margin:0 0 12px}
+.comment-form .form-submit{margin-bottom:0}
+.comment-form label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.comment-form input[type="text"],.comment-form input[type="email"],.comment-form input[type="url"],.comment-form textarea{width:100%;font:inherit;font-size:14px;padding:9px 14px;border:1px solid var(--garuda-lite-line);border-radius:10px;background:var(--garuda-lite-bg);color:var(--garuda-lite-ink);min-height:40px}
+.comment-form textarea{min-height:120px;resize:vertical}
+.comment-form .comment-form-cookies-consent label{display:inline;font-weight:400;font-size:13px;color:var(--garuda-lite-muted)}
+.comment-form .comment-form-cookies-consent input{width:auto}
+.comment-form #submit{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:9px 18px;background:var(--garuda-lite-accent);color:var(--garuda-lite-on-accent);min-height:40px}
+/* v1.0.16: formulir WPForms di mode gelap (perintah pemilik
+   30 Nov ~01:58) — CSS bawaan WPForms memakai label gelap + input
+   putih yang tidak terbaca di latar navy; di mode gelap label jadi
+   ink, sub-label (First/Last) muted, dan kolom isian memakai warna
+   kartu + teks ink + garis tema. Mode terang tidak diubah. */
+html[data-theme="dark"] .wpforms-container .wpforms-field-label{color:var(--garuda-lite-ink)}
+html[data-theme="dark"] .wpforms-container .wpforms-field-sublabel{color:var(--garuda-lite-muted)}
+html[data-theme="dark"] .wpforms-container .wpforms-field input[type="text"],html[data-theme="dark"] .wpforms-container .wpforms-field input[type="email"],html[data-theme="dark"] .wpforms-container .wpforms-field textarea,html[data-theme="dark"] .wpforms-container .wpforms-field select{background:var(--garuda-lite-card);color:var(--garuda-lite-ink);border-color:var(--garuda-lite-line)}
+html[data-theme="dark"] .wpforms-container .wpforms-field input::placeholder,html[data-theme="dark"] .wpforms-container .wpforms-field textarea::placeholder{color:var(--garuda-lite-muted)}
+html[data-theme="dark"] .wpforms-container .wpforms-field input:focus,html[data-theme="dark"] .wpforms-container .wpforms-field textarea:focus,html[data-theme="dark"] .wpforms-container .wpforms-field select:focus{border-color:var(--garuda-lite-link-underline);outline:none}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .wpforms-container .wpforms-field-label{color:var(--garuda-lite-ink)}
+  html:not([data-theme="light"]) .wpforms-container .wpforms-field-sublabel{color:var(--garuda-lite-muted)}
+  html:not([data-theme="light"]) .wpforms-container .wpforms-field input[type="text"],html:not([data-theme="light"]) .wpforms-container .wpforms-field input[type="email"],html:not([data-theme="light"]) .wpforms-container .wpforms-field textarea,html:not([data-theme="light"]) .wpforms-container .wpforms-field select{background:var(--garuda-lite-card);color:var(--garuda-lite-ink);border-color:var(--garuda-lite-line)}
+  html:not([data-theme="light"]) .wpforms-container .wpforms-field input::placeholder,html:not([data-theme="light"]) .wpforms-container .wpforms-field textarea::placeholder{color:var(--garuda-lite-muted)}
+  html:not([data-theme="light"]) .wpforms-container .wpforms-field input:focus,html:not([data-theme="light"]) .wpforms-container .wpforms-field textarea:focus,html:not([data-theme="light"]) .wpforms-container .wpforms-field select:focus{border-color:var(--garuda-lite-link-underline);outline:none}
+}
+.no-comments{font-size:14px;color:var(--garuda-lite-muted);margin:16px 0 0}
+.comment-navigation{font-size:13px;margin-top:16px;display:flex;justify-content:space-between;gap:12px}
+.comment-navigation a{color:var(--garuda-lite-link);text-decoration:none}
 .sec-head .more{color:var(--garuda-lite-link);text-decoration:none}
 .sec-head .more:hover{text-decoration:underline}
 
@@ -835,7 +919,8 @@ article.post .toc,main .toc{display:none!important}
    Contents (nomor hierarkis dari main.js, daftar yang sama). */
 .single-columns{display:block}
 .toc-sidebar{display:none}
-.single-pop{margin-top:26px;min-width:0}
+/* v1.0.10: kolom kanan artikel menumpuk 2 kartu (Popular + Recent Posts) — flex + gap 16px sama seperti .site-sidebar. */
+.single-pop{display:flex;flex-direction:column;gap:16px;margin-top:26px;min-width:0}
 @media(max-width:1024px){
   /* Tanpa sidebar kiri: daftar isi hanya lewat tombol tepi kanan. */
   .toc-sidebar{display:none!important}
@@ -1023,6 +1108,18 @@ article.post .toc,main .toc{display:none!important}
 .pillar-main h3 a,.mini-card h3 a,.list-card h3 a{color:var(--garuda-lite-muted)}
 .row .ttl{font-weight:400;color:var(--garuda-lite-muted)}
 .pop-ttl{font-weight:400;color:var(--garuda-lite-muted)}
+/* v1.0.16: judul kartu/baris di mode gelap lebih terang (perintah
+   pemilik 30 Nov ~01:54) — warna ink, bukan muted, supaya judul
+   beda jelas dari kutipan/meta yang tetap muted. Bobot tetap 400
+   (tipis). Hover tetap ke warna aksen seperti sebelumnya. */
+html[data-theme="dark"] .pillar-main h3,html[data-theme="dark"] .mini-card h3,html[data-theme="dark"] .list-card h3,html[data-theme="dark"] .row .ttl,html[data-theme="dark"] .pop-ttl{color:var(--garuda-lite-ink)}
+html[data-theme="dark"] .pillar-main h3 a,html[data-theme="dark"] .mini-card h3 a,html[data-theme="dark"] .list-card h3 a{color:var(--garuda-lite-ink)}
+html[data-theme="dark"] .pillar-main h3 a:hover,html[data-theme="dark"] .mini-card h3 a:hover,html[data-theme="dark"] .list-card:hover h3,html[data-theme="dark"] .list-card h3 a:hover,html[data-theme="dark"] .row:hover .ttl{color:var(--garuda-lite-accent)}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .pillar-main h3,html:not([data-theme="light"]) .mini-card h3,html:not([data-theme="light"]) .list-card h3,html:not([data-theme="light"]) .row .ttl,html:not([data-theme="light"]) .pop-ttl{color:var(--garuda-lite-ink)}
+  html:not([data-theme="light"]) .pillar-main h3 a,html:not([data-theme="light"]) .mini-card h3 a,html:not([data-theme="light"]) .list-card h3 a{color:var(--garuda-lite-ink)}
+  html:not([data-theme="light"]) .pillar-main h3 a:hover,html:not([data-theme="light"]) .mini-card h3 a:hover,html:not([data-theme="light"]) .list-card:hover h3,html:not([data-theme="light"]) .list-card h3 a:hover,html:not([data-theme="light"]) .row:hover .ttl{color:var(--garuda-lite-accent)}
+}
 .pin-cat a{font-weight:400}
 
 /* --- (3) Kartu/butir rapi walau panjang judul bervariasi:
@@ -1036,17 +1133,15 @@ article.post .toc,main .toc{display:none!important}
 .pillar-main h3,.mini-card h3,.list-card h3,.row .ttl,.pop-ttl{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mini-card .mini-body{display:flex;flex-direction:column;min-width:0;flex:1}
 .mini-card .meta{margin-top:auto}
-/* Ruang dalam kartu pendamping dikencangkan (padding 12→10px,
-   margin judul 7/6→5/4px) supaya kartu judul 2 baris + pil + meta
-   muat dalam jatah tingginya yang disamakan (flex:1): sebelum ini
-   meta kartu judul panjang meluber ~2px ke bawah bingkai kartu di
-   1200px/360px. line-height judul 1.45 (aturan pemilik) tetap.
-   Lantai tinggi 120px: isi kartu terikat (pil + judul maks 2 baris
-   + meta + padding ≤ ~115px di HP, ~111px posisi meta di desktop)
-   — bila pinned post pendek sehingga jatah flex:1 menyusut di
-   bawah isi terikat itu, lantai ini yang menahan supaya meta
-   tidak pernah keluar dari bingkai kartu. */
-.mini-card{padding:10px 12px;min-height:120px}
+/* v1.0.8: padding kartu pendamping 16px 18px 18px (perintah pemilik
+   28 Nov ~20:59) — aturan ini di baris 1051 dulu menimpa aturan dasar
+   v1.0.6 (padding 10px 12px), sehingga v1.0.6 terpasang tapi padding
+   live tetap 10px 12px. Padding JANGAN ditulis di dua tempat: aturan
+   dasar (baris 160) dan aturan ini HARUS sama. Lantai tinggi dinaikkan
+   120→134px supaya isi terikat (pil + judul maks 2 baris + meta +
+   padding baru ~129px di HP) tetap muat dan meta tidak meluber ke
+   bawah bingkai bila pinned post pendek. */
+.mini-card{padding:16px 18px 18px;min-height:134px}
 .mini-card h3{margin:5px 0 4px}
 
 /* --- (1) Baris Guide/Statistics gaya TEKS pinned post: label
@@ -1261,9 +1356,8 @@ article.post .toc,main .toc{display:none!important}
    bila pemilik minta hero ikut rata, itu putusan desain terpisah. */
 @media(max-width:760px){
   .wrap-home{padding:18px 10px 8px}
-  .wrap-home .rows{padding:4px 7px}
-  .wrap-home .side-card,.wrap-home .widget{padding:16px 7px}
-  .wrap-home .widget_garuda_lite_recent_posts{padding:4px 7px}
+  .wrap-home .rows{padding:16px 18px 18px}
+  .wrap-home .side-card,.wrap-home .widget{padding:16px 18px 18px}
   .wrap-home .sec-head{padding:0 8px}
   .home-band-inner{padding:22px 18px 18px}
 }

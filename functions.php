@@ -51,6 +51,42 @@ function garuda_lite_setup() {
 }
 add_action( 'after_setup_theme', 'garuda_lite_setup' );
 
+/* v1.0.13: varian terang logo untuk mode gelap. Logo situs (custom logo)
+   memakai teks navy + tagline abu-abu yang menyatu dengan header gelap
+   (laporan pemilik 30 Nov 00:32 — teks "PEZMP3" + "FREE LEGAL MUSIC"
+   tidak terlihat di HP mode gelap). Filter ini mengeluarkan varian
+   terang di dalam satu <a class="custom-logo-link"> yang sama dan CSS
+   [data-theme] memilih mana yang tampil. Filter CSS invert() TIDAK
+   dipakai: ia ikut membalik warna bar. v1.0.14 (perintah pemilik
+   30 Nov ~01:00): sumber varian terang bisa dipilih di Customizer
+   (Site Identity > Dark mode logo); bila kosong, dipakai aset tema
+   assets/img/logo-pezmp3-light.webp (teks putih besar tanpa tagline,
+   bar equalizer warnanya SAMA). Dimensi <img> mengikuti berkas yang
+   dipakai (aset bawaan 1934×261). */
+function garuda_lite_dark_logo_html( $html ) {
+	if ( '' === $html || false === strpos( $html, 'custom-logo' ) ) {
+		return $html;
+	}
+	$src = ''; $w = 1934; $h = 261;
+	$dark_id = (int) get_theme_mod( 'garuda_lite_dark_logo', 0 );
+	if ( $dark_id > 0 ) {
+		$img_data = wp_get_attachment_image_src( $dark_id, 'full' );
+		if ( is_array( $img_data ) && ! empty( $img_data[0] ) ) {
+			$src = $img_data[0]; $w = (int) $img_data[1]; $h = (int) $img_data[2];
+		}
+	}
+	if ( '' === $src ) {
+		$src = get_template_directory_uri() . '/assets/img/logo-pezmp3-light.webp';
+	}
+	$img   = '<img width="' . $w . '" height="' . $h . '" src="' . esc_url( $src ) . '" class="custom-logo custom-logo-dark" alt="" aria-hidden="true" decoding="async">';
+	$pos   = strrpos( $html, '</a>' );
+	if ( false !== $pos ) {
+		$html = substr_replace( $html, $img, $pos, 0 );
+	}
+	return $html;
+}
+add_filter( 'get_custom_logo', 'garuda_lite_dark_logo_html' );
+
 function garuda_lite_widgets() {
 	register_sidebar( array(
 		'name' => __( 'Sidebar', 'garuda-lite' ), 'id' => 'sidebar-1',
@@ -863,6 +899,39 @@ function garuda_lite_popular_posts_text_grid() {
 	<?php
 }
 
+/** v1.0.4 (keputusan pemilik 28 Nov 2026 ~20:12): query "Editor's Pick" —
+ *  4 pos terbaru yang diberi tag "Editor's Pick" (slug editors-pick).
+ *  TIDAK ada fallback: bila belum ada pos bertag itu, kueri kosong dan
+ *  grid tidak dirender sama sekali (band sembunyi sampai pemilik menag
+ *  artikel pilar). Dipakai HANYA di front-page.php. */
+function garuda_lite_editors_pick_query( $count = 4 ) {
+	$count = max( 1, min( 8, (int) $count ) );
+	return new WP_Query( array( 'posts_per_page' => $count, 'tag' => 'editors-pick', 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+}
+
+/** v1.0.4: grid "Editor's Pick" TEKS-SAJA untuk band bawah beranda —
+ *  markup + kelas CSS SAMA dengan grid Popular Posts (pop-band/pop-grid)
+ *  supaya tampilannya identik; yang berbeda hanya judul dan sumber pos
+ *  (tag, bukan komentar terbanyak). Dipakai HANYA di front-page.php. */
+function garuda_lite_editors_pick_text_grid() {
+	$pick = garuda_lite_editors_pick_query();
+	if ( ! $pick->have_posts() ) { return; }
+	?>
+	<section class="pop-band" aria-label="<?php esc_attr_e( 'Editor\'s Pick', 'garuda-lite' ); ?>">
+		<div class="sec-head"><h2 class="section-head"><?php esc_html_e( 'Editor\'s Pick', 'garuda-lite' ); ?></h2></div>
+		<div class="pop-grid">
+		<?php while ( $pick->have_posts() ) { $pick->the_post(); ?>
+			<a class="pop-grid-item" href="<?php the_permalink(); ?>">
+				<?php $pc = garuda_lite_first_category(); if ( $pc ) { printf( '<span class="pop-grid-cat">%s %s</span>', esc_html__( 'in', 'garuda-lite' ), esc_html( $pc->name ) ); } ?>
+				<span class="pop-grid-ttl"><?php the_title(); ?></span>
+				<span class="pop-grid-meta"><?php echo esc_html( get_the_author() ); ?> • <?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>
+			</a>
+		<?php } wp_reset_postdata(); ?>
+		</div>
+	</section>
+	<?php
+}
+
 /** Daftar butir "Popular Posts" (DESAIN39): loop yang sama dipakai kartu
  *  sidebar dan widget Garuda Lite Popular Posts, supaya keduanya selalu
  *  identik — pos 01 bergambar featured besar bila punya thumbnail,
@@ -873,6 +942,36 @@ function garuda_lite_popular_posts_list( $count = 4 ) {
 	while ( $pop->have_posts() ) {
 		$pop->the_post();
 		/* v1.3.8: pos 01 bergambar besar bila punya featured image. */
+		$pop_hero = ( 1 === $pn && has_post_thumbnail() );
+		?>
+		<a class="pop<?php if ( $pop_hero ) { echo ' pop-first'; } ?>" href="<?php the_permalink(); ?>">
+			<?php if ( $pop_hero ) { ?><span class="pop-hero"><?php the_post_thumbnail( 'garuda-lite-popular-big', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); ?></span><?php } ?>
+			<span class="pop-no"><?php echo esc_html( sprintf( '%02d', $pn++ ) ); ?></span>
+			<span class="pop-main">
+				<?php $pc = garuda_lite_first_category(); ?>
+				<span class="pop-meta"><?php echo esc_html( get_the_date( 'M j' ) ); ?><?php if ( $pc ) { echo ' — ' . esc_html__( 'in', 'garuda-lite' ) . ' ' . esc_html( $pc->name ); } ?></span>
+				<span class="pop-ttl"><?php the_title(); ?></span>
+				<span class="pop-exc"><?php echo esc_html( get_the_excerpt() ); ?></span>
+			</span>
+		</a>
+		<?php
+	}
+	wp_reset_postdata();
+}
+
+/** Daftar butir "Recent Posts" (v1.0.5, keputusan pemilik 28 Nov 2026
+ *  ~20:18 — samakan dengan Popular Posts): markup SAMA persis dengan
+ *  garuda_lite_popular_posts_list() — pos 01 bergambar featured besar,
+ *  02+ teks saja, nomor, tanggal + kategori, judul, cuplikan. Bedanya
+ *  hanya sumber pos: terbaru menurut tanggal, bukan komentar terbanyak.
+ *  Dipakai widget Garuda Lite Recent Posts. */
+function garuda_lite_recent_posts_list( $count = 4, $exclude = 0 ) {
+	$count = max( 1, min( 10, (int) $count ) );
+	$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => $count, 'post__not_in' => $exclude ? array( (int) $exclude ) : array(), 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+	$pn = 1;
+	while ( $q->have_posts() ) {
+		$q->the_post();
+		/* v1.0.5: pos 01 bergambar besar bila punya featured image. */
 		$pop_hero = ( 1 === $pn && has_post_thumbnail() );
 		?>
 		<a class="pop<?php if ( $pop_hero ) { echo ' pop-first'; } ?>" href="<?php the_permalink(); ?>">
@@ -902,6 +1001,21 @@ function garuda_lite_popular_posts_card() {
 	<div class="side-card">
 		<h3 class="section-head"><?php esc_html_e( 'Popular Posts', 'garuda-lite' ); ?></h3>
 		<?php garuda_lite_popular_posts_list(); ?>
+	</div>
+	<?php
+}
+
+/** Kartu "Recent Posts" (v1.0.10, perintah pemilik 28 Nov 2026
+ *  ~21:52 — tampil di bawah Popular Posts di halaman artikel):
+ *  markup SAMA persis dengan garuda_lite_popular_posts_card()
+ *  supaya kedua kartu di kolom kanan artikel selalu identik.
+ *  $exclude = ID artikel yang sedang dibaca, supaya artikel itu
+ *  tidak muncul di daftarnya sendiri. */
+function garuda_lite_recent_posts_card( $exclude = 0 ) {
+	?>
+	<div class="side-card">
+		<h3 class="section-head"><?php esc_html_e( 'Recent Posts', 'garuda-lite' ); ?></h3>
+		<?php garuda_lite_recent_posts_list( 4, $exclude ); ?>
 	</div>
 	<?php
 }

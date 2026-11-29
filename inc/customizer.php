@@ -389,6 +389,22 @@ function garuda_lite_customize_controls_assets() {
 add_action( 'customize_controls_enqueue_scripts', 'garuda_lite_customize_controls_assets' );
 
 function garuda_lite_customize_register( $wp_customize ) {
+	/* v1.0.14: Logo mode gelap (perintah pemilik 30 Nov ~01:00).
+	 * Logo terang (mode terang) memakai pengaturan bawaan WordPress
+	 * Site Identity > Logo; logo gelap memakai pengaturan ini.
+	 * Bila kosong, tema memakai aset bawaan
+	 * assets/img/logo-pezmp3-light.webp (lihat filter
+	 * garuda_lite_dark_logo_html() di functions.php). */
+	if ( class_exists( 'WP_Customize_Media_Control' ) ) {
+		$wp_customize->add_setting( 'garuda_lite_dark_logo', array(
+			'default' => 0, 'sanitize_callback' => 'absint', 'transport' => 'refresh',
+		) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'garuda_lite_dark_logo', array(
+			'label' => __( 'Dark mode logo', 'garuda-lite' ),
+			'section' => 'title_tagline', 'mime_type' => 'image',
+			'description' => __( 'Shown instead of the site logo in dark mode. Empty = the bundled light Pezmp3 logo.', 'garuda-lite' ),
+		) ) );
+	}
 	$wp_customize->add_section( 'garuda_lite_options', array(
 		'title'    => __( 'Garuda Lite — Social & Footer', 'garuda-lite' ),
 		'priority' => 30,

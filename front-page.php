@@ -122,14 +122,17 @@ $pillar_ids = wp_list_pluck( $pillar->posts, 'ID' );
 	<?php get_sidebar(); ?>
 </main>
 <?php /* DESAIN34 (keputusan pemilik 27 Nov 2026 ~16:10 — konsep band
-       Popular Posts disetujui): band selebar penuh di bawah area seksi
-       (di LUAR .wrap yang max-width 1200px): grid Popular Posts
-       teks-saja, 0 thumbnail. Popular Posts PINDAH dari sidebar ke
-       band ini (sidebar.php). Strip langganan + footer 3 kolom v1.0.7
-       TIDAK dibawa — keduanya masih ditunda pemilik. */ ?>
+       disetujui) + v1.0.4 (keputusan pemilik 28 Nov 2026 ~20:12):
+       band selebar penuh di bawah area seksi (di LUAR .wrap yang
+       max-width 1200px): grid TEKS-SAJA, 0 thumbnail — isinya kini
+       "Editor's Pick" (4 pos terbaru bertag editors-pick; nanti untuk
+       artikel pilar), bukan lagi Popular Posts. Popular Posts TETAP di
+       sidebar halaman artikel (sidebar.php) — tidak ada duplikat.
+       Strip langganan + footer 3 kolom v1.0.7 TIDAK dibawa — keduanya
+       masih ditunda pemilik. */ ?>
 <div class="home-band">
 	<div class="home-band-inner">
-		<?php garuda_lite_popular_posts_text_grid(); ?>
+		<?php garuda_lite_editors_pick_text_grid(); ?>
 	</div>
 </div>
 <?php get_footer(); ?>
